@@ -13,7 +13,9 @@ def trail_data(t):
     xy = project(pts)
     simp = [p for p, k in zip(xy, rdp_mask(xy, 1.5)) if k]
     xs = [p[0] for p in xy]; ys = [p[1] for p in xy]
-    pad = 70
+    # Padding scales with the route so the start label, marker halos and corner
+    # furniture (which template.html sizes as a fraction of the map) never clip.
+    pad = max(70, 0.12 * max(max(xs) - min(xs), max(ys) - min(ys)))
     minx, maxx, miny, maxy = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
     w, h = maxx - minx, maxy - miny; size = max(w, h)
     minx -= (size - w) / 2; miny -= (size - h) / 2

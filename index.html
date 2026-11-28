@@ -106,10 +106,12 @@ span.ri { color: var(--muted); }
 .stats dd small { font-size: .8rem; font-weight: 400; color: var(--muted); margin-inline-start: .25rem; }
 .coords { font-size: .85rem; color: var(--muted); }
 .coords .num { unicode-bidi: isolate; }
-.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-.btn { font: inherit; font-weight: 700; font-size: .95rem; display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.05rem; border-radius: 9px; border: 1px solid var(--pine); cursor: pointer; text-decoration: none; transition: transform .12s ease, background-color .12s ease; }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: .6rem; }
+.btn { font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .65rem 1rem; border-radius: 10px; border: 1px solid var(--pine); cursor: pointer; text-decoration: none; transition: transform .12s ease, background-color .12s ease; }
 .btn.primary { background: var(--pine); color: var(--pine-ink); }
 .btn.ghost { background: transparent; color: var(--pine); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
@@ -242,10 +244,10 @@ function trailCard(t) {
   const actions = el("div", { class: "actions" });
   const btn = el("a", { class: "btn primary", href: t.gpx_url, download: t.gpx_name, type: "application/gpx+xml" });
   btn.innerHTML = ICON_DL;
-  btn.append("הורדת קובץ GPX");
-  const nav = el("a", { class: "btn ghost", href: `https://waze.com/ul?ll=${lat},${lon}&navigate=yes`, target: "_blank", rel: "noopener" });
+  btn.append("הורדת GPX");
+  const nav = el("a", { class: "btn ghost", href: `https://waze.com/ul?ll=${lat},${lon}&navigate=yes`, target: "_blank", rel: "noopener", "aria-label": "ניווט לנקודת ההתחלה ב-Waze" });
   nav.innerHTML = ICON_PIN;
-  nav.append("ניווט להתחלה ב-Waze");
+  nav.append("ניווט ב-Waze");
   actions.append(btn, nav);
   facts.append(actions);
 

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שבילי הארץ</title>
+<meta name="description" content="מסלולי הליכה בטבע בארץ ישראל, מסודרים לפי אזור, עם מפה וקובץ GPX להורדה לכל מסלול.">
+<meta property="og:title" content="שבילי הארץ">
+<meta property="og:description" content="מסלולי הליכה בטבע בארץ ישראל, לפי אזור, עם קובץ GPX להורדה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: topographic hero, then a north→south region rail beside the trail sections; each trail is a map sheet + facts. */
+:root {
+  color-scheme: light;
+  --ground: #e7ebe3;      /* chalk with a green bias (Shfela limestone) */
+  --sheet: #f5f7f1;       /* map sheet / card surface */
+  --ink: #1d2620;
+  --muted: #5b675e;
+  --line: #c9d1c6;
+  --contour: rgba(46, 74, 56, .16);
+  --contour-index: rgba(46, 74, 56, .30);
+  --pine: #2d6849;        /* accent */
+  --pine-ink: #ffffff;
+  --blaze: #b8342b;       /* trail-marking red for the route */
+  --halo: #ffffff;
+  --grid: rgba(29, 38, 32, .07);
+  --font-display: "Suez One", "Frank Ruhl Libre", Georgia, serif;
+  --font-body: "Assistant", "Heebo", "Segoe UI", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step--1: .875rem; --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: 2.3rem; --step-4: clamp(2.6rem, 7vw, 4.6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #111612; --sheet: #182019; --ink: #e2e8df; --muted: #97a397; --line: #2c372e;
+    --contour: rgba(150, 196, 165, .10); --contour-index: rgba(150, 196, 165, .22);
+    --pine: #74b791; --pine-ink: #0d1a12; --blaze: #e8695d; --halo: #182019; --grid: rgba(226, 232, 223, .06);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #111612; --sheet: #182019; --ink: #e2e8df; --muted: #97a397; --line: #2c372e;
+  --contour: rgba(150, 196, 165, .10); --contour-index: rgba(150, 196, 165, .22);
+  --pine: #74b791; --pine-ink: #0d1a12; --blaze: #e8695d; --halo: #182019; --grid: rgba(226, 232, 223, .06);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6; }
+.page { direction: rtl; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+a { color: var(--pine); }
+:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; border-radius: 4px; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: clamp(3rem, 9vw, 6rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1rem; }
+.mark { display: inline-flex; align-items: center; gap: .6rem; font-size: var(--step--1); letter-spacing: .06em; color: var(--muted); }
+.blaze { display: inline-grid; grid-template-rows: 1fr 1fr 1fr; width: 14px; height: 24px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.blaze i { display: block; background: #fff; }
+.blaze i:nth-child(2) { background: var(--blaze); }
+.hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.hero p { margin: 0; max-width: 34em; font-size: var(--step-1); color: var(--muted); }
+
+/* body layout */
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 2.5rem 4rem; align-items: start; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); }
+.rail h2 { font-family: var(--font-body); font-weight: 700; font-size: var(--step--1); letter-spacing: .08em; color: var(--muted); margin-bottom: .75rem; }
+.axis { font-size: .78rem; letter-spacing: .1em; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+.regions { list-style: none; margin: .5rem 0; padding: 0 .9rem 0 0; border-right: 2px solid var(--line); display: grid; gap: .15rem; }
+.regions li { position: relative; }
+.regions li::before { content: ""; position: absolute; right: calc(-.9rem - 6px); top: .78em; width: 10px; height: 10px; border-radius: 50%; background: var(--ground); border: 2px solid var(--line); }
+.regions li.has::before { background: var(--pine); border-color: var(--pine); }
+.regions .ri { display: flex; justify-content: space-between; gap: .5rem; padding: .3rem .4rem; border-radius: 6px; text-decoration: none; }
+a.ri { color: var(--ink); font-weight: 600; }
+a.ri:hover { background: var(--sheet); }
+span.ri { color: var(--muted); }
+.regions .count { font-family: var(--font-data); font-size: .85rem; color: var(--muted); }
+
+.region { display: grid; gap: 1.25rem; scroll-margin-top: 1.5rem; }
+.region + .region { margin-top: 3.5rem; }
+.region-head { display: grid; gap: .25rem; }
+.region-head h2 { font-size: var(--step-3); }
+.region-head p { margin: 0; color: var(--muted); max-width: 40em; }
+
+/* trail card */
+.trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; }
+.map { position: relative; border-left: 1px solid var(--line); background: var(--sheet); }
+.map svg { display: block; width: 100%; height: auto; aspect-ratio: 1; max-width: 100%; }
+.map figcaption { position: absolute; inset: auto .8rem .7rem auto; font-size: .78rem; color: var(--muted); }
+.facts { padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.1rem; align-content: start; }
+.facts h3 { font-size: var(--step-2); }
+.facts p { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem 1.25rem; margin: 0; padding-block: 1rem; border-block: 1px solid var(--line); }
+.stats div { display: grid; gap: .1rem; }
+.stats dt { font-size: .8rem; letter-spacing: .05em; color: var(--muted); }
+.stats dd { margin: 0; font-size: var(--step-1); font-weight: 600; }
+.stats dd small { font-size: .8rem; font-weight: 400; color: var(--muted); margin-inline-start: .25rem; }
+.coords { font-size: .85rem; color: var(--muted); }
+.coords .num { unicode-bidi: isolate; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.btn { font: inherit; font-weight: 700; font-size: .95rem; display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.05rem; border-radius: 9px; border: 1px solid var(--pine); cursor: pointer; text-decoration: none; transition: transform .12s ease, background-color .12s ease; }
+.btn.primary { background: var(--pine); color: var(--pine-ink); }
+.btn.ghost { background: transparent; color: var(--pine); }
+.btn:hover { transform: translateY(-1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); }
+footer .wrap { padding-block: 1.5rem 2.5rem; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
+  .rail { position: static; }
+  .regions { border-right: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .regions li::before { display: none; }
+  .regions .ri { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
+  .regions li.has .ri { border-color: var(--pine); }
+  .axis { display: none; }
+  .trail { grid-template-columns: 1fr; }
+  .map { border-left: 0; border-bottom: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="page" lang="he">
+  <header class="hero">
+    <canvas id="topo" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="mark"><span class="blaze" aria-hidden="true"><i></i><i></i><i></i></span>מסלולי הליכה בארץ ישראל</span>
+      <h1>שבילי הארץ</h1>
+      <p>מסלולי הליכה בטבע, מסודרים לפי אזור מהצפון לדרום. לכל מסלול יש מפה וקובץ GPX להורדה לאפליקציית הניווט.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <nav class="rail" aria-label="אזורים">
+      <h2>אזורים</h2>
+      <div class="axis"><span aria-hidden="true">▲</span>צפון</div>
+      <ol class="regions" id="regions"></ol>
+      <div class="axis"><span aria-hidden="true">▼</span>דרום</div>
+    </nav>
+    <main id="main"></main>
+  </div>
+
+  <footer><div class="wrap">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth.</div></footer>
+</div>
+
+<script>
+const TRAILS = [{"id": "britannia-pits-wells", "name": "פארק בריטניה: מסלול הבורות והבארות", "region": "shfela", "distance_km": 3.7, "walk_time": "כשעתיים", "blurb": "מסלול מעגלי בפארק בריטניה של קק״ל, באזור עדולם שבין בית שמש לבית גוברין. השביל עובר בין חורש ים-תיכוני, בורות מים חצובים בסלע ובארות.", "loop_gap_m": 115, "start": [31.69053, 34.9322], "gpx_url": "gpx/britannia-pits-wells.gpx", "gpx_name": "פארק בריטניה - מסלול הבורות והבארות.gpx", "svg": {"size": 1068.6, "path": "M733.0 181.3 L740.4 186.3 L742.6 193.3 L739.9 194.2 L741.5 192.6 L746.9 195.9 L747.6 207.1 L734.5 210.2 L732.6 213.1 L734.1 218.0 L727.4 223.0 L729.0 231.2 L713.0 232.7 L708.8 236.3 L707.6 241.3 L700.7 243.8 L704.0 262.1 L700.2 268.6 L700.2 273.4 L697.5 274.4 L697.6 278.3 L693.2 279.5 L690.9 284.8 L695.5 288.4 L694.7 290.3 L702.1 291.4 L703.1 294.6 L708.1 297.0 L712.8 295.5 L717.2 298.3 L731.5 300.3 L736.7 306.1 L744.0 303.9 L754.5 309.9 L757.3 308.4 L762.0 310.3 L767.4 309.8 L770.2 306.1 L785.8 305.3 L791.5 309.5 L791.7 314.5 L795.4 318.5 L800.3 318.4 L805.1 322.3 L811.1 333.5 L816.1 351.5 L816.5 361.2 L812.8 375.2 L804.3 377.4 L799.8 381.4 L796.7 380.2 L794.2 386.0 L789.6 387.9 L793.2 386.5 L792.6 388.4 L780.9 400.0 L790.7 417.9 L788.7 412.2 L799.2 403.4 L806.7 403.4 L813.8 408.0 L819.1 407.3 L829.9 421.8 L831.3 428.8 L835.5 430.6 L838.4 435.3 L841.0 434.0 L846.1 439.6 L852.0 455.2 L860.3 464.7 L854.1 481.3 L856.2 486.5 L860.3 488.2 L861.7 494.5 L856.9 503.6 L857.6 520.3 L862.8 529.8 L860.8 534.8 L866.5 546.0 L865.1 559.5 L868.7 563.2 L864.2 582.9 L866.3 586.0 L869.8 585.1 L874.3 592.3 L871.0 597.8 L867.9 614.2 L863.3 620.5 L856.4 639.7 L856.6 647.5 L851.6 664.4 L853.5 667.4 L848.5 668.8 L852.8 668.9 L851.1 675.1 L855.3 676.8 L858.2 681.8 L855.4 688.9 L856.3 693.2 L852.0 695.3 L856.0 709.0 L857.8 708.0 L859.0 711.5 L863.3 710.4 L865.1 714.1 L871.5 710.4 L877.4 718.0 L878.7 716.2 L878.9 720.4 L881.6 718.1 L884.9 723.1 L893.8 724.8 L894.6 729.6 L903.9 729.3 L905.2 726.7 L914.4 724.5 L915.0 720.9 L937.2 721.6 L940.5 719.1 L946.1 722.0 L949.9 719.0 L957.5 720.6 L959.4 717.9 L963.1 717.5 L975.5 721.0 L990.6 716.4 L995.4 724.8 L996.1 729.2 L985.4 748.6 L989.1 760.2 L982.3 773.8 L979.3 775.4 L977.0 785.9 L972.7 788.6 L965.3 803.2 L963.4 818.8 L952.1 837.9 L953.2 847.2 L957.1 854.6 L949.1 868.3 L947.7 878.4 L943.1 882.5 L948.6 893.0 L946.5 899.3 L949.3 907.8 L955.1 913.3 L958.5 909.9 L961.9 909.9 L964.5 901.6 L968.5 900.4 L964.8 919.6 L959.8 921.7 L951.4 919.8 L951.5 917.4 L950.5 920.6 L947.3 921.0 L950.5 928.9 L947.0 930.4 L946.9 941.1 L939.3 952.0 L942.9 957.0 L946.5 955.9 L942.7 959.0 L943.2 960.7 L944.4 958.4 L943.5 961.4 L941.6 959.7 L943.3 957.5 L943.8 959.5 L941.1 959.3 L944.9 961.0 L943.2 961.0 L943.7 963.9 L944.9 962.2 L941.0 964.9 L944.1 962.3 L945.1 963.6 L943.1 962.7 L943.8 959.0 L942.7 961.8 L945.0 961.7 L944.4 958.9 L942.9 959.5 L943.9 961.6 L945.8 958.2 L944.2 960.5 L944.0 958.1 L943.8 961.1 L945.1 957.7 L943.5 959.6 L947.6 958.6 L947.1 956.2 L941.0 959.0 L936.0 952.3 L933.1 960.1 L922.4 962.5 L916.6 967.3 L911.5 965.8 L908.6 969.6 L899.0 967.6 L897.4 964.9 L893.2 967.8 L886.0 964.4 L885.5 966.8 L881.7 967.6 L882.6 969.7 L869.7 971.9 L861.8 976.0 L859.1 980.6 L849.0 983.9 L846.0 988.0 L834.0 987.5 L822.4 992.5 L816.3 992.5 L807.0 998.6 L799.1 992.3 L787.1 992.1 L782.5 989.6 L785.6 988.8 L776.6 991.0 L771.3 988.1 L772.7 979.6 L768.9 979.6 L766.8 975.2 L765.5 976.4 L768.0 973.7 L765.8 976.6 L761.1 976.1 L761.6 965.3 L753.4 962.1 L761.7 951.3 L753.5 953.5 L744.8 965.0 L737.2 962.3 L735.4 965.6 L730.1 964.8 L728.3 959.8 L730.4 951.9 L728.3 950.0 L730.1 947.5 L728.8 944.8 L730.8 945.3 L726.0 947.4 L728.7 940.6 L725.2 932.9 L726.0 926.5 L721.9 923.5 L720.4 925.9 L715.7 924.6 L708.8 914.2 L711.8 891.5 L708.5 883.2 L705.3 882.2 L701.8 875.2 L696.7 876.2 L674.0 866.6 L658.5 864.7 L642.6 849.4 L625.1 843.8 L612.3 823.3 L596.9 812.9 L587.2 798.5 L573.7 803.3 L542.6 789.6 L528.7 780.3 L515.9 779.6 L512.1 782.5 L509.9 792.9 L494.9 812.6 L470.6 800.4 L463.0 793.7 L462.4 790.2 L468.1 796.0 L458.7 794.1 L458.4 791.5 L448.9 785.7 L428.3 764.0 L420.7 745.1 L407.2 738.1 L390.0 715.4 L382.3 700.9 L363.6 678.3 L349.3 676.3 L329.7 653.8 L322.7 649.0 L316.3 635.3 L311.3 632.2 L299.7 606.3 L293.2 586.3 L292.8 577.7 L281.6 561.0 L281.0 555.2 L283.9 553.3 L284.9 548.0 L256.1 507.0 L252.2 496.5 L239.7 483.9 L237.3 470.6 L225.8 454.1 L220.6 433.1 L217.0 428.6 L221.1 422.3 L218.6 412.1 L221.3 405.9 L217.4 397.8 L215.0 396.3 L214.6 398.1 L211.0 386.0 L212.4 378.6 L208.7 371.1 L169.3 350.6 L163.0 340.7 L153.7 334.4 L139.5 316.9 L128.9 292.4 L128.9 286.3 L122.5 274.3 L117.0 267.0 L103.5 258.7 L87.6 241.7 L85.3 216.8 L77.4 202.9 L72.8 182.1 L78.4 167.3 L94.4 160.2 L103.0 171.8 L115.6 179.5 L122.8 188.6 L130.7 187.1 L138.1 179.1 L140.7 168.5 L138.7 139.4 L149.3 123.6 L165.1 114.7 L173.7 102.7 L188.7 92.7 L191.7 92.8 L200.7 83.5 L207.4 82.0 L231.1 97.4 L240.4 86.8 L242.2 81.1 L249.0 76.5 L256.3 75.9 L260.8 70.0 L292.2 79.4 L304.5 96.8 L331.6 104.5 L340.1 105.4 L346.2 101.8 L359.5 107.3 L390.6 105.9 L395.5 98.3 L422.1 91.8 L441.6 82.4 L451.7 84.8 L453.9 89.5 L461.5 95.1 L471.7 94.2 L476.2 100.0 L474.5 99.0 L479.0 95.1 L487.8 98.0 L496.3 97.7 L506.5 106.3 L526.7 102.7 L542.0 108.6 L551.5 116.3 L566.1 114.1 L582.5 121.6 L594.0 122.1 L603.9 125.6 L607.6 122.1 L623.5 122.4 L636.4 119.2", "start": [733.0, 181.3], "end": [636.4, 119.2]}}];
+
+const REGIONS = [
+  { id: "golan",     name: "גליל עליון וגולן",     note: "רמות בזלת, נחלים שופעים ויער אלונים." },
+  { id: "galilee",   name: "גליל תחתון ועמקים",    note: "רכסים מתונים מעל עמק יזרעאל והירדן." },
+  { id: "carmel",    name: "כרמל וחוף",            note: "חורש ים-תיכוני, ואדיות ומצוקי כורכר." },
+  { id: "center",    name: "שרון ומרכז",           note: "חולות, פארקים ונחלי מישור החוף." },
+  { id: "jerusalem", name: "הרי ירושלים",          note: "מדרונות טרסות, מעיינות ויערות אורן." },
+  { id: "shfela",    name: "שפלת יהודה",           note: "גבעות גיר רכות, חורש ים-תיכוני, מערות ובורות חצובים." },
+  { id: "judean",    name: "מדבר יהודה וים המלח",  note: "מצוקים, נקיקים ומעיינות מדבר." },
+  { id: "negev",     name: "נגב",                  note: "מכתשים, רמות ונחלי אכזב." },
+  { id: "eilat",     name: "הרי אילת",             note: "סלעי גרניט צבעוניים מעל מפרץ אילת." },
+];
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "class" ? n.className = v : n.setAttribute(k, v);
+  for (const k of kids) n.append(k);
+  return n;
+}
+const SVGNS = "http://www.w3.org/2000/svg";
+function s(tag, attrs = {}) { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; }
+
+function routeMap(t) {
+  const { size, path, start, end } = t.svg;
+  const svg = s("svg", { viewBox: `0 0 ${size} ${size}`, role: "img", "aria-label": `מפת המסלול ${t.name}` });
+  // 100 m map grid
+  for (let v = 100; v < size; v += 100) {
+    svg.append(s("line", { x1: v, y1: 0, x2: v, y2: size, stroke: "var(--grid)", "stroke-width": size / 400 }));
+    svg.append(s("line", { x1: 0, y1: v, x2: size, y2: v, stroke: "var(--grid)", "stroke-width": size / 400 }));
+  }
+  const w = size / 115;
+  svg.append(s("path", { d: path, fill: "none", stroke: "var(--halo)", "stroke-width": w * 2.6, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  svg.append(s("path", { d: path, fill: "none", stroke: "var(--blaze)", "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  // end (hollow) then start (filled) so start sits on top
+  svg.append(s("circle", { cx: end[0], cy: end[1], r: w * 1.6, fill: "var(--sheet)", stroke: "var(--ink)", "stroke-width": w * .6 }));
+  svg.append(s("circle", { cx: start[0], cy: start[1], r: w * 2, fill: "var(--pine)", stroke: "var(--halo)", "stroke-width": w * .6 }));
+  const lbl = s("text", { x: start[0], y: start[1] - w * 3.4, "text-anchor": "middle", fill: "var(--ink)", "font-size": size / 26, "font-family": "Assistant, sans-serif", "font-weight": 700 });
+  lbl.textContent = "התחלה";
+  svg.append(lbl);
+  // north arrow (top-left in screen space)
+  const na = s("g", { transform: `translate(${size * .08} ${size * .1})` });
+  const u = size / 40;
+  na.append(s("path", { d: `M0 ${-u * 1.6} L${u * .8} ${u} L0 ${u * .45} L${-u * .8} ${u} Z`, fill: "var(--ink)" }));
+  const N = s("text", { x: 0, y: -u * 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": u * 1.3, "font-family": "IBM Plex Mono, monospace" });
+  N.textContent = "N"; na.append(N);
+  svg.append(na);
+  // 200 m scale bar (bottom-left)
+  const x0 = size * .06, y0 = size * .93, len = 200;
+  svg.append(s("rect", { x: x0, y: y0 - u * .35, width: len / 2, height: u * .35, fill: "var(--ink)" }));
+  svg.append(s("rect", { x: x0 + len / 2, y: y0 - u * .35, width: len / 2, height: u * .35, fill: "var(--sheet)", stroke: "var(--ink)", "stroke-width": u * .08 }));
+  for (const [x, txt] of [[x0, "0"], [x0 + len, "200 מ׳"]]) {
+    const tx = s("text", { x, y: y0 - u * .8, "text-anchor": "middle", fill: "var(--muted)", "font-size": u * 1.05, "font-family": "IBM Plex Mono, Assistant, monospace" });
+    tx.textContent = txt; svg.append(tx);
+  }
+  const fig = el("figure", { class: "map" });
+  fig.style.margin = "0";
+  fig.append(svg, el("figcaption", {}, "רשת 100 מ׳"));
+  return fig;
+}
+
+const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>';
+const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+function trailCard(t) {
+  const card = el("article", { class: "trail", id: t.id });
+  const facts = el("div", { class: "facts" });
+  facts.append(el("h3", {}, t.name));
+  facts.append(el("p", {}, t.blurb));
+
+  const dl = el("dl", { class: "stats" });
+  const stat = (label, value, unit) => {
+    const dd = el("dd", {}, unit ? el("span", { class: "num" }, value) : value);
+    if (unit) dd.append(el("small", {}, unit));
+    dl.append(el("div", {}, el("dt", {}, label), dd));
+  };
+  stat("מרחק", t.distance_km.toFixed(1), "ק״מ");
+  stat("זמן הליכה", t.walk_time);
+  stat("סוג", t.loop_gap_m < 300 ? "מעגלי" : "קווי");
+  facts.append(dl);
+
+  const [lat, lon] = t.start;
+  facts.append(el("div", { class: "coords" }, "נקודת התחלה ", el("span", { class: "num", dir: "ltr" }, `${lat.toFixed(5)}°N ${lon.toFixed(5)}°E`)));
+
+  const actions = el("div", { class: "actions" });
+  const btn = el("a", { class: "btn primary", href: t.gpx_url, download: t.gpx_name, type: "application/gpx+xml" });
+  btn.innerHTML = ICON_DL;
+  btn.append("הורדת קובץ GPX");
+  const nav = el("a", { class: "btn ghost", href: `https://waze.com/ul?ll=${lat},${lon}&navigate=yes`, target: "_blank", rel: "noopener" });
+  nav.innerHTML = ICON_PIN;
+  nav.append("ניווט להתחלה ב-Waze");
+  actions.append(btn, nav);
+  facts.append(actions);
+
+  card.append(routeMap(t), facts);
+  return card;
+}
+
+function render() {
+  const list = document.getElementById("regions");
+  const main = document.getElementById("main");
+  for (const r of REGIONS) {
+    const trails = TRAILS.filter(t => t.region === r.id);
+    const li = el("li", { class: trails.length ? "has" : "" });
+    const inner = trails.length ? el("a", { class: "ri", href: `#region-${r.id}` }) : el("span", { class: "ri", title: "עוד אין מסלולים באזור הזה" });
+    inner.append(el("span", {}, r.name), el("span", { class: "count" }, String(trails.length)));
+    li.append(inner);
+    list.append(li);
+    if (!trails.length) continue;
+    const sec = el("section", { class: "region", id: `region-${r.id}`, "aria-labelledby": `h-${r.id}` });
+    sec.append(el("div", { class: "region-head" }, el("h2", { id: `h-${r.id}` }, r.name), el("p", {}, r.note)));
+    for (const t of trails) sec.append(trailCard(t));
+    main.append(sec);
+  }
+}
+render();
+
+/* Hero: contour lines from a generated height field (marching squares), every 5th line an index contour. */
+(function topo() {
+  const cv = document.getElementById("topo");
+  const ctx = cv.getContext("2d");
+  const hills = [[.18, .35, .32, 1], [.62, .7, .38, .9], [.85, .2, .25, .7], [.42, .05, .2, .5], [.05, .9, .22, .6]];
+  function height(x, y) {
+    let h = 0;
+    for (const [hx, hy, r, a] of hills) { const dx = x - hx, dy = (y - hy) * 1.6; h += a * Math.exp(-(dx * dx + dy * dy) / (r * r)); }
+    return h + .06 * Math.sin(x * 11 + y * 4) + .04 * Math.cos(x * 5 - y * 13);
+  }
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const css = getComputedStyle(document.documentElement);
+    const c1 = css.getPropertyValue("--contour").trim(), c2 = css.getPropertyValue("--contour-index").trim();
+    const step = 7, cols = Math.ceil(W / step) + 1, rows = Math.ceil(H / step) + 1;
+    const g = new Float32Array(cols * rows);
+    const ar = W / Math.max(H, 1);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) g[j * cols + i] = height(i * step / W, (j * step / H) / ar * 2.2);
+    const levels = 26, lo = -.1, hi = 1.15;
+    for (let L = 0; L < levels; L++) {
+      const iso = lo + (hi - lo) * L / levels;
+      ctx.beginPath();
+      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+        const a = g[j * cols + i], b = g[j * cols + i + 1], c = g[(j + 1) * cols + i + 1], d = g[(j + 1) * cols + i];
+        const idx = (a > iso) | (b > iso) << 1 | (c > iso) << 2 | (d > iso) << 3;
+        if (idx === 0 || idx === 15) continue;
+        const x = i * step, y = j * step;
+        const lerp = (p, q) => (iso - p) / (q - p);
+        const T = [x + step * lerp(a, b), y], R = [x + step, y + step * lerp(b, c)];
+        const B = [x + step * lerp(d, c), y + step], Lp = [x, y + step * lerp(a, d)];
+        const segs = { 1: [Lp, T], 2: [T, R], 3: [Lp, R], 4: [R, B], 5: [Lp, T, R, B], 6: [T, B], 7: [Lp, B], 8: [Lp, B], 9: [T, B], 10: [T, R, Lp, B], 11: [R, B], 12: [Lp, R], 13: [T, R], 14: [Lp, T] }[idx];
+        for (let k = 0; k < segs.length; k += 2) { ctx.moveTo(segs[k][0], segs[k][1]); ctx.lineTo(segs[k + 1][0], segs[k + 1][1]); }
+      }
+      const index = L % 5 === 0;
+      ctx.strokeStyle = index ? c2 : c1;
+      ctx.lineWidth = index ? 1.4 : .8;
+      ctx.stroke();
+    }
+  }
+  let t; const redraw = () => { clearTimeout(t); t = setTimeout(draw, 120); };
+  draw();
+  window.addEventListener("resize", redraw);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+</body>
+</html>

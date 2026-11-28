@@ -1,0 +1,12 @@
+# שבילי הארץ
+
+Nature hiking trails in Israel, by region (north → south), each with a route map and a GPX download.
+Static site, served by GitHub Pages.
+
+## Add a trail
+
+1. Add an entry to `trails.json` (`id`, `name`, `region`, `distance_km`, `walk_time`, `blurb`).
+   Regions: `golan`, `galilee`, `carmel`, `center`, `jerusalem`, `shfela`, `judean`, `negev`, `eilat`.
+2. `tools/import_gpx.py <recorded.gpx> <id>` writes `gpx/<id>.gpx` with geometry only
+   (no timestamps or device metadata; GPS jitter removed).
+3. `./build.py` regenerates `index.html`.

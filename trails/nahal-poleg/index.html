@@ -234,7 +234,19 @@ footer a { color: var(--pine); }
 .dir-cols h3 { font-family: var(--font-body); font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
 .dir-cols ul { list-style: none; margin: 0; padding: 0; font-size: .92rem; }
 .dir-cols a { color: var(--ink); }
-footer .wrap { padding-block: 1.5rem 2.5rem; }
+footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
+.foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.foot-brand { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); }
+.foot-brand .blaze { width: 12px; height: 20px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.foot-nav a { font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; transition: border-color .12s ease, background-color .12s ease; }
+.foot-nav a:hover { border-color: var(--pine); background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.foot-note { margin: 0; max-width: 48em; line-height: 1.6; }
+.foot-credits { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem 2rem; font-size: .8rem; line-height: 1.5; }
+.foot-credits dt { font-weight: 700; color: var(--ink); margin-bottom: .15rem; }
+.foot-credits dd { margin: 0; }
+.foot-credits [dir="ltr"] { display: block; text-align: right; }
+@media (max-width: 700px) { .foot-credits { grid-template-columns: 1fr; } }
 
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
@@ -314,7 +326,21 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 </svg><figcaption>רשת 500 מ׳</figcaption></figure><div class="facts"><div class="eyebrow"><span class="chip"><svg viewBox="0 0 18 12" width="21" height="14" aria-hidden="true" class="blaze"><rect x=".5" y=".5" width="17" height="11" rx="1.5" fill="#fff" stroke="var(--line)"/><rect x=".5" y="4" width="17" height="4" fill="#d32f2f"/></svg>סימון אדום</span><span class="chip">מסלול קווי</span></div><h1>נחל פולג</h1><p class="blurb">השביל האדום של נחל פולג במישור החוף, בין שדות, מטעים וחורש. רוב הדרך על דרכי עפר, וחוצים את מסילת הרכבת בגשר.</p><dl class="stats"><div><dd>5.9<small>ק״מ</small></dd><dt>מרחק</dt></div><div><dd>כשעתיים</dd><dt>הליכה, כיוון אחד</dt></div><div><dd>20<small>מ׳</small></dd><dt>עלייה מצטברת</dt></div></dl><div class="actions"><a class="btn primary" href="/gpx/nahal-poleg.gpx" download="נחל פולג.gpx" type="application/gpx+xml">הורדת GPX</a><a class="btn ghost" href="https://waze.com/ul?ll=32.26548,34.84065&amp;navigate=yes" rel="noopener" aria-label="ניווט לנקודת ההתחלה ב-Waze">ניווט ב-Waze</a></div><p><a class="interactive" href="/#nahal-poleg">פרופיל גובה, הדמיה בתלת מימד ומפת כל המסלולים ←</a></p><div class="facts-foot"><div class="more"><a class="btn ghost" href="https://amudanan.co.il/?url=https://israel-trails.com/gpx/nahal-poleg.gpx" rel="noopener">פתיחה בעמוד ענן</a></div><p class="credit">תוואי: <a href="https://www.openstreetmap.org/relation/13792822" rel="noopener">OpenStreetMap</a></p></div></div></article>
 <section class="notice"><p style="margin:0">לפני היציאה: בדקו שהשביל פתוח ושאין אזהרות באזור, הצטיידו במים, ובשטח לכו לפי סימון השבילים. <a href="/about/">איך בדקנו את המסלולים</a></p></section>
   </main>
-  <footer><div class="wrap"><a href="/about/">על האתר, איך בדקנו את המסלולים ומה לבדוק לפני היציאה</a><br>את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth.<br>תוואי השבילים המסומנים מבוססים על נתוני <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© תורמי OpenStreetMap</a>, ברישיון ODbL. ההדמיה בתלת מימד: <a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a>. גובה: Copernicus DEM GLO-90, ‎© DLR e.V. 2010–2014 ו-© Airbus Defence and Space GmbH 2014–2018, באדיבות תוכנית Copernicus של האיחוד האירופי וסוכנות החלל האירופית (ESA).</div></footer>
+  <footer><div class="wrap foot">
+    <div class="foot-top">
+      <span class="foot-brand"><span class="blaze" aria-hidden="true"><i></i><i></i><i></i></span>שבילי הארץ</span>
+      <nav class="foot-nav" aria-label="קישורים">
+        <a href="/about/">איך בדקנו את המסלולים</a>
+        <a href="https://github.com/ronihcohen/israel-trails/issues" rel="noopener">דיווח על טעות</a>
+      </nav>
+    </div>
+    <p class="foot-note">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth. לפני היציאה בדקו שהשביל פתוח, ובשטח לכו לפי הסימון.</p>
+    <dl class="foot-credits">
+      <div><dt>תוואי השבילים</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© תורמי OpenStreetMap</a>, ברישיון ODbL</dd></div>
+      <div><dt>הדמיה בתלת מימד</dt><dd><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a></dd></div>
+      <div><dt>נתוני גובה</dt><dd><span dir="ltr" lang="en">Copernicus DEM GLO-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA</span></dd></div>
+    </dl>
+  </div></footer>
 </div>
 </body>
 </html>

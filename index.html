@@ -400,6 +400,14 @@ const view3d = (() => {
     const f = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
     return [coords[i - 1][0] + (coords[i][0] - coords[i - 1][0]) * f, coords[i - 1][1] + (coords[i][1] - coords[i - 1][1]) * f];
   }
+  // Frame looking straight down (centre = middle of the track's box, no terrain ambiguity), then tilt around that centre.
+  function frameOverview(duration) {
+    const cam = map.cameraForBounds(overview, { padding: 70 });
+    // jumpTo (unlike easeTo) puts the centre on the terrain surface right away.
+    const view = { center: cam.center, zoom: cam.zoom - 0.5, pitch: 55, bearing: -15 };
+    if (!duration) map.jumpTo(view);
+    else { map.easeTo({ ...view, duration }); map.once("moveend", () => map.jumpTo(view)); }
+  }
   function stopFlight() {
     cancelAnimationFrame(raf); flying = false; playBtn.textContent = "▶ טיסה לאורך המסלול";
   }
@@ -418,7 +426,7 @@ const view3d = (() => {
       // MapLibre 5 keeps the centre on the terrain surface (centerClampedToGround), so the track stays mid-screen.
       map.jumpTo({ center: here, bearing, pitch: 62, zoom: 15.5 });
       if (k < 1 && flying) raf = requestAnimationFrame(step);
-      else { stopFlight(); if (overview) map.fitBounds(overview, { padding: 60, pitch: 55, duration: 2500 }); }
+      else { stopFlight(); if (overview) frameOverview(2500); }
     };
     raf = requestAnimationFrame(step);
   }
@@ -450,7 +458,14 @@ const view3d = (() => {
         new maplibregl.Marker({ color: "#2d6849" }).setLngLat(coords[0]).addTo(map);
         const lons = coords.map(p => p[0]), lats = coords.map(p => p[1]);
         overview = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
-        map.fitBounds(overview, { padding: 60, pitch: 55, bearing: -15, duration: 0 });
+        frameOverview(0);
+        // Terrain arrives after the first framing and lifts the ground; frame again once it's in.
+        const onDem = e => {
+          if (e.sourceId !== "dem" || !map.isSourceLoaded("dem")) return;
+          map.off("sourcedata", onDem);
+          if (!flying) frameOverview(0);
+        };
+        map.on("sourcedata", onDem);
         msg.hidden = true; playBtn.disabled = false;
       });
     } catch (err) {

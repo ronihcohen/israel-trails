@@ -52,7 +52,9 @@ def regions(template):
 
 
 def footer(template):
-    return re.search(r"<footer>.*?</footer>", template, re.S).group(0)
+    # the home page's links are relative to the site root; these pages live in subfolders
+    f = re.search(r"<footer>.*?</footer>", template, re.S).group(0)
+    return re.sub(r'href="(?![a-z]+:|/|#)', 'href="/', f)
 
 
 def page_url(t):

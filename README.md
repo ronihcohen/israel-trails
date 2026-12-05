@@ -14,4 +14,7 @@ Static site, served by GitHub Pages.
    Regions: `golan`, `galilee`, `carmel`, `center`, `jerusalem`, `shfela`, `judean`, `negev`, `eilat`.
 2. `tools/import_gpx.py <recorded.gpx> <id>` writes `gpx/<id>.gpx` with geometry only
    (no timestamps or device metadata; GPS jitter removed).
-3. `./build.py` regenerates `index.html`.
+3. `tools/add_elevation.py <id>` adds `<ele>` to each point from the Copernicus 90 m terrain model
+   (via the Open-Meteo elevation API; only the track coordinates are sent). The page draws the
+   elevation profile from it.
+4. `./build.py` regenerates `index.html`.

@@ -16,6 +16,8 @@ Static site, served by GitHub Pages.
    (no timestamps or device metadata; GPS jitter removed).
    Or, for a marked trail that exists as an OpenStreetMap hiking route:
    `tools/import_osm.py <relation-id> <id>`, and set `osm_relation` in `trails.json`
+   (it refuses routes that are unmarked, closed to walkers, tagged fixme, broken or branching;
+   also look at the track over a topo map before publishing).
    (the card then links to it, and the walk time reads as one way for linear routes).
 3. `tools/add_elevation.py <id>` adds `<ele>` to each point from the Copernicus 90 m terrain model
    (via the Open-Meteo elevation API; only the track coordinates are sent). The page draws the

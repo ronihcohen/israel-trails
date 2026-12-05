@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Make a public GPX from an OpenStreetMap hiking-route relation.
 
-Fetches the relation from the OSM API, joins its ways into one line
+Fetches the relation from the OSM API, refuses it unless it passes verify()
+(marked, open to walkers, no fixme, one connected unbranched line), joins its ways into one line
 (greedy nearest-end chaining), thins it with 1 m Douglas-Peucker and writes
 gpx/<trail-id>.gpx with ODbL attribution. Usage:
     tools/import_osm.py <relation-id> <trail-id>
@@ -16,12 +17,61 @@ sys.path.insert(0, str(Path(__file__).parent))
 from geo import hav, project, rdp_mask
 
 ROOT = Path(__file__).resolve().parent.parent
-MAX_GAP_M = 100
+MAX_GAP_M = 5  # ways must share a node (or nearly): a gap is drawn as a straight line across open ground
+FOOT_HIGHWAYS = {"path", "footway", "track", "steps", "pedestrian", "bridleway", "cycleway",
+                 "service", "unclassified", "residential", "living_street", "tertiary"}
+
+def verify(root, rel_id):
+    """Refuse anything we can't stand behind: unmarked, closed, approximate, broken or branching routes."""
+    ways = {w.get("id"): w for w in root.iter("way")}
+    rel = next(r for r in root.iter("relation") if r.get("id") == str(rel_id))
+    rtags = {t.get("k"): t.get("v") for t in rel.iter("tag")}
+    problems = []
+    if not rtags.get("osmc:symbol"):
+        problems.append("route has no trail marking (osmc:symbol)")
+    if any(k.lower() == "fixme" for k in rtags):
+        problems.append("route has a fixme")
+    members = [m.get("ref") for m in rel.iter("member") if m.get("type") == "way"]
+    missing = [w for w in members if w not in ways]
+    if missing:
+        problems.append(f"{len(missing)} member way(s) missing from the download")
+    owner, parent = {}, {w: w for w in members}
+    def find(x):
+        while parent[x] != x: x = parent[x]
+        return x
+    for wid in members:
+        w = ways.get(wid)
+        if w is None: continue
+        t = {x.get("k"): x.get("v") for x in w.iter("tag")}
+        if t.get("highway") not in FOOT_HIGHWAYS:
+            problems.append(f"way {wid}: highway={t.get('highway')}")
+        if t.get("access") in ("no", "private") or t.get("foot") in ("no", "private"):
+            problems.append(f"way {wid}: closed to walkers")
+        if any(k.lower() == "fixme" or k.startswith(("abandoned", "disused", "razed")) for k in t):
+            problems.append(f"way {wid}: fixme/abandoned")
+        for nd in w.iter("nd"):
+            n = nd.get("ref")
+            if n in owner: parent[find(wid)] = find(owner[n])
+            else: owner[n] = wid
+    pieces = len({find(w) for w in members})
+    if pieces > 1:
+        problems.append(f"route is {pieces} disconnected pieces")
+    ends = {}
+    for wid in set(members):
+        if wid in ways:
+            nds = [nd.get("ref") for nd in ways[wid].iter("nd")]
+            for n in (nds[0], nds[-1]): ends[n] = ends.get(n, 0) + 1
+    odd = sum(1 for c in ends.values() if c % 2)
+    if odd > 2:
+        problems.append(f"route branches ({odd} loose ends)")
+    if problems:
+        sys.exit("refusing relation %s:\n  " % rel_id + "\n  ".join(problems))
 
 def fetch(rel_id):
     req = urllib.request.Request(f"https://api.openstreetmap.org/api/0.6/relation/{rel_id}/full",
                                  headers={"User-Agent": "israel-trails/1.0"})
     root = ET.fromstring(urllib.request.urlopen(req, timeout=60).read())
+    verify(root, rel_id)
     nodes = {n.get("id"): (float(n.get("lat")), float(n.get("lon"))) for n in root.iter("node")}
     ways = {w.get("id"): [nodes[nd.get("ref")] for nd in w.iter("nd")] for w in root.iter("way")}
     rel = next(r for r in root.iter("relation") if r.get("id") == str(rel_id))

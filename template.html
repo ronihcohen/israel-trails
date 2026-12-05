@@ -669,7 +669,7 @@ function trailFacts(t, heading = "h3") {
   // Footer: secondary actions on one side, source on the other
   const foot = el("div", { class: "facts-foot" });
   foot.append(el("div", { class: "more" }, amudAnanButton(t), shareButton(t)));
-  if (t.credit) foot.append(el("p", { class: "credit" }, "תודה ל-", el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name)));
+  if (t.credit) foot.append(el("p", { class: "credit" }, /^[\u0590-\u05FF]/.test(t.credit.name) ? "תודה ל" : "תודה ל-", el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name)));
   else if (t.osm_relation) foot.append(el("p", { class: "credit" }, "תוואי: ", el("a", { href: `https://www.openstreetmap.org/relation/${t.osm_relation}`, target: "_blank", rel: "noopener" }, "OpenStreetMap")));
   facts.append(foot);
   return facts;

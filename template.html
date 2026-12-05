@@ -455,7 +455,9 @@ const view3d = (() => {
         const layout = { "line-join": "round", "line-cap": "round" };
         map.addLayer({ id: "trail-casing", type: "line", source: "trail", layout, paint: { "line-color": "#ffffff", "line-width": 7, "line-opacity": .85 } });
         map.addLayer({ id: "trail", type: "line", source: "trail", layout, paint: { "line-color": "#e0245e", "line-width": 4 } });
-        new maplibregl.Marker({ color: "#2d6849" }).setLngLat(coords[0]).addTo(map);
+        // Start point as a draped circle: an HTML marker would sit at sea level, off the terrain.
+        map.addSource("start", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: coords[0] } } });
+        map.addLayer({ id: "start", type: "circle", source: "start", paint: { "circle-radius": 8, "circle-color": "#2d6849", "circle-stroke-color": "#ffffff", "circle-stroke-width": 3, "circle-pitch-alignment": "map" } });
         const lons = coords.map(p => p[0]), lats = coords.map(p => p[1]);
         overview = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
         frameOverview(0);

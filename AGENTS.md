@@ -2,7 +2,10 @@
 
 Static site of marked hiking trails in Israel, served by GitHub Pages from `main`
 (https://israel-trails.com/; the domain is set by the `CNAME` file, DNS at Spaceship). `./build.py` turns `trails.json`, `template.html`
-and `gpx/*.gpx` into `index.html`. Commit the generated `index.html` with your change.
+and `gpx/*.gpx` into `index.html`, and (via `tools/pages.py`) a static page per trail at
+`trails/<id>/index.html`, `about/index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
+Commit all generated files with your change. `og.png` (the share image) comes from
+`tools/make_og.py`; rerun it only when the hero design changes.
 
 **First rule: publish only trails we can stand behind.** A track on this site sends real people
 into the field. If a route can't be verified as a marked, open, walkable path, leave it out.
@@ -140,6 +143,14 @@ EOF
      and `--ignore-certificate-errors`.
   3. Open `https://israel-trails.com/`.
 - **After pushing to `main`**, wait for Pages to deploy, then load the live site and open the new trail.
+
+## Search engines
+
+- Each trail page carries its own title, description, canonical URL and JSON-LD
+  (`TouristAttraction` + `BreadcrumbList`); the home page has `WebSite` + `ItemList`.
+- The about page (`ABOUT` in `tools/pages.py`) explains the verification and the safety notice.
+  Keep it true: if the verification process changes, update it.
+- Don't show start coordinates as text; they live only in the Waze link and the JSON-LD.
 
 ## Misc
 

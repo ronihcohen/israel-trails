@@ -23,7 +23,7 @@ Static site at https://israel-trails.com, served by GitHub Pages (domain in `CNA
    (GLO-90), read locally: the 1° tiles are downloaded once from the AWS open-data bucket into
    `~/.cache/israel-trails/dem`, nothing is sent anywhere. Needs `rasterio` (`pip install rasterio`). The page draws the
    elevation profile from it.
-4. `./build.py` regenerates `index.html`.
+4. `./build.py` regenerates `index.html`, the per-trail pages under `trails/`, `about/`, `404.html`, `sitemap.xml` and `robots.txt`.
 
 The full add-and-verify checklist is in `AGENTS.md`.
 

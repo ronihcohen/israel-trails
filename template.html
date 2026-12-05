@@ -91,6 +91,20 @@ span.ri { color: var(--muted); }
 .region-head h2 { font-size: var(--step-3); }
 .region-head p { margin: 0; color: var(--muted); max-width: 40em; }
 
+/* filters */
+.filters { display: grid; gap: .7rem; margin-bottom: 2.25rem; padding: 1rem 1.1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; padding: 0; border: 0; }
+.fgroup legend { float: right; width: 6.5rem; font-size: .85rem; color: var(--muted); padding: 0; }
+.chip { font: inherit; font-size: .92rem; line-height: 1.2; padding: .38rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; gap: .35rem; align-items: baseline; }
+.chip .n { font-family: var(--font-data); font-size: .78rem; color: var(--muted); }
+.chip:hover { border-color: var(--pine); }
+.chip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: var(--pine-ink); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .8; }
+.chip:disabled { opacity: .4; cursor: default; border-color: var(--line); }
+.fstatus { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .65rem; }
+.fstatus button { font: inherit; background: none; border: 0; padding: 0; color: var(--pine); text-decoration: underline; cursor: pointer; }
+.empty { color: var(--muted); padding: 2rem 0; }
+
 /* trail card */
 .trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; }
 .map { position: relative; border-left: 1px solid var(--line); background: var(--sheet); }
@@ -137,6 +151,7 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
   .regions { border-right: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   .regions li::before { display: none; }
   .regions .ri { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
+  .fgroup legend { float: none; width: 100%; margin-bottom: .1rem; }
   .regions li.has .ri { border-color: var(--pine); }
   .axis { display: none; }
   .trail { grid-template-columns: 1fr; }
@@ -165,7 +180,7 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
       <ol class="regions" id="regions"></ol>
       <div class="axis"><span aria-hidden="true">▼</span>דרום</div>
     </nav>
-    <main id="main"></main>
+    <main id="main"><div class="filters" id="filters" aria-label="סינון מסלולים"></div><div id="results"></div></main>
   </div>
 
   <footer><div class="wrap">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth.</div></footer>
@@ -303,11 +318,65 @@ function openFromHash() {
   if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
 }
 
+// Filters: one choice per group ("הכל" = no filter). A multi-day trail is filtered as a whole.
+const FILTERS = [
+  { id: "dist", label: "מרחק", options: [
+    { id: "s", label: "עד 5 ק״מ", test: t => t.distance_km <= 5 },
+    { id: "m", label: "5–10 ק״מ", test: t => t.distance_km > 5 && t.distance_km <= 10 },
+    { id: "l", label: "10–20 ק״מ", test: t => t.distance_km > 10 && t.distance_km <= 20 },
+    { id: "xl", label: "מעל 20 ק״מ", test: t => t.distance_km > 20 },
+  ]},
+  { id: "time", label: "זמן הליכה", options: [
+    { id: "short", label: "עד שעתיים", test: t => !t.segments && t.walk_hours <= 2 },
+    { id: "half", label: "2–4 שעות", test: t => !t.segments && t.walk_hours > 2 && t.walk_hours <= 4 },
+    { id: "day", label: "יום שלם", test: t => !t.segments && t.walk_hours > 4 },
+    { id: "multi", label: "כמה ימים", test: t => !!t.segments },
+  ]},
+  { id: "type", label: "סוג", options: [
+    { id: "loop", label: "מעגלי", test: t => isLoop(t) },
+    { id: "line", label: "קווי", test: t => !isLoop(t) },
+  ]},
+];
+const chosen = {};
+function isLoop(t) { return t.loop ?? t.loop_gap_m < 300; }
+function matches(t, except) {
+  return FILTERS.every(g => g.id === except || !chosen[g.id] || g.options.find(o => o.id === chosen[g.id]).test(t));
+}
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  box.replaceChildren();
+  for (const g of FILTERS) {
+    const fs = el("fieldset", { class: "fgroup" }, el("legend", {}, g.label));
+    const pool = TRAILS.filter(t => matches(t, g.id));
+    const chip = (id, label, n) => {
+      const b = el("button", { type: "button", class: "chip", "aria-pressed": String((chosen[g.id] || null) === id) }, label);
+      if (n != null) { b.append(el("span", { class: "n" }, String(n))); if (!n && chosen[g.id] !== id) b.disabled = true; }
+      b.addEventListener("click", () => { chosen[g.id] = id; update(); });
+      return b;
+    };
+    fs.append(chip(null, "הכל"));
+    for (const o of g.options) fs.append(chip(o.id, o.label, pool.filter(o.test).length));
+    box.append(fs);
+  }
+  const shown = TRAILS.filter(t => matches(t)).length;
+  const status = el("div", { class: "fstatus" }, el("span", { "aria-live": "polite" }, shown === TRAILS.length ? `${TRAILS.length} מסלולים` : `${shown} מתוך ${TRAILS.length} מסלולים`));
+  if (Object.values(chosen).some(Boolean)) {
+    const reset = el("button", { type: "button" }, "ניקוי סינון");
+    reset.addEventListener("click", () => { for (const k in chosen) chosen[k] = null; update(); });
+    status.append(reset);
+  }
+  box.append(status);
+}
+
+function update() { renderFilters(); render(); }
+
 function render() {
   const list = document.getElementById("regions");
-  const main = document.getElementById("main");
+  const main = document.getElementById("results");
+  list.replaceChildren(); main.replaceChildren();
   for (const r of REGIONS) {
-    const trails = TRAILS.filter(t => t.region === r.id);
+    const trails = TRAILS.filter(t => t.region === r.id && matches(t));
     const li = el("li", { class: trails.length ? "has" : "" });
     const inner = trails.length ? el("a", { class: "ri", href: `#region-${r.id}` }) : el("span", { class: "ri", title: "עוד אין מסלולים באזור הזה" });
     inner.append(el("span", {}, r.name), el("span", { class: "count" }, String(trails.length)));
@@ -319,8 +388,9 @@ function render() {
     for (const t of trails) sec.append(trailCard(t));
     main.append(sec);
   }
+  if (!main.children.length) main.append(el("p", { class: "empty" }, "אין מסלולים שמתאימים לסינון הזה."));
 }
-render();
+update();
 openFromHash();
 addEventListener("hashchange", openFromHash);
 

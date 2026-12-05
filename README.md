@@ -5,9 +5,12 @@ Static site, served by GitHub Pages.
 
 ## Add a trail
 
-1. Add an entry to `trails.json` (`id`, `name`, `region`, `distance_km`, `walk_time`, `blurb`).
+1. Add an entry to `trails.json` (`id`, `name`, `region`, `distance_km`, `walk_time`, `walk_hours`, `blurb`).
+   `walk_hours` is a number (e.g. `2.5`) used by the walking-time filter; multi-day trails leave it out.
    Optional: `ascent_m`/`descent_m`, `notes` (list of `[label, text]`), `credit` (`{name, url}`),
-   `loop` (override the loop/linear guess from the GPX).
+   `loop` (override the loop/linear guess from the GPX),
+   `segments` (multi-day trails: a list of entries without `region`, each with its own `gpx/<id>.gpx`),
+   `transit` (`{items: [[label, text], …], checked}`: a collapsible public-transport section).
    Regions: `golan`, `galilee`, `carmel`, `center`, `jerusalem`, `shfela`, `judean`, `negev`, `eilat`.
 2. `tools/import_gpx.py <recorded.gpx> <id>` writes `gpx/<id>.gpx` with geometry only
    (no timestamps or device metadata; GPS jitter removed).

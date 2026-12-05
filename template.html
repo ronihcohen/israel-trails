@@ -91,6 +91,20 @@ span.ri { color: var(--muted); }
 .region-head h2 { font-size: var(--step-3); }
 .region-head p { margin: 0; color: var(--muted); max-width: 40em; }
 
+/* filters */
+.filters { display: grid; gap: .7rem; margin-bottom: 2.25rem; padding: 1rem 1.1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; padding: 0; border: 0; }
+.fgroup legend { float: right; width: 6.5rem; font-size: .85rem; color: var(--muted); padding: 0; }
+.chip { font: inherit; font-size: .92rem; line-height: 1.2; padding: .38rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; gap: .35rem; align-items: baseline; }
+.chip .n { font-family: var(--font-data); font-size: .78rem; color: var(--muted); }
+.chip:hover { border-color: var(--pine); }
+.chip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: var(--pine-ink); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .8; }
+.chip:disabled { opacity: .4; cursor: default; border-color: var(--line); }
+.fstatus { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .65rem; }
+.fstatus button { font: inherit; background: none; border: 0; padding: 0; color: var(--pine); text-decoration: underline; cursor: pointer; }
+.empty { color: var(--muted); padding: 2rem 0; }
+
 /* trail card */
 .trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; }
 .map { position: relative; border-left: 1px solid var(--line); background: var(--sheet); }
@@ -108,6 +122,16 @@ span.ri { color: var(--muted); }
 .notes div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; }
 .notes dt { color: var(--muted); font-size: .85rem; padding-top: .1rem; }
 .notes dd { margin: 0; }
+.segments { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: .6rem; }
+.segments h4 { font-size: var(--step-1); margin: 0 0 .2rem; }
+.segment { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 1.5rem; }
+.segment summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-weight: 600; }
+.segment summary .num { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.segment[open] summary { border-bottom: 1px solid var(--line); }
+.transit-body { padding: 1rem; display: grid; gap: .8rem; }
+.transit-body .checked { margin: 0; font-size: .85rem; color: var(--muted); }
+.segments + .segments { border-top: 0; padding-top: 0; }
+.segment-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 .credit { font-size: .85rem; color: var(--muted); }
 .credit a { color: var(--pine); }
 .coords { font-size: .85rem; color: var(--muted); }
@@ -120,6 +144,8 @@ span.ri { color: var(--muted); }
 .btn.ghost:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.btn.share { grid-column: 1 / -1; min-height: 2.4rem; border-style: dashed; font-weight: 600; font-size: .92rem; }
+.btn.share.done { border-style: solid; background: color-mix(in srgb, var(--pine) 12%, transparent); }
 
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); }
 footer .wrap { padding-block: 1.5rem 2.5rem; }
@@ -130,11 +156,13 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
   .regions { border-right: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   .regions li::before { display: none; }
   .regions .ri { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
+  .fgroup legend { float: none; width: 100%; margin-bottom: .1rem; }
   .regions li.has .ri { border-color: var(--pine); }
   .axis { display: none; }
   .trail { grid-template-columns: 1fr; }
   .map { border-left: 0; border-bottom: 1px solid var(--line); }
   .notes div { grid-template-columns: 1fr; gap: 0; }
+  .segment-body { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 </style>
@@ -157,7 +185,7 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
       <ol class="regions" id="regions"></ol>
       <div class="axis"><span aria-hidden="true">▼</span>דרום</div>
     </nav>
-    <main id="main"></main>
+    <main id="main"><div class="filters" id="filters" aria-label="סינון מסלולים"></div><div id="results"></div></main>
   </div>
 
   <footer><div class="wrap">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth.</div></footer>
@@ -230,10 +258,33 @@ function routeMap(t) {
 const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 
-function trailCard(t) {
-  const card = el("article", { class: "trail", id: t.id });
+const ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
+
+function trailLink(t) { return location.origin + location.pathname + "#" + t.id; }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }); ta.value = text;
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  }
+}
+function shareButton(t) {
+  const b = el("button", { type: "button", class: "btn ghost share", "aria-label": `העתקת קישור ל${t.name}` });
+  const label = el("span", {}, "העתקת קישור");
+  b.innerHTML = ICON_LINK; b.append(label);
+  b.addEventListener("click", async () => {
+    const ok = await copyText(trailLink(t));
+    label.textContent = ok ? "הקישור הועתק" : "לא הצלחתי להעתיק";
+    b.classList.toggle("done", ok);
+    clearTimeout(b._t); b._t = setTimeout(() => { label.textContent = "העתקת קישור"; b.classList.remove("done"); }, 2000);
+  });
+  return b;
+}
+
+function trailFacts(t, heading = "h3") {
   const facts = el("div", { class: "facts" });
-  facts.append(el("h3", {}, t.name));
+  if (heading) facts.append(el(heading, {}, t.name));
   facts.append(el("p", {}, t.blurb));
   if (t.notes) {
     const nl = el("dl", { class: "notes" });
@@ -263,23 +314,112 @@ function trailCard(t) {
   const nav = el("a", { class: "btn ghost", href: `https://waze.com/ul?ll=${lat},${lon}&navigate=yes`, target: "_blank", rel: "noopener", "aria-label": "ניווט לנקודת ההתחלה ב-Waze" });
   nav.innerHTML = ICON_PIN;
   nav.append("ניווט ב-Waze");
-  actions.append(btn, nav);
+  actions.append(btn, nav, shareButton(t));
   facts.append(actions);
 
   if (t.credit) {
     const a = el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name);
     facts.append(el("p", { class: "credit" }, "תודה ל-", a, " על המסלול"));
   }
+  return facts;
+}
 
-  card.append(routeMap(t), facts);
+function trailCard(t) {
+  const card = el("article", { class: "trail", id: t.id });
+  card.append(routeMap(t), trailFacts(t));
+  if (t.transit) {
+    const d = el("details", { class: "segment transit", id: `${t.id}-transit` });
+    d.append(el("summary", {}, el("span", {}, "איך מגיעים בתחבורה ציבורית")));
+    const nl = el("dl", { class: "notes" });
+    for (const [k, v] of t.transit.items) nl.append(el("div", {}, el("dt", {}, k), el("dd", {}, v)));
+    d.append(el("div", { class: "transit-body" }, nl, el("p", { class: "checked" }, t.transit.checked)));
+    card.append(el("section", { class: "segments" }, d));
+  }
+  if (t.segments) {
+    const segs = el("section", { class: "segments", "aria-labelledby": `seg-${t.id}` });
+    segs.append(el("h4", { id: `seg-${t.id}` }, `מקטעים (${t.segments.length})`));
+    for (const seg of t.segments) {
+      const d = el("details", { class: "segment", id: seg.id });
+      d.append(el("summary", {}, el("span", {}, seg.name), el("span", { class: "num" }, `${seg.distance_km.toFixed(1)} ק״מ`)));
+      d.append(el("div", { class: "segment-body" }, routeMap(seg), trailFacts(seg, null)));
+      segs.append(d);
+    }
+    card.append(segs);
+  }
   return card;
 }
 
+// open a segment when its link (#id) is followed
+function openFromHash() {
+  const id = location.hash && decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  let t = document.getElementById(id);
+  // the trail may be hidden by a filter: clear the filters and look again
+  if (!t && Object.values(chosen).some(Boolean)) { for (const k in chosen) chosen[k] = null; update(); t = document.getElementById(id); }
+  if (!t) return;
+  if (t.tagName === "DETAILS") t.open = true;
+  t.scrollIntoView();
+}
+
+// Filters: one choice per group ("הכל" = no filter). A multi-day trail is filtered as a whole.
+const FILTERS = [
+  { id: "dist", label: "מרחק", options: [
+    { id: "s", label: "עד 5 ק״מ", test: t => t.distance_km <= 5 },
+    { id: "m", label: "5–10 ק״מ", test: t => t.distance_km > 5 && t.distance_km <= 10 },
+    { id: "l", label: "10–20 ק״מ", test: t => t.distance_km > 10 && t.distance_km <= 20 },
+    { id: "xl", label: "מעל 20 ק״מ", test: t => t.distance_km > 20 },
+  ]},
+  { id: "time", label: "זמן הליכה", options: [
+    { id: "short", label: "עד שעתיים", test: t => !t.segments && t.walk_hours <= 2 },
+    { id: "half", label: "2–4 שעות", test: t => !t.segments && t.walk_hours > 2 && t.walk_hours <= 4 },
+    { id: "day", label: "יום שלם", test: t => !t.segments && t.walk_hours > 4 },
+    { id: "multi", label: "כמה ימים", test: t => !!t.segments },
+  ]},
+  { id: "type", label: "סוג", options: [
+    { id: "loop", label: "מעגלי", test: t => isLoop(t) },
+    { id: "line", label: "קווי", test: t => !isLoop(t) },
+  ]},
+];
+const chosen = {};
+function isLoop(t) { return t.loop ?? t.loop_gap_m < 300; }
+function matches(t, except) {
+  return FILTERS.every(g => g.id === except || !chosen[g.id] || g.options.find(o => o.id === chosen[g.id]).test(t));
+}
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  box.replaceChildren();
+  for (const g of FILTERS) {
+    const fs = el("fieldset", { class: "fgroup" }, el("legend", {}, g.label));
+    const pool = TRAILS.filter(t => matches(t, g.id));
+    const chip = (id, label, n) => {
+      const b = el("button", { type: "button", class: "chip", "aria-pressed": String((chosen[g.id] || null) === id) }, label);
+      if (n != null) { b.append(el("span", { class: "n" }, String(n))); if (!n && chosen[g.id] !== id) b.disabled = true; }
+      b.addEventListener("click", () => { chosen[g.id] = id; update(); });
+      return b;
+    };
+    fs.append(chip(null, "הכל"));
+    for (const o of g.options) fs.append(chip(o.id, o.label, pool.filter(o.test).length));
+    box.append(fs);
+  }
+  const shown = TRAILS.filter(t => matches(t)).length;
+  const status = el("div", { class: "fstatus" }, el("span", { "aria-live": "polite" }, shown === TRAILS.length ? `${TRAILS.length} מסלולים` : `${shown} מתוך ${TRAILS.length} מסלולים`));
+  if (Object.values(chosen).some(Boolean)) {
+    const reset = el("button", { type: "button" }, "ניקוי סינון");
+    reset.addEventListener("click", () => { for (const k in chosen) chosen[k] = null; update(); });
+    status.append(reset);
+  }
+  box.append(status);
+}
+
+function update() { renderFilters(); render(); }
+
 function render() {
   const list = document.getElementById("regions");
-  const main = document.getElementById("main");
+  const main = document.getElementById("results");
+  list.replaceChildren(); main.replaceChildren();
   for (const r of REGIONS) {
-    const trails = TRAILS.filter(t => t.region === r.id);
+    const trails = TRAILS.filter(t => t.region === r.id && matches(t));
     const li = el("li", { class: trails.length ? "has" : "" });
     const inner = trails.length ? el("a", { class: "ri", href: `#region-${r.id}` }) : el("span", { class: "ri", title: "עוד אין מסלולים באזור הזה" });
     inner.append(el("span", {}, r.name), el("span", { class: "count" }, String(trails.length)));
@@ -291,8 +431,11 @@ function render() {
     for (const t of trails) sec.append(trailCard(t));
     main.append(sec);
   }
+  if (!main.children.length) main.append(el("p", { class: "empty" }, "אין מסלולים שמתאימים לסינון הזה."));
 }
-render();
+update();
+openFromHash();
+addEventListener("hashchange", openFromHash);
 
 /* Hero: contour lines from a generated height field (marching squares), every 5th line an index contour. */
 (function topo() {

@@ -7,7 +7,7 @@ from geo import hav, project, rdp_mask
 
 ROOT = Path(__file__).resolve().parent
 
-def trail_data(t):
+def trail_data(t, parent=None):
     gpx = (ROOT / "gpx" / f"{t['id']}.gpx").read_text(encoding="utf-8")
     pts = [(float(a), float(b)) for a, b in re.findall(r'lat="([^"]+)" lon="([^"]+)"', gpx)]
     xy = project(pts)
@@ -20,11 +20,13 @@ def trail_data(t):
     w, h = maxx - minx, maxy - miny; size = max(w, h)
     minx -= (size - w) / 2; miny -= (size - h) / 2
     path = "M" + " L".join(f"{x - minx:.1f} {y - miny:.1f}" for x, y in simp)
+    if "segments" in t:
+        t = {**t, "segments": [trail_data(seg, t) for seg in t["segments"]]}
     return {**t,
             "loop_gap_m": round(hav(pts[0], pts[-1])),
             "start": [round(pts[0][0], 5), round(pts[0][1], 5)],
             "gpx_url": f"gpx/{t['id']}.gpx",
-            "gpx_name": t["name"].replace(":", " -") + ".gpx",
+            "gpx_name": (f"{parent['name']} - " if parent else "") + t["name"].replace(":", " -") + ".gpx",
             "svg": {"size": round(size, 1), "path": path,
                     "start": [round(xy[0][0] - minx, 1), round(xy[0][1] - miny, 1)],
                     "end": [round(xy[-1][0] - minx, 1), round(xy[-1][1] - miny, 1)]}}

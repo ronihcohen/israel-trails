@@ -147,15 +147,21 @@ span.ri { color: var(--muted); }
 .map { position: relative; border-left: 1px solid var(--line); background: var(--sheet); }
 .map svg { display: block; width: 100%; height: auto; aspect-ratio: 1; max-width: 100%; }
 .map figcaption { position: absolute; inset: auto .8rem .7rem auto; font-size: .78rem; color: var(--muted); }
-.facts { padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.1rem; align-content: start; }
-.facts h3 { font-size: var(--step-2); }
+.facts { padding: clamp(1.25rem, 3vw, 1.9rem); display: flex; flex-direction: column; gap: 1rem; }
+.facts h3 { font-size: var(--step-2); margin-top: -.35rem; }
 .facts p { margin: 0; }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem 1.25rem; margin: 0; padding-block: 1rem; border-block: 1px solid var(--line); }
-.stats div { display: grid; gap: .1rem; }
-.stats dt { font-size: .8rem; letter-spacing: .05em; color: var(--muted); }
-.stats dd { margin: 0; font-size: var(--step-1); font-weight: 600; }
-.stats dd small { font-size: .8rem; font-weight: 400; color: var(--muted); margin-inline-start: .25rem; }
-.stats dd small.note { display: block; margin: .1rem 0 0; }
+.facts .blurb { color: color-mix(in srgb, var(--ink) 78%, var(--sheet)); line-height: 1.65; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .6rem; line-height: 1.5; }
+.chip .blaze { flex: none; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--ground) 55%, var(--sheet)); }
+.stats div { display: flex; flex-direction: column; gap: .15rem; padding: .75rem .9rem; min-width: 0; }
+.stats div + div { border-inline-start: 1px solid var(--line); }
+.stats dd { margin: 0; order: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats dd small { font-size: .8rem; font-weight: 600; color: var(--muted); margin-inline-start: .3rem; }
+.stats dt { order: 1; font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.facts-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--line); }
+.facts-foot .credit { margin: 0; }
 .notes { display: grid; gap: .45rem; margin: 0; font-size: .95rem; }
 .notes div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; }
 .notes dt { color: var(--muted); font-size: .85rem; padding-top: .1rem; }
@@ -197,8 +203,8 @@ span.ri { color: var(--muted); }
 .btn.ghost:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 18px; height: 18px; flex: none; }
-.more { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-top: -.25rem; }
-.more .btn, .more .btn.share { min-height: 0; padding: .35rem .25rem; border: 0; background: none; color: var(--pine); font-weight: 600; font-size: .92rem; }
+.more { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
+.more .btn, .more .btn.share { min-height: 0; padding: .2rem 0; border: 0; background: none; color: var(--pine); font-weight: 600; font-size: .88rem; }
 .more .btn svg { width: 1.05em; height: 1.05em; }
 .more .btn:hover { background: none; text-decoration: underline; transform: none; }
 .map .map-3d { position: absolute; top: .7rem; inset-inline-start: .7rem; min-height: 0; padding: .4rem .8rem; font-size: .9rem; background: var(--sheet); color: var(--pine); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
@@ -608,29 +614,42 @@ function elevationProfile(t, mapFig) {
   return fig;
 }
 
+const MARKING = { red: ["#d32f2f", "אדום"], blue: ["#1f63c6", "כחול"], green: ["#2e8b3d", "ירוק"], black: ["#1d1d1d", "שחור"], orange: ["#ef7d00", "כתום"] };
+// Israeli trail blaze: a coloured band between two white ones
+function blaze(color) {
+  const svg = s("svg", { viewBox: "0 0 18 12", width: 21, height: 14, "aria-hidden": "true", class: "blaze" });
+  svg.append(s("rect", { x: .5, y: .5, width: 17, height: 11, rx: 1.5, fill: "#fff", stroke: "var(--line)" }),
+             s("rect", { x: .5, y: 4, width: 17, height: 4, fill: color }));
+  return svg;
+}
 function trailFacts(t, heading = "h3") {
   const facts = el("div", { class: "facts" });
+  const loop = t.loop ?? t.loop_gap_m < 300;
+  const oneWay = !!t.osm_relation && !loop;
+
+  const eyebrow = el("div", { class: "eyebrow" });
+  if (t.marking && MARKING[t.marking]) eyebrow.append(el("span", { class: "chip" }, blaze(MARKING[t.marking][0]), `סימון ${MARKING[t.marking][1]}`));
+  eyebrow.append(el("span", { class: "chip" }, loop ? "מסלול מעגלי" : "מסלול קווי"));
+  facts.append(eyebrow);
   if (heading) facts.append(el(heading, {}, t.name));
-  facts.append(el("p", {}, t.blurb));
+  facts.append(el("p", { class: "blurb" }, t.blurb));
   if (t.notes) {
     const nl = el("dl", { class: "notes" });
     for (const [k, v] of t.notes) nl.append(el("div", {}, el("dt", {}, k), el("dd", {}, v)));
     facts.append(nl);
   }
 
+  // Spec strip: value on top, label below; one typeface and size for every value
   const dl = el("dl", { class: "stats" });
   const stat = (label, value, unit) => {
-    const dd = el("dd", {}, unit ? el("span", { class: "num" }, value) : value);
+    const dd = el("dd", {}, value);
     if (unit) dd.append(el("small", {}, unit));
-    dl.append(el("div", {}, el("dt", {}, label), dd));
+    dl.append(el("div", {}, dd, el("dt", {}, label)));
   };
   stat("מרחק", t.distance_km.toFixed(1), "ק״מ");
-  const loop = t.loop ?? t.loop_gap_m < 300;
-  // OSM routes are one marked trail end to end: their walk time is one way
-  stat("זמן הליכה", ltrRanges(t.walk_time));
-  if (t.osm_relation && !loop) dl.lastChild.querySelector("dd").append(el("small", { class: "note" }, "לכיוון אחד"));
-  stat("סוג", loop ? "מעגלי" : "קווי");
-  if (t.ascent_m != null) { stat("עלייה מצטברת", t.ascent_m.toLocaleString("en-US"), "מ׳"); stat("ירידה מצטברת", t.descent_m.toLocaleString("en-US"), "מ׳"); }
+  stat(oneWay ? "הליכה, כיוון אחד" : "זמן הליכה", ltrRanges(t.walk_time));
+  const climb = t.ascent_m ?? t.climb_m;
+  if (climb != null) stat("עלייה מצטברת", climb.toLocaleString("en-US"), "מ׳");
   facts.append(dl);
 
   const [lat, lon] = t.start;
@@ -645,16 +664,14 @@ function trailFacts(t, heading = "h3") {
   nav.innerHTML = ICON_PIN;
   nav.append("ניווט ב-Waze");
   actions.append(btn, nav);
-  facts.append(actions, el("div", { class: "more" }, amudAnanButton(t), shareButton(t)));
+  facts.append(actions);
 
-  if (t.credit) {
-    const a = el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name);
-    facts.append(el("p", { class: "credit" }, "תודה ל-", a, " על המסלול"));
-  }
-  if (t.osm_relation) {
-    const a = el("a", { href: `https://www.openstreetmap.org/relation/${t.osm_relation}`, target: "_blank", rel: "noopener" }, "OpenStreetMap");
-    facts.append(el("p", { class: "credit" }, "תוואי השביל המסומן: ", a));
-  }
+  // Footer: secondary actions on one side, source on the other
+  const foot = el("div", { class: "facts-foot" });
+  foot.append(el("div", { class: "more" }, amudAnanButton(t), shareButton(t)));
+  if (t.credit) foot.append(el("p", { class: "credit" }, "תודה ל-", el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name)));
+  else if (t.osm_relation) foot.append(el("p", { class: "credit" }, "תוואי: ", el("a", { href: `https://www.openstreetmap.org/relation/${t.osm_relation}`, target: "_blank", rel: "noopener" }, "OpenStreetMap")));
+  facts.append(foot);
   return facts;
 }
 

@@ -210,7 +210,8 @@
     "walk_time": "כשעה",
     "blurb": "מקטע קצר של השביל האדום בשמורת יהודיה שבמרכז הגולן, לאורך ערוץ הבזלת של נחל יהודיה.",
     "walk_hours": 1,
-    "osm_relation": 1626817
+    "osm_relation": 1626817,
+    "marking": "red"
   },
   {
     "id": "nahal-zavitan-lower",
@@ -220,7 +221,8 @@
     "walk_time": "כחצי שעה",
     "blurb": "השביל השחור בערוץ נחל זויתן בשמורת יהודיה, אזור שידוע בעמודי הבזלת המשושים שלו.",
     "walk_hours": 0.5,
-    "osm_relation": 3200049
+    "osm_relation": 3200049,
+    "marking": "black"
   },
   {
     "id": "nahal-rosh-pina",
@@ -230,7 +232,8 @@
     "walk_time": "כשעה",
     "blurb": "שביל שחור לאורך נחל ראש פינה, מתחת למושבה הוותיקה במורדות המזרחיים של הגליל העליון.",
     "walk_hours": 1,
-    "osm_relation": 2204587
+    "osm_relation": 2204587,
+    "marking": "black"
   },
   {
     "id": "meron-summit",
@@ -240,7 +243,8 @@
     "walk_time": "כשעה",
     "blurb": "מסלול מעגלי סביב פסגת הר מירון, בחורש של אלונים ואדרים, עם תצפיות לגליל העליון.",
     "walk_hours": 1,
-    "osm_relation": 3640190
+    "osm_relation": 3640190,
+    "marking": "red"
   },
   {
     "id": "nahal-kziv",
@@ -250,7 +254,8 @@
     "walk_time": "כ-4 שעות",
     "blurb": "קטע ארוך של השביל הירוק בערוץ נחל כזיב שבמערב הגליל העליון, מתחת למבצר מונפור. רוב הדרך בצל עצים ולצד מעיינות.",
     "walk_hours": 4,
-    "osm_relation": 2240076
+    "osm_relation": 2240076,
+    "marking": "green"
   },
   {
     "id": "nahal-tavor-basalt-canyon",
@@ -260,7 +265,8 @@
     "walk_time": "כשעה וחצי",
     "blurb": "קטע מהשביל הכחול בנחל תבור, שעובר בקניון בזלת בגליל התחתון המזרחי. בחורף זורמים בו מים.",
     "walk_hours": 1.5,
-    "osm_relation": 2796001
+    "osm_relation": 2796001,
+    "marking": "blue"
   },
   {
     "id": "little-switzerland",
@@ -270,7 +276,8 @@
     "walk_time": "כשעה",
     "blurb": "שביל אדום ביער הכרמל באזור שוויצריה הקטנה, בין תצפיות מעל ואדיות מיוערים.",
     "walk_hours": 1,
-    "osm_relation": 3441022
+    "osm_relation": 3441022,
+    "marking": "red"
   },
   {
     "id": "nahal-poleg",
@@ -280,7 +287,8 @@
     "walk_time": "כשעתיים",
     "blurb": "השביל האדום של נחל פולג במישור החוף, בין שדות, מטעים וחורש. רוב הדרך על דרכי עפר, וחוצים את מסילת הרכבת בגשר.",
     "walk_hours": 2,
-    "osm_relation": 13792822
+    "osm_relation": 13792822,
+    "marking": "red"
   },
   {
     "id": "nahal-dolev",
@@ -290,7 +298,8 @@
     "walk_time": "כשעתיים",
     "blurb": "שביל שחור בנחל דולב, מערבית לירושלים, בין יער אורנים, טרסות ומעיינות קטנים.",
     "walk_hours": 2,
-    "osm_relation": 2534589
+    "osm_relation": 2534589,
+    "marking": "black"
   },
   {
     "id": "nahal-tzeelim-upper",
@@ -300,7 +309,8 @@
     "walk_time": "כ-5 שעות",
     "blurb": "קטע ארוך של השביל הירוק בערוץ העליון של נחל צאלים, צפונית-מזרחית לערד. ערוץ מדבר רחב ופתוח.",
     "walk_hours": 5,
-    "osm_relation": 1401974
+    "osm_relation": 1401974,
+    "marking": "green"
   },
   {
     "id": "nahal-kina",
@@ -310,7 +320,8 @@
     "walk_time": "כ-3 שעות",
     "blurb": "השביל הירוק בנחל קינה, ערוץ מדבר עם מצוקים בין ערד לדימונה.",
     "walk_hours": 3,
-    "osm_relation": 3467324
+    "osm_relation": 3467324,
+    "marking": "green"
   },
   {
     "id": "ramat-saharonim",
@@ -320,7 +331,8 @@
     "walk_time": "כשעה",
     "blurb": "שביל כחול ברמת סהרונים שבחלקו המזרחי של מכתש רמון, בין גבעות סלע צבעוניות.",
     "walk_hours": 1,
-    "osm_relation": 2142320
+    "osm_relation": 2142320,
+    "marking": "blue"
   },
   {
     "id": "nahal-gov",
@@ -330,7 +342,8 @@
     "walk_time": "כשעתיים",
     "blurb": "שביל ירוק בנחל גוב, ערוץ מדבר במזרח הנגב, ליד מעלה עקרבים.",
     "walk_hours": 2,
-    "osm_relation": 2189106
+    "osm_relation": 2189106,
+    "marking": "green"
   },
   {
     "id": "nahal-shualim",
@@ -340,7 +353,8 @@
     "walk_time": "כ-5 שעות",
     "blurb": "שביל ירוק לאורך נחל שועלים, ערוץ מדבר בנגב התיכון.",
     "walk_hours": 5,
-    "osm_relation": 5441761
+    "osm_relation": 5441761,
+    "marking": "green"
   },
   {
     "id": "borot-lotz",
@@ -350,7 +364,8 @@
     "walk_time": "כשעתיים",
     "blurb": "מסלול מעגלי במערב הר הנגב סביב בורות לוץ, בורות מים עתיקים שנחצבו בסלע.",
     "walk_hours": 2,
-    "osm_relation": 2189151
+    "osm_relation": 2189151,
+    "marking": "red"
   },
   {
     "id": "nahal-seifim",
@@ -360,6 +375,7 @@
     "walk_time": "כשעה",
     "blurb": "שביל ירוק קצר בנחל סעיפים שבהרי אילת, בין סלעי גרניט ומגמה כהים.",
     "walk_hours": 1,
-    "osm_relation": 13619903
+    "osm_relation": 13619903,
+    "marking": "green"
   }
 ]

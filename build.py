@@ -22,6 +22,13 @@ def trail_data(t, parent=None):
     path = "M" + " L".join(f"{x - minx:.1f} {y - miny:.1f}" for x, y in simp)
     eles = [float(e) for e in re.findall(r"<ele>([^<]+)</ele>", gpx)]
     prof = profile(pts, [(x - minx, y - miny) for x, y in xy], eles) if len(eles) == len(pts) else None
+    # Total climb from the terrain model, for trails without a recorded figure (5 m hysteresis: DEM jitter isn't climbing)
+    climb = None
+    if prof and t.get("ascent_m") is None:
+        climb, ref = 0, prof["e"][0]
+        for e in prof["e"]:
+            if e - ref >= 5: climb += e - ref; ref = e
+            elif e < ref: ref = e
     if "segments" in t:
         t = {**t, "segments": [trail_data(seg, t) for seg in t["segments"]]}
     return {**t,
@@ -32,7 +39,8 @@ def trail_data(t, parent=None):
             "svg": {"size": round(size, 1), "path": path,
                     "start": [round(xy[0][0] - minx, 1), round(xy[0][1] - miny, 1)],
                     "end": [round(xy[-1][0] - minx, 1), round(xy[-1][1] - miny, 1)]},
-            "profile": prof}
+            "profile": prof,
+            **({"climb_m": round(climb / 10) * 10} if climb is not None else {})}
 
 def profile(pts, xy, eles, n=200):
     """Distance/elevation samples, evenly spaced along the track, with each sample's map position."""

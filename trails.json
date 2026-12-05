@@ -223,16 +223,6 @@
     "osm_relation": 3200049
   },
   {
-    "id": "nahal-ayit",
-    "name": "נחל עיט",
-    "region": "golan",
-    "distance_km": 1.27,
-    "walk_time": "כחצי שעה",
-    "blurb": "שביל כחול קצר בערוץ בזלת במרכז הגולן. בחורף ובאביב יש בו מפל ובריכה.",
-    "walk_hours": 0.5,
-    "osm_relation": 16403772
-  },
-  {
     "id": "nahal-rosh-pina",
     "name": "נחל ראש פינה",
     "region": "golan",
@@ -251,16 +241,6 @@
     "blurb": "מסלול מעגלי סביב פסגת הר מירון, בחורש של אלונים ואדרים, עם תצפיות לגליל העליון.",
     "walk_hours": 1,
     "osm_relation": 3640190
-  },
-  {
-    "id": "nahal-akbara",
-    "name": "נחל עכברה",
-    "region": "golan",
-    "distance_km": 9.31,
-    "walk_time": "כ-3 שעות",
-    "blurb": "שביל כחול לאורך נחל עכברה, שיורד מדרום לצפת בין מצוקי גיר ומערות.",
-    "walk_hours": 3,
-    "osm_relation": 6158070
   },
   {
     "id": "nahal-kziv",
@@ -283,16 +263,6 @@
     "osm_relation": 2796001
   },
   {
-    "id": "nahal-tzalmon-lower",
-    "name": "נחל צלמון תחתון",
-    "region": "galilee",
-    "distance_km": 8.27,
-    "walk_time": "כ-3 שעות",
-    "blurb": "שביל כחול לאורך הערוץ התחתון של נחל צלמון, בדרכו אל הכנרת בין גבעות הגליל התחתון.",
-    "walk_hours": 3,
-    "osm_relation": 12876859
-  },
-  {
     "id": "little-switzerland",
     "name": "שוויצריה הקטנה",
     "region": "carmel",
@@ -301,26 +271,6 @@
     "blurb": "שביל אדום ביער הכרמל באזור שוויצריה הקטנה, בין תצפיות מעל ואדיות מיוערים.",
     "walk_hours": 1,
     "osm_relation": 3441022
-  },
-  {
-    "id": "nahal-hashofet",
-    "name": "סובב נחל השופט",
-    "region": "carmel",
-    "distance_km": 4.79,
-    "walk_time": "כשעתיים",
-    "blurb": "מסלול מעגלי ברמות מנשה לאורך נחל השופט, נחל קטן שזורמים בו מים ממעיינות רוב השנה.",
-    "walk_hours": 2,
-    "osm_relation": 18473633
-  },
-  {
-    "id": "tel-gador",
-    "name": "שביל גדור",
-    "region": "center",
-    "distance_km": 3.14,
-    "walk_time": "כשעה וחצי",
-    "blurb": "שביל כחול בשמורת גדור שעל חוף הים ליד גבעת אולגה, בין חולות, רכסי כורכר ושרידי תל עתיק.",
-    "walk_hours": 1.5,
-    "osm_relation": 3848253
   },
   {
     "id": "nahal-poleg",
@@ -401,16 +351,6 @@
     "blurb": "מסלול מעגלי במערב הר הנגב סביב בורות לוץ, בורות מים עתיקים שנחצבו בסלע.",
     "walk_hours": 2,
     "osm_relation": 2189151
-  },
-  {
-    "id": "arif-karkom",
-    "name": "שביל עריף-כרכום",
-    "region": "negev",
-    "distance_km": 18.27,
-    "walk_time": "כ-8 שעות",
-    "blurb": "שביל ארוך ומרוחק במערב הר הנגב, מאזור הר עריף לכיוון הר כרכום. חלק מהאזור הוא שטח אש, אז לפני היציאה בדקו מתי מותר להיכנס.",
-    "walk_hours": 8.0,
-    "osm_relation": 6414088
   },
   {
     "id": "nahal-seifim",

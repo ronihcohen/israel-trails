@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>סובב הר טייסים</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/15854313"><text>OpenStreetMap relation 15854313</text></link>
+  </metadata>
+  <trk>
+    <name>סובב הר טייסים</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="31.775033" lon="35.090163"/>
+      <trkpt lat="31.775334" lon="35.089999"/>
+      <trkpt lat="31.775576" lon="35.090034"/>
+      <trkpt lat="31.776020" lon="35.090507"/>
+      <trkpt lat="31.776051" lon="35.090587"/>
+      <trkpt lat="31.776088" lon="35.090836"/>
+      <trkpt lat="31.776080" lon="35.091068"/>
+      <trkpt lat="31.775817" lon="35.091479"/>
+      <trkpt lat="31.775599" lon="35.091630"/>
+      <trkpt lat="31.775278" lon="35.091817"/>
+      <trkpt lat="31.774878" lon="35.092220"/>
+      <trkpt lat="31.774468" lon="35.092413"/>
+      <trkpt lat="31.774185" lon="35.092498"/>
+      <trkpt lat="31.773336" lon="35.092279"/>
+      <trkpt lat="31.772497" lon="35.092214"/>
+      <trkpt lat="31.772031" lon="35.092397"/>
+      <trkpt lat="31.771621" lon="35.092504"/>
+      <trkpt lat="31.771156" lon="35.092472"/>
+      <trkpt lat="31.771037" lon="35.092086"/>
+      <trkpt lat="31.771055" lon="35.091742"/>
+      <trkpt lat="31.771174" lon="35.091334"/>
+      <trkpt lat="31.771503" lon="35.090975"/>
+      <trkpt lat="31.771585" lon="35.090803"/>
+      <trkpt lat="31.771549" lon="35.090632"/>
+      <trkpt lat="31.771466" lon="35.089960"/>
+      <trkpt lat="31.771500" lon="35.089869"/>
+      <trkpt lat="31.771539" lon="35.089881"/>
+      <trkpt lat="31.771695" lon="35.090160"/>
+      <trkpt lat="31.771750" lon="35.090063"/>
+      <trkpt lat="31.771739" lon="35.089972"/>
+      <trkpt lat="31.771614" lon="35.089755"/>
+      <trkpt lat="31.771585" lon="35.089621"/>
+      <trkpt lat="31.771640" lon="35.089452"/>
+      <trkpt lat="31.771772" lon="35.089309"/>
+      <trkpt lat="31.771914" lon="35.089431"/>
+      <trkpt lat="31.771988" lon="35.089425"/>
+      <trkpt lat="31.772031" lon="35.089348"/>
+      <trkpt lat="31.772049" lon="35.089011"/>
+      <trkpt lat="31.772163" lon="35.088750"/>
+      <trkpt lat="31.772226" lon="35.088673"/>
+      <trkpt lat="31.772326" lon="35.088656"/>
+      <trkpt lat="31.773430" lon="35.088676"/>
+      <trkpt lat="31.773627" lon="35.088799"/>
+      <trkpt lat="31.773966" lon="35.088898"/>
+      <trkpt lat="31.774355" lon="35.088878"/>
+      <trkpt lat="31.774430" lon="35.088796"/>
+      <trkpt lat="31.774468" lon="35.088699"/>
+      <trkpt lat="31.774500" lon="35.088534"/>
+    </trkseg>
+  </trk>
+</gpx>

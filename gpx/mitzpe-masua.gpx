@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>מצפה משואה</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/11776457"><text>OpenStreetMap relation 11776457</text></link>
+  </metadata>
+  <trk>
+    <name>מצפה משואה</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="31.660363" lon="34.922929"/>
+      <trkpt lat="31.660374" lon="34.923919"/>
+      <trkpt lat="31.660351" lon="34.923997"/>
+      <trkpt lat="31.660308" lon="34.924040"/>
+      <trkpt lat="31.660437" lon="34.924284"/>
+      <trkpt lat="31.660437" lon="34.924388"/>
+      <trkpt lat="31.660276" lon="34.924613"/>
+      <trkpt lat="31.660295" lon="34.924728"/>
+      <trkpt lat="31.660261" lon="34.924930"/>
+      <trkpt lat="31.660177" lon="34.925010"/>
+      <trkpt lat="31.660182" lon="34.925103"/>
+      <trkpt lat="31.660261" lon="34.925212"/>
+      <trkpt lat="31.660280" lon="34.925495"/>
+      <trkpt lat="31.660364" lon="34.925610"/>
+      <trkpt lat="31.660354" lon="34.925858"/>
+      <trkpt lat="31.660236" lon="34.926002"/>
+      <trkpt lat="31.660276" lon="34.926198"/>
+      <trkpt lat="31.660202" lon="34.926567"/>
+      <trkpt lat="31.660251" lon="34.926682"/>
+      <trkpt lat="31.660418" lon="34.926861"/>
+      <trkpt lat="31.660634" lon="34.926780"/>
+      <trkpt lat="31.661245" lon="34.926820"/>
+      <trkpt lat="31.661545" lon="34.926734"/>
+      <trkpt lat="31.661814" lon="34.926722"/>
+      <trkpt lat="31.661819" lon="34.926826"/>
+      <trkpt lat="31.661957" lon="34.926861"/>
+      <trkpt lat="31.662021" lon="34.926830"/>
+      <trkpt lat="31.662099" lon="34.926836"/>
+      <trkpt lat="31.662144" lon="34.926866"/>
+      <trkpt lat="31.662367" lon="34.926834"/>
+      <trkpt lat="31.662462" lon="34.927216"/>
+      <trkpt lat="31.662832" lon="34.926862"/>
+      <trkpt lat="31.662979" lon="34.926896"/>
+      <trkpt lat="31.662952" lon="34.926640"/>
+      <trkpt lat="31.663027" lon="34.926530"/>
+      <trkpt lat="31.663211" lon="34.926352"/>
+      <trkpt lat="31.663554" lon="34.926264"/>
+      <trkpt lat="31.663723" lon="34.926136"/>
+      <trkpt lat="31.663867" lon="34.926208"/>
+      <trkpt lat="31.663975" lon="34.926307"/>
+      <trkpt lat="31.664159" lon="34.926380"/>
+      <trkpt lat="31.664249" lon="34.926392"/>
+      <trkpt lat="31.664338" lon="34.926377"/>
+      <trkpt lat="31.665317" lon="34.925879"/>
+      <trkpt lat="31.665441" lon="34.925857"/>
+      <trkpt lat="31.665803" lon="34.925868"/>
+      <trkpt lat="31.665892" lon="34.925855"/>
+      <trkpt lat="31.666033" lon="34.925814"/>
+      <trkpt lat="31.666201" lon="34.925739"/>
+      <trkpt lat="31.666545" lon="34.925658"/>
+      <trkpt lat="31.666532" lon="34.925235"/>
+      <trkpt lat="31.666651" lon="34.924930"/>
+      <trkpt lat="31.666606" lon="34.924771"/>
+      <trkpt lat="31.666484" lon="34.924514"/>
+      <trkpt lat="31.666384" lon="34.924112"/>
+      <trkpt lat="31.666370" lon="34.923828"/>
+      <trkpt lat="31.666397" lon="34.923485"/>
+      <trkpt lat="31.666354" lon="34.923079"/>
+      <trkpt lat="31.666359" lon="34.922986"/>
+      <trkpt lat="31.666448" lon="34.922666"/>
+    </trkseg>
+  </trk>
+</gpx>

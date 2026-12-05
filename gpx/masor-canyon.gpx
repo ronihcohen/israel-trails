@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>קניון מסור</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/2165457"><text>OpenStreetMap relation 2165457</text></link>
+  </metadata>
+  <trk>
+    <name>קניון מסור</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="30.752287" lon="35.123987"/>
+      <trkpt lat="30.752048" lon="35.122913"/>
+      <trkpt lat="30.752158" lon="35.122316"/>
+      <trkpt lat="30.752138" lon="35.122055"/>
+      <trkpt lat="30.751969" lon="35.121730"/>
+      <trkpt lat="30.751922" lon="35.121451"/>
+      <trkpt lat="30.751756" lon="35.121344"/>
+      <trkpt lat="30.751835" lon="35.121225"/>
+      <trkpt lat="30.751794" lon="35.121111"/>
+      <trkpt lat="30.751884" lon="35.121127"/>
+      <trkpt lat="30.751805" lon="35.121106"/>
+      <trkpt lat="30.751845" lon="35.121022"/>
+      <trkpt lat="30.751604" lon="35.120944"/>
+      <trkpt lat="30.751538" lon="35.121044"/>
+      <trkpt lat="30.751455" lon="35.120893"/>
+      <trkpt lat="30.751504" lon="35.120776"/>
+      <trkpt lat="30.751744" lon="35.120782"/>
+      <trkpt lat="30.751537" lon="35.120609"/>
+      <trkpt lat="30.751414" lon="35.120729"/>
+      <trkpt lat="30.751487" lon="35.120482"/>
+      <trkpt lat="30.751409" lon="35.120438"/>
+      <trkpt lat="30.751413" lon="35.120280"/>
+      <trkpt lat="30.751586" lon="35.120225"/>
+      <trkpt lat="30.751165" lon="35.120010"/>
+      <trkpt lat="30.751013" lon="35.119952"/>
+      <trkpt lat="30.751109" lon="35.119474"/>
+      <trkpt lat="30.750984" lon="35.119417"/>
+      <trkpt lat="30.751013" lon="35.119321"/>
+      <trkpt lat="30.750920" lon="35.119234"/>
+      <trkpt lat="30.750951" lon="35.119141"/>
+      <trkpt lat="30.751002" lon="35.119193"/>
+      <trkpt lat="30.751131" lon="35.118941"/>
+      <trkpt lat="30.751039" lon="35.118836"/>
+      <trkpt lat="30.751026" lon="35.118601"/>
+      <trkpt lat="30.750739" lon="35.118708"/>
+      <trkpt lat="30.750560" lon="35.118559"/>
+      <trkpt lat="30.750063" lon="35.118480"/>
+      <trkpt lat="30.749910" lon="35.118322"/>
+      <trkpt lat="30.749496" lon="35.118206"/>
+      <trkpt lat="30.749215" lon="35.118022"/>
+      <trkpt lat="30.748843" lon="35.118007"/>
+      <trkpt lat="30.748694" lon="35.117897"/>
+      <trkpt lat="30.748564" lon="35.117737"/>
+      <trkpt lat="30.748514" lon="35.117804"/>
+      <trkpt lat="30.748332" lon="35.117816"/>
+      <trkpt lat="30.748163" lon="35.117777"/>
+      <trkpt lat="30.748024" lon="35.117722"/>
+      <trkpt lat="30.747809" lon="35.117702"/>
+      <trkpt lat="30.747736" lon="35.117593"/>
+      <trkpt lat="30.746997" lon="35.117544"/>
+      <trkpt lat="30.746810" lon="35.117896"/>
+      <trkpt lat="30.746728" lon="35.118087"/>
+      <trkpt lat="30.746731" lon="35.118263"/>
+      <trkpt lat="30.746299" lon="35.118780"/>
+      <trkpt lat="30.746092" lon="35.118911"/>
+      <trkpt lat="30.746051" lon="35.119137"/>
+      <trkpt lat="30.745893" lon="35.119223"/>
+      <trkpt lat="30.745798" lon="35.119213"/>
+      <trkpt lat="30.745386" lon="35.119076"/>
+      <trkpt lat="30.745375" lon="35.119231"/>
+      <trkpt lat="30.745285" lon="35.119390"/>
+      <trkpt lat="30.745107" lon="35.119416"/>
+      <trkpt lat="30.745215" lon="35.119591"/>
+      <trkpt lat="30.745308" lon="35.119852"/>
+      <trkpt lat="30.745344" lon="35.120057"/>
+      <trkpt lat="30.745510" lon="35.120488"/>
+      <trkpt lat="30.745727" lon="35.120612"/>
+      <trkpt lat="30.746154" lon="35.121527"/>
+      <trkpt lat="30.746471" lon="35.121852"/>
+      <trkpt lat="30.746449" lon="35.122111"/>
+      <trkpt lat="30.746803" lon="35.122904"/>
+    </trkseg>
+  </trk>
+</gpx>

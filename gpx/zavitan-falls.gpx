@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>מפל זויתן</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/1558739"><text>OpenStreetMap relation 1558739</text></link>
+  </metadata>
+  <trk>
+    <name>מפל זויתן</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="32.941720" lon="35.700959"><ele>190</ele></trkpt>
+      <trkpt lat="32.947082" lon="35.702342"><ele>216</ele></trkpt>
+      <trkpt lat="32.948697" lon="35.704864"><ele>219</ele></trkpt>
+      <trkpt lat="32.952525" lon="35.706273"><ele>235</ele></trkpt>
+      <trkpt lat="32.952536" lon="35.706109"><ele>235</ele></trkpt>
+      <trkpt lat="32.952468" lon="35.705976"><ele>229</ele></trkpt>
+      <trkpt lat="32.952320" lon="35.705761"><ele>237</ele></trkpt>
+      <trkpt lat="32.951980" lon="35.705578"><ele>237</ele></trkpt>
+      <trkpt lat="32.951879" lon="35.705479"><ele>237</ele></trkpt>
+      <trkpt lat="32.951819" lon="35.705375"><ele>237</ele></trkpt>
+      <trkpt lat="32.951792" lon="35.705241"><ele>237</ele></trkpt>
+      <trkpt lat="32.952002" lon="35.704258"><ele>239</ele></trkpt>
+      <trkpt lat="32.952064" lon="35.703802"><ele>239</ele></trkpt>
+      <trkpt lat="32.952898" lon="35.701884"><ele>241</ele></trkpt>
+      <trkpt lat="32.953179" lon="35.701007"><ele>241</ele></trkpt>
+      <trkpt lat="32.953251" lon="35.700285"><ele>241</ele></trkpt>
+      <trkpt lat="32.953698" lon="35.699089"><ele>237</ele></trkpt>
+      <trkpt lat="32.953741" lon="35.698792"><ele>237</ele></trkpt>
+      <trkpt lat="32.953777" lon="35.698681"><ele>237</ele></trkpt>
+      <trkpt lat="32.954315" lon="35.697350"><ele>230</ele></trkpt>
+      <trkpt lat="32.954591" lon="35.696234"><ele>224</ele></trkpt>
+      <trkpt lat="32.955286" lon="35.695938"><ele>225</ele></trkpt>
+      <trkpt lat="32.956207" lon="35.694590"><ele>218</ele></trkpt>
+      <trkpt lat="32.956958" lon="35.694174"><ele>219</ele></trkpt>
+      <trkpt lat="32.957252" lon="35.693873"><ele>218</ele></trkpt>
+      <trkpt lat="32.957285" lon="35.693516"><ele>218</ele></trkpt>
+      <trkpt lat="32.958033" lon="35.692044"><ele>219</ele></trkpt>
+      <trkpt lat="32.958827" lon="35.691720"><ele>221</ele></trkpt>
+      <trkpt lat="32.958873" lon="35.691579"><ele>218</ele></trkpt>
+      <trkpt lat="32.958927" lon="35.691488"><ele>218</ele></trkpt>
+      <trkpt lat="32.958990" lon="35.691433"><ele>218</ele></trkpt>
+      <trkpt lat="32.959345" lon="35.691215"><ele>219</ele></trkpt>
+      <trkpt lat="32.959753" lon="35.690930"><ele>219</ele></trkpt>
+      <trkpt lat="32.959848" lon="35.690847"><ele>219</ele></trkpt>
+      <trkpt lat="32.959926" lon="35.690813"><ele>214</ele></trkpt>
+      <trkpt lat="32.960099" lon="35.690816"><ele>210</ele></trkpt>
+      <trkpt lat="32.960629" lon="35.690615"><ele>210</ele></trkpt>
+      <trkpt lat="32.960792" lon="35.690139"><ele>210</ele></trkpt>
+      <trkpt lat="32.960840" lon="35.690109"><ele>216</ele></trkpt>
+      <trkpt lat="32.961247" lon="35.689995"><ele>216</ele></trkpt>
+      <trkpt lat="32.961444" lon="35.690020"><ele>216</ele></trkpt>
+      <trkpt lat="32.961639" lon="35.689690"><ele>218</ele></trkpt>
+      <trkpt lat="32.961831" lon="35.689578"><ele>223</ele></trkpt>
+      <trkpt lat="32.961955" lon="35.689463"><ele>223</ele></trkpt>
+      <trkpt lat="32.962297" lon="35.689715"><ele>223</ele></trkpt>
+      <trkpt lat="32.962348" lon="35.689813"><ele>223</ele></trkpt>
+      <trkpt lat="32.962297" lon="35.689872"><ele>223</ele></trkpt>
+      <trkpt lat="32.962092" lon="35.689919"><ele>223</ele></trkpt>
+      <trkpt lat="32.962114" lon="35.690243"><ele>221</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

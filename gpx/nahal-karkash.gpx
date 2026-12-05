@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>נחל קרקש</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/3438295"><text>OpenStreetMap relation 3438295</text></link>
+  </metadata>
+  <trk>
+    <name>נחל קרקש</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="30.854031" lon="34.770589"/>
+      <trkpt lat="30.853918" lon="34.770568"/>
+      <trkpt lat="30.853619" lon="34.770160"/>
+      <trkpt lat="30.853444" lon="34.770037"/>
+      <trkpt lat="30.853376" lon="34.769895"/>
+      <trkpt lat="30.853261" lon="34.769996"/>
+      <trkpt lat="30.852928" lon="34.770123"/>
+      <trkpt lat="30.852836" lon="34.770212"/>
+      <trkpt lat="30.852716" lon="34.770423"/>
+      <trkpt lat="30.852712" lon="34.770563"/>
+      <trkpt lat="30.852539" lon="34.770941"/>
+      <trkpt lat="30.852607" lon="34.771133"/>
+      <trkpt lat="30.852353" lon="34.771222"/>
+      <trkpt lat="30.852229" lon="34.771316"/>
+      <trkpt lat="30.852201" lon="34.771786"/>
+      <trkpt lat="30.852063" lon="34.771892"/>
+      <trkpt lat="30.851819" lon="34.772018"/>
+      <trkpt lat="30.851616" lon="34.772247"/>
+      <trkpt lat="30.851492" lon="34.772285"/>
+      <trkpt lat="30.851326" lon="34.772206"/>
+      <trkpt lat="30.851183" lon="34.772220"/>
+      <trkpt lat="30.850953" lon="34.772285"/>
+      <trkpt lat="30.850838" lon="34.772429"/>
+      <trkpt lat="30.850686" lon="34.772724"/>
+      <trkpt lat="30.850538" lon="34.772875"/>
+      <trkpt lat="30.850238" lon="34.773375"/>
+      <trkpt lat="30.849886" lon="34.773231"/>
+      <trkpt lat="30.849254" lon="34.772892"/>
+      <trkpt lat="30.849148" lon="34.772957"/>
+      <trkpt lat="30.848900" lon="34.772830"/>
+      <trkpt lat="30.848640" lon="34.772851"/>
+      <trkpt lat="30.848219" lon="34.773056"/>
+      <trkpt lat="30.847961" lon="34.773216"/>
+      <trkpt lat="30.847759" lon="34.773320"/>
+      <trkpt lat="30.847425" lon="34.773268"/>
+      <trkpt lat="30.847255" lon="34.773465"/>
+      <trkpt lat="30.847069" lon="34.773715"/>
+      <trkpt lat="30.846963" lon="34.773768"/>
+      <trkpt lat="30.846661" lon="34.773996"/>
+      <trkpt lat="30.846846" lon="34.774517"/>
+      <trkpt lat="30.846872" lon="34.774868"/>
+      <trkpt lat="30.846742" lon="34.775042"/>
+      <trkpt lat="30.846495" lon="34.775125"/>
+      <trkpt lat="30.846164" lon="34.775021"/>
+      <trkpt lat="30.845068" lon="34.774939"/>
+      <trkpt lat="30.844717" lon="34.774859"/>
+    </trkseg>
+  </trk>
+</gpx>

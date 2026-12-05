@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>נחל יעלים</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/9333016"><text>OpenStreetMap relation 9333016</text></link>
+  </metadata>
+  <trk>
+    <name>נחל יעלים</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="31.245761" lon="35.206497"/>
+      <trkpt lat="31.245794" lon="35.206566"/>
+      <trkpt lat="31.246270" lon="35.207146"/>
+      <trkpt lat="31.246564" lon="35.207446"/>
+      <trkpt lat="31.246842" lon="35.207689"/>
+      <trkpt lat="31.247087" lon="35.207848"/>
+      <trkpt lat="31.247572" lon="35.208102"/>
+      <trkpt lat="31.248250" lon="35.208328"/>
+      <trkpt lat="31.248415" lon="35.208397"/>
+      <trkpt lat="31.248578" lon="35.208514"/>
+      <trkpt lat="31.248765" lon="35.208335"/>
+      <trkpt lat="31.248928" lon="35.208625"/>
+      <trkpt lat="31.248675" lon="35.209063"/>
+      <trkpt lat="31.248535" lon="35.209609"/>
+      <trkpt lat="31.248535" lon="35.210310"/>
+      <trkpt lat="31.247020" lon="35.211852"/>
+      <trkpt lat="31.246047" lon="35.213558"/>
+      <trkpt lat="31.246272" lon="35.213810"/>
+      <trkpt lat="31.246000" lon="35.213777"/>
+      <trkpt lat="31.245804" lon="35.214105"/>
+      <trkpt lat="31.245178" lon="35.214685"/>
+      <trkpt lat="31.244869" lon="35.215462"/>
+      <trkpt lat="31.244869" lon="35.216074"/>
+      <trkpt lat="31.244626" lon="35.216435"/>
+      <trkpt lat="31.244579" lon="35.216709"/>
+      <trkpt lat="31.244270" lon="35.217048"/>
+      <trkpt lat="31.244392" lon="35.217835"/>
+      <trkpt lat="31.243840" lon="35.219476"/>
+      <trkpt lat="31.243335" lon="35.220286"/>
+      <trkpt lat="31.242830" lon="35.220668"/>
+      <trkpt lat="31.242381" lon="35.221653"/>
+      <trkpt lat="31.241343" lon="35.220986"/>
+      <trkpt lat="31.240660" lon="35.220997"/>
+      <trkpt lat="31.241100" lon="35.221325"/>
+      <trkpt lat="31.240819" lon="35.221587"/>
+      <trkpt lat="31.240651" lon="35.221522"/>
+      <trkpt lat="31.240511" lon="35.221795"/>
+      <trkpt lat="31.240024" lon="35.221719"/>
+      <trkpt lat="31.239763" lon="35.221412"/>
+      <trkpt lat="31.239632" lon="35.221084"/>
+      <trkpt lat="31.239342" lon="35.220537"/>
+      <trkpt lat="31.238481" lon="35.218240"/>
+      <trkpt lat="31.238724" lon="35.217835"/>
+      <trkpt lat="31.239127" lon="35.217595"/>
+      <trkpt lat="31.239706" lon="35.216906"/>
+      <trkpt lat="31.239688" lon="35.216271"/>
+      <trkpt lat="31.239819" lon="35.215899"/>
+      <trkpt lat="31.240127" lon="35.215921"/>
+      <trkpt lat="31.240408" lon="35.215702"/>
+      <trkpt lat="31.240595" lon="35.215112"/>
+      <trkpt lat="31.240969" lon="35.214740"/>
+      <trkpt lat="31.240847" lon="35.214554"/>
+      <trkpt lat="31.240838" lon="35.214324"/>
+      <trkpt lat="31.241390" lon="35.213022"/>
+      <trkpt lat="31.241745" lon="35.211338"/>
+      <trkpt lat="31.241408" lon="35.210649"/>
+      <trkpt lat="31.241362" lon="35.209959"/>
+      <trkpt lat="31.241193" lon="35.209205"/>
+      <trkpt lat="31.241689" lon="35.208264"/>
+      <trkpt lat="31.241829" lon="35.207575"/>
+      <trkpt lat="31.242213" lon="35.207061"/>
+      <trkpt lat="31.243503" lon="35.207542"/>
+      <trkpt lat="31.243896" lon="35.207433"/>
+      <trkpt lat="31.244448" lon="35.207028"/>
+      <trkpt lat="31.244944" lon="35.206984"/>
+      <trkpt lat="31.245103" lon="35.206689"/>
+      <trkpt lat="31.245449" lon="35.206634"/>
+      <trkpt lat="31.245739" lon="35.206502"/>
+    </trkseg>
+  </trk>
+</gpx>

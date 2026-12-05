@@ -169,6 +169,7 @@ span.ri { color: var(--muted); }
 .profile figcaption { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; color: var(--muted); }
 .profile .ph { font-weight: 600; color: var(--ink); }
 .profile .num { font-family: var(--font-data); unicode-bidi: isolate; }
+.profile .num .unit { font-family: var(--font-body); margin-inline-start: .6em; }
 .profile-svg { width: 100%; height: auto; display: block; touch-action: pan-y; overflow: visible; }
 .profile-svg .pg { stroke: var(--grid); stroke-width: 1; }
 .profile-svg .paxis { stroke: var(--line); stroke-width: 1.2; }
@@ -351,7 +352,7 @@ function elevationProfile(t, mapFig) {
   const p = t.profile;
   // narrow screens get a narrower drawing so the labels stay ~11px instead of shrinking to half
   const narrow = matchMedia("(max-width: 700px)").matches;
-  const W = narrow ? 340 : 640, H = narrow ? 190 : 200, L = narrow ? 36 : 46, R = narrow ? 8 : 14, T = 16, B = 30, iw = W - L - R, ih = H - T - B;
+  const W = narrow ? 340 : 640, H = narrow ? 204 : 214, L = narrow ? 36 : 46, R = narrow ? 8 : 14, T = 30, B = 30, iw = W - L - R, ih = H - T - B;
   const total = p.d[p.d.length - 1];
   const lo = Math.min(...p.e), hi = Math.max(...p.e);
   const ys = niceStep(Math.max(hi - lo, 20), 4, [10, 20, 25, 50, 100, 200, 250, 500]);
@@ -372,7 +373,7 @@ function elevationProfile(t, mapFig) {
     if (d) svg.append(s("line", { x1: X(d), x2: X(d), y1: T, y2: T + ih, class: "pg" }));
     label(X(d), H - 10, d ? String(+d.toFixed(1)) : "0 ק״מ", d ? "middle" : "start");
   }
-  label(L - 8, T - 4, "מ׳", "end");
+  label(L - 8, T - 16, "מ׳", "end"); // its own row, clear of the top tick
   const line = p.d.map((d, i) => `${i ? "L" : "M"}${X(d).toFixed(1)} ${Y(p.e[i]).toFixed(1)}`).join(" ");
   svg.append(s("path", { d: `${line} L${X(total)} ${T + ih} L${L} ${T + ih} Z`, fill: `url(#${gid})` }));
   svg.append(s("path", { d: line, class: "pline" }));
@@ -414,7 +415,7 @@ function elevationProfile(t, mapFig) {
 
   const fig = el("figure", { class: "profile" });
   fig.append(el("figcaption", {}, el("span", { class: "ph" }, "גובה לאורך המסלול"), el("span", { class: "num" }, `${lo}–${hi} מ׳`)), svg);
-  fig.querySelector(".num").textContent = ltrRanges(`${lo}–${hi}`) + " מ׳";
+  fig.querySelector(".num").replaceChildren(ltrRanges(`${lo}–${hi}`), el("span", { class: "unit" }, "מ׳"));
   return fig;
 }
 

@@ -141,6 +141,8 @@ span.ri { color: var(--muted); }
 .btn.ghost:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.btn.share { grid-column: 1 / -1; min-height: 2.4rem; border-style: dashed; font-weight: 600; font-size: .92rem; }
+.btn.share.done { border-style: solid; background: color-mix(in srgb, var(--pine) 12%, transparent); }
 
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); }
 footer .wrap { padding-block: 1.5rem 2.5rem; }
@@ -253,6 +255,30 @@ function routeMap(t) {
 const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 
+const ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
+
+function trailLink(t) { return location.origin + location.pathname + "#" + t.id; }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }); ta.value = text;
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  }
+}
+function shareButton(t) {
+  const b = el("button", { type: "button", class: "btn ghost share", "aria-label": `העתקת קישור ל${t.name}` });
+  const label = el("span", {}, "העתקת קישור");
+  b.innerHTML = ICON_LINK; b.append(label);
+  b.addEventListener("click", async () => {
+    const ok = await copyText(trailLink(t));
+    label.textContent = ok ? "הקישור הועתק" : "לא הצלחתי להעתיק";
+    b.classList.toggle("done", ok);
+    clearTimeout(b._t); b._t = setTimeout(() => { label.textContent = "העתקת קישור"; b.classList.remove("done"); }, 2000);
+  });
+  return b;
+}
+
 function trailFacts(t, heading = "h3") {
   const facts = el("div", { class: "facts" });
   if (heading) facts.append(el(heading, {}, t.name));
@@ -285,7 +311,7 @@ function trailFacts(t, heading = "h3") {
   const nav = el("a", { class: "btn ghost", href: `https://waze.com/ul?ll=${lat},${lon}&navigate=yes`, target: "_blank", rel: "noopener", "aria-label": "ניווט לנקודת ההתחלה ב-Waze" });
   nav.innerHTML = ICON_PIN;
   nav.append("ניווט ב-Waze");
-  actions.append(btn, nav);
+  actions.append(btn, nav, shareButton(t));
   facts.append(actions);
 
   if (t.credit) {
@@ -314,8 +340,14 @@ function trailCard(t) {
 
 // open a segment when its link (#id) is followed
 function openFromHash() {
-  const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
+  const id = location.hash && decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  let t = document.getElementById(id);
+  // the trail may be hidden by a filter: clear the filters and look again
+  if (!t && Object.values(chosen).some(Boolean)) { for (const k in chosen) chosen[k] = null; update(); t = document.getElementById(id); }
+  if (!t) return;
+  if (t.tagName === "DETAILS") t.open = true;
+  t.scrollIntoView();
 }
 
 // Filters: one choice per group ("הכל" = no filter). A multi-day trail is filtered as a whole.

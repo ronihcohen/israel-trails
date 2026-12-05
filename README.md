@@ -17,12 +17,14 @@ Static site, served by GitHub Pages.
    Or, for a marked trail that exists as an OpenStreetMap hiking route:
    `tools/import_osm.py <relation-id> <id>`, and set `osm_relation` in `trails.json`
    (it refuses routes that are unmarked, closed to walkers, tagged fixme, broken or branching;
-   also look at the track over a topo map before publishing).
+   then review it with `tools/review_track.py <id>`, which draws it over topo and satellite maps).
    (the card then links to it, and the walk time reads as one way for linear routes).
 3. `tools/add_elevation.py <id>` adds `<ele>` to each point from the Copernicus 90 m terrain model
    (via the Open-Meteo elevation API; only the track coordinates are sent). The page draws the
    elevation profile from it.
 4. `./build.py` regenerates `index.html`.
+
+The full add-and-verify checklist is in `AGENTS.md`.
 
 Write names and blurbs yourself; don't copy text, photos or GPX files from other trail sites.
 Trail geometry from OpenStreetMap is © OpenStreetMap contributors, under the ODbL;

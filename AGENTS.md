@@ -1,0 +1,146 @@
+# Agent guide: israel-trails
+
+Static site of marked hiking trails in Israel, served by GitHub Pages from `main`
+(https://ronihcohen.github.io/israel-trails/). `./build.py` turns `trails.json`, `template.html`
+and `gpx/*.gpx` into `index.html`. Commit the generated `index.html` with your change.
+
+**First rule: publish only trails we can stand behind.** A track on this site sends real people
+into the field. If a route can't be verified as a marked, open, walkable path, leave it out.
+Fewer trails is fine. A wrong trail is not.
+
+## Content rules
+
+- Track geometry comes from one of two places only:
+  - OpenStreetMap hiking-route relations (ODbL);
+  - a GPX the owner recorded themselves.
+- Never take text, photos, ratings or GPX files from other trail websites or apps.
+  Don't paraphrase their descriptions either.
+- Names and blurbs are written in our own words and state only facts checked on the map:
+  - where it is;
+  - loop or one-way;
+  - the marking colour;
+  - notable features visible on the map, such as a spring, a ruin or a canyon.
+- Don't invent difficulty, water availability, seasons or closures you haven't confirmed.
+- Don't stitch a route together between place names with a router. Use a route that is mapped as one route.
+- Keep OSM attribution, which `import_osm.py` and the template already handle:
+  - the site footer;
+  - the trail card (links to the relation);
+  - the GPX metadata.
+
+## Adding a trail from OSM
+
+1. **Find a candidate relation**: `type=route`, `route=hiking`, in Israel, with `osmc:symbol`.
+   - Use the OSM API: `https://api.openstreetmap.org/api/0.6/relation/<id>/full`.
+   - Or use the relation page on openstreetmap.org.
+   - Overpass is often overloaded; when it works, query by `route=hiking` within an area.
+   - Prefer routes with `operator=itc` (Israel Trails Committee marking).
+   - Day hikes only, roughly 1–20 km.
+2. **Add an entry to `trails.json`**, a list ordered by region (north → south):
+   ```json
+   {"id": "nahal-example", "name": "נחל לדוגמה", "region": "galilee",
+    "distance_km": 4.2, "walk_time": "כשעתיים", "walk_hours": 2,
+    "blurb": "…", "osm_relation": 1234567, "marking": "green"}
+   ```
+   - `region` is one of `golan`, `galilee`, `carmel`, `center`, `jerusalem`, `shfela`,
+     `judean`, `negev`, `eilat`.
+   - `marking` is the colour in `osmc:symbol`: the third field, e.g. `green:white:green_stripe` → `green`.
+     Values: `red`, `blue`, `green`, `black`, `orange`, `purple`.
+   - `distance_km` is the length of the imported GPX (the import prints it).
+   - `walk_hours` is distance / speed + 0.25 h, with speed 3 km/h, or 2.5 km/h in
+     `judean`, `negev` and `eilat`. Round to the nearest half hour.
+   - `walk_time` is the Hebrew phrase for `walk_hours`, e.g. `כשעה`, `כשעה וחצי`, `כשעתיים`, `כ־3 שעות`.
+   - Linear OSM routes are shown as one-way times, and the card says so.
+3. `tools/import_osm.py <relation-id> <id>` writes `gpx/<id>.gpx`.
+   It runs the automatic gate (below) and exits with `refusing relation …` if the route fails.
+   Don't work around a refusal. Drop the trail.
+4. `tools/add_elevation.py <id>` adds elevations. The profile and the climb figure are built from them.
+5. **Verify** (next section). Only then build and commit.
+
+For a GPX the owner recorded, use `tools/import_gpx.py <file.gpx> <id>` instead of step 3.
+It strips timestamps and device data. The visual review below still applies.
+
+## Verifying a track
+
+### 1. Automatic gate (`import_osm.py` → `verify()`)
+
+It refuses a relation if any of these is true:
+
+- It has no `osmc:symbol` (unmarked).
+- The relation or a member way has `fixme`.
+- A member way is tagged `abandoned`, `disused` or `razed`.
+- A member way is not walkable, i.e. its `highway` is outside `FOOT_HIGHWAYS`.
+- A member way is closed to walkers (`access`/`foot` = `no`/`private`).
+- A member way is missing from the download.
+- The ways don't form one connected line:
+  - they must all join;
+  - at most two loose ends (no branches or spurs);
+  - no gap over 5 m between chained ways, because a gap would be drawn as a straight line across open ground.
+
+### 2. Location sanity
+
+- The start point is in the region you put in `region`.
+- The distance is plausible for the name. A 40 km "short loop" means you picked the wrong relation.
+- The route isn't in a military firing zone, a closed nature-reserve section or private land.
+
+### 3. Visual review: `tools/review_track.py <id> [...]`
+
+It writes two images to `/tmp/trail-review/`:
+
+- **`<id>_topo.png`**: the track over a topographic map built from OSM data, where marked trails show in their colour.
+  The dashed magenta track should sit exactly on a marked trail of the same colour along its whole length.
+- **`<id>_sat.png`**: the track over satellite imagery, which is independent of OSM.
+  The track should follow a visible path, dirt road or wadi bed.
+
+Look at both images and check:
+
+- [ ] No straight jumps across open ground, and no shortcuts across a bend.
+- [ ] No crossing of cliffs, fields, orchards, fences, quarries, water or private compounds.
+- [ ] Road and rail crossings: zoom in (edit `MAX_PX` or crop) and confirm a bridge,
+      underpass or proper crossing. Note them in the blurb if walkers must cross a road.
+- [ ] The start (yellow ring) is somewhere reachable: a road end, a parking area or a village.
+- [ ] A loop actually closes, and a one-way route ends somewhere sensible.
+
+Where the path can't be seen from above (tree canopy, narrow desert paths, deep canyons), the
+check is **inconclusive**, not passed. Rely on the topo map plus the gate. Say in your report which
+trails were inconclusive. Never claim a check you didn't do.
+
+The review images are for checking only. **Never commit or publish them.** The satellite tiles
+are not ours to share. Don't put satellite imagery on the site; the site's own satellite and
+3D views use MapTiler under its terms.
+
+### 4. When a trail fails
+
+Don't fix it by hand-editing the GPX or by stitching other ways. Do one of these:
+
+- Leave the trail out.
+- Remove it from `trails.json` and delete `gpx/<id>.gpx`.
+
+Then rebuild. Report what failed and why.
+
+## Build and test
+
+```sh
+./build.py                                   # regenerates index.html
+python3 - <<'EOF' > /tmp/page.js && node --check /tmp/page.js
+import re; print("\n".join(re.findall(r"<script>(.*?)</script>", open("index.html").read(), re.S)))
+EOF
+```
+
+- **Screenshot check**: open `index.html` in headless Chromium (Playwright), open the new trail's
+  card, and check these:
+  - the map, profile and stats render;
+  - no console errors;
+  - both desktop and phone (390 px) widths.
+- **3D view**: the MapTiler key in `template.html` only works from the `ronihcohen.github.io` origin.
+  To test it locally:
+  1. Serve the folder over HTTPS with a self-signed certificate on port 8443.
+  2. Launch Chromium with `--host-resolver-rules="MAP ronihcohen.github.io 127.0.0.1:8443"`
+     and `--ignore-certificate-errors`.
+  3. Open `https://ronihcohen.github.io/israel-trails/`.
+- **After pushing to `main`**, wait for Pages to deploy, then load the live site and open the new trail.
+
+## Misc
+
+- `GEOFORMATION_LINKS` in `template.html` stays `false` until yoavnegev/geoformation PR #7
+  (the `?ll=` URL parameter) is merged.
+- Commit messages: imperative and short. Push to `main`, since GitHub Pages serves it.

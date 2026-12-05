@@ -14,7 +14,14 @@ Static site, served by GitHub Pages.
    Regions: `golan`, `galilee`, `carmel`, `center`, `jerusalem`, `shfela`, `judean`, `negev`, `eilat`.
 2. `tools/import_gpx.py <recorded.gpx> <id>` writes `gpx/<id>.gpx` with geometry only
    (no timestamps or device metadata; GPS jitter removed).
+   Or, for a marked trail that exists as an OpenStreetMap hiking route:
+   `tools/import_osm.py <relation-id> <id>`, and set `osm_relation` in `trails.json`
+   (the card then links to it, and the walk time reads as one way for linear routes).
 3. `tools/add_elevation.py <id>` adds `<ele>` to each point from the Copernicus 90 m terrain model
    (via the Open-Meteo elevation API; only the track coordinates are sent). The page draws the
    elevation profile from it.
 4. `./build.py` regenerates `index.html`.
+
+Write names and blurbs yourself; don't copy text, photos or GPX files from other trail sites.
+Trail geometry from OpenStreetMap is © OpenStreetMap contributors, under the ODbL;
+the site footer, the trail card and the GPX file carry that attribution.

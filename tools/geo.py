@@ -19,11 +19,12 @@ def rdp_mask(xy, eps):
     while stack:
         i, j = stack.pop()
         (x1, y1), (x2, y2) = xy[i], xy[j]
-        dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy) or 1e-9
+        dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy)
         best, idx = -1.0, None
         for k in range(i + 1, j):
             x, y = xy[k]
-            d = abs(dy * x - dx * y + x2 * y1 - y2 * x1) / L
+            # closed span (start == end): fall back to distance from that point
+            d = abs(dy * x - dx * y + x2 * y1 - y2 * x1) / L if L > 1e-6 else math.hypot(x - x1, y - y1)
             if d > best: best, idx = d, k
         if idx is not None and best > eps:
             keep[idx] = True; stack += [(i, idx), (idx, j)]

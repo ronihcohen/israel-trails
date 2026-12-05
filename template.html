@@ -250,7 +250,7 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
     <main id="main"><section class="overview" id="overview" aria-label="מפת המסלולים" hidden><div id="trails-map" dir="ltr"></div></section><div id="filters-sentinel" aria-hidden="true"></div><div class="filters" id="filters" ></div><div id="results"></div></main>
   </div>
 
-  <footer><div class="wrap">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth.</div></footer>
+  <footer><div class="wrap">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth.<br>תוואי השבילים המסומנים מבוססים על נתוני <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© תורמי OpenStreetMap</a>, ברישיון ODbL.</div></footer>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
@@ -436,13 +436,17 @@ function trailFacts(t, heading = "h3") {
     dl.append(el("div", {}, el("dt", {}, label), dd));
   };
   stat("מרחק", t.distance_km.toFixed(1), "ק״מ");
-  stat("זמן הליכה", ltrRanges(t.walk_time));
-  stat("סוג", (t.loop ?? t.loop_gap_m < 300) ? "מעגלי" : "קווי");
+  const loop = t.loop ?? t.loop_gap_m < 300;
+  // OSM routes are one marked trail end to end: their walk time is one way
+  stat("זמן הליכה", ltrRanges(t.osm_relation && !loop ? `${t.walk_time} לכיוון אחד` : t.walk_time));
+  stat("סוג", loop ? "מעגלי" : "קווי");
   if (t.ascent_m != null) { stat("עלייה מצטברת", t.ascent_m.toLocaleString("en-US"), "מ׳"); stat("ירידה מצטברת", t.descent_m.toLocaleString("en-US"), "מ׳"); }
   facts.append(dl);
 
   const [lat, lon] = t.start;
   facts.append(el("div", { class: "coords" }, "נקודת התחלה ", el("span", { class: "num", dir: "ltr" }, `${lat.toFixed(5)}°N ${lon.toFixed(5)}°E`)));
+  facts.append(el("p", { class: "credit" }, "הגיאולוגיה בנקודת ההתחלה: ",
+    el("a", { href: `https://yoavnegev.github.io/geoformation/?ll=${lat},${lon}`, target: "_blank", rel: "noopener" }, "Geoformation")));
 
   const actions = el("div", { class: "actions" });
   const btn = el("a", { class: "btn primary", href: t.gpx_url, download: t.gpx_name, type: "application/gpx+xml" });
@@ -457,6 +461,10 @@ function trailFacts(t, heading = "h3") {
   if (t.credit) {
     const a = el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name);
     facts.append(el("p", { class: "credit" }, "תודה ל-", a, " על המסלול"));
+  }
+  if (t.osm_relation) {
+    const a = el("a", { href: `https://www.openstreetmap.org/relation/${t.osm_relation}`, target: "_blank", rel: "noopener" }, "OpenStreetMap");
+    facts.append(el("p", { class: "credit" }, "תוואי השביל המסומן: ", a));
   }
   return facts;
 }

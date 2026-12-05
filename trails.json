@@ -201,5 +201,225 @@
     "walk_time": "כשעה וחצי",
     "walk_hours": 1.5,
     "blurb": "מסלול מעגלי ומסומן בשמורת פורה, שמתחיל 2.5 ק״מ מהחניה בדרך עפר. חוצים את הנחל ליד שרידי גשר רכבת טורקי, עולים לתל נגילה עם עץ אשל גדול וחוזרים בשביל הכחול. בחורף הנחל יכול להיות בוצי."
+  },
+  {
+    "id": "nahal-yehudiya-upper",
+    "name": "נחל יהודיה: השביל האדום",
+    "region": "golan",
+    "distance_km": 1.76,
+    "walk_time": "כשעה",
+    "blurb": "מקטע קצר של השביל האדום בשמורת יהודיה שבמרכז הגולן, לאורך ערוץ הבזלת של נחל יהודיה.",
+    "walk_hours": 1,
+    "osm_relation": 1626817
+  },
+  {
+    "id": "nahal-zavitan-lower",
+    "name": "נחל זויתן תחתון",
+    "region": "golan",
+    "distance_km": 1.08,
+    "walk_time": "כחצי שעה",
+    "blurb": "השביל השחור בערוץ נחל זויתן בשמורת יהודיה, אזור שידוע בעמודי הבזלת המשושים שלו.",
+    "walk_hours": 0.5,
+    "osm_relation": 3200049
+  },
+  {
+    "id": "nahal-ayit",
+    "name": "נחל עיט",
+    "region": "golan",
+    "distance_km": 1.27,
+    "walk_time": "כחצי שעה",
+    "blurb": "שביל כחול קצר בערוץ בזלת במרכז הגולן. בחורף ובאביב יש בו מפל ובריכה.",
+    "walk_hours": 0.5,
+    "osm_relation": 16403772
+  },
+  {
+    "id": "nahal-rosh-pina",
+    "name": "נחל ראש פינה",
+    "region": "golan",
+    "distance_km": 2.58,
+    "walk_time": "כשעה",
+    "blurb": "שביל שחור לאורך נחל ראש פינה, מתחת למושבה הוותיקה במורדות המזרחיים של הגליל העליון.",
+    "walk_hours": 1,
+    "osm_relation": 2204587
+  },
+  {
+    "id": "meron-summit",
+    "name": "שביל הפסגה בהר מירון",
+    "region": "golan",
+    "distance_km": 2.38,
+    "walk_time": "כשעה",
+    "blurb": "מסלול מעגלי סביב פסגת הר מירון, בחורש של אלונים ואדרים, עם תצפיות לגליל העליון.",
+    "walk_hours": 1,
+    "osm_relation": 3640190
+  },
+  {
+    "id": "nahal-akbara",
+    "name": "נחל עכברה",
+    "region": "golan",
+    "distance_km": 9.31,
+    "walk_time": "כ-3 שעות",
+    "blurb": "שביל כחול לאורך נחל עכברה, שיורד מדרום לצפת בין מצוקי גיר ומערות.",
+    "walk_hours": 3,
+    "osm_relation": 6158070
+  },
+  {
+    "id": "nahal-kziv",
+    "name": "נחל כזיב",
+    "region": "golan",
+    "distance_km": 11.05,
+    "walk_time": "כ-4 שעות",
+    "blurb": "קטע ארוך של השביל הירוק בערוץ נחל כזיב שבמערב הגליל העליון, מתחת למבצר מונפור. רוב הדרך בצל עצים ולצד מעיינות.",
+    "walk_hours": 4,
+    "osm_relation": 2240076
+  },
+  {
+    "id": "nahal-tavor-basalt-canyon",
+    "name": "נחל תבור: קניון הבזלת",
+    "region": "galilee",
+    "distance_km": 3.71,
+    "walk_time": "כשעה וחצי",
+    "blurb": "קטע מהשביל הכחול בנחל תבור, שעובר בקניון בזלת בגליל התחתון המזרחי. בחורף זורמים בו מים.",
+    "walk_hours": 1.5,
+    "osm_relation": 2796001
+  },
+  {
+    "id": "nahal-tzalmon-lower",
+    "name": "נחל צלמון תחתון",
+    "region": "galilee",
+    "distance_km": 8.27,
+    "walk_time": "כ-3 שעות",
+    "blurb": "שביל כחול לאורך הערוץ התחתון של נחל צלמון, בדרכו אל הכנרת בין גבעות הגליל התחתון.",
+    "walk_hours": 3,
+    "osm_relation": 12876859
+  },
+  {
+    "id": "little-switzerland",
+    "name": "שוויצריה הקטנה",
+    "region": "carmel",
+    "distance_km": 2.84,
+    "walk_time": "כשעה",
+    "blurb": "שביל אדום ביער הכרמל באזור שוויצריה הקטנה, בין תצפיות מעל ואדיות מיוערים.",
+    "walk_hours": 1,
+    "osm_relation": 3441022
+  },
+  {
+    "id": "nahal-hashofet",
+    "name": "סובב נחל השופט",
+    "region": "carmel",
+    "distance_km": 4.79,
+    "walk_time": "כשעתיים",
+    "blurb": "מסלול מעגלי ברמות מנשה לאורך נחל השופט, נחל קטן שזורמים בו מים ממעיינות רוב השנה.",
+    "walk_hours": 2,
+    "osm_relation": 18473633
+  },
+  {
+    "id": "tel-gador",
+    "name": "שביל גדור",
+    "region": "center",
+    "distance_km": 3.14,
+    "walk_time": "כשעה וחצי",
+    "blurb": "שביל כחול בשמורת גדור שעל חוף הים ליד גבעת אולגה, בין חולות, רכסי כורכר ושרידי תל עתיק.",
+    "walk_hours": 1.5,
+    "osm_relation": 3848253
+  },
+  {
+    "id": "nahal-poleg",
+    "name": "נחל פולג",
+    "region": "center",
+    "distance_km": 5.9,
+    "walk_time": "כשעתיים",
+    "blurb": "שביל אדום בשמורת נחל פולג שמדרום לנתניה, לאורך הנחל ומצוקי הכורכר שעל חוף הים.",
+    "walk_hours": 2,
+    "osm_relation": 13792822
+  },
+  {
+    "id": "nahal-dolev",
+    "name": "נחל דולב",
+    "region": "jerusalem",
+    "distance_km": 5.24,
+    "walk_time": "כשעתיים",
+    "blurb": "שביל שחור בנחל דולב, מערבית לירושלים, בין יער אורנים, טרסות ומעיינות קטנים.",
+    "walk_hours": 2,
+    "osm_relation": 2534589
+  },
+  {
+    "id": "nahal-tzeelim-upper",
+    "name": "נחל צאלים עליון",
+    "region": "judean",
+    "distance_km": 12.93,
+    "walk_time": "כ-5 שעות",
+    "blurb": "קטע ארוך של השביל הירוק בערוץ העליון של נחל צאלים, ממזרח לערד. ערוץ מדבר רחב ופתוח.",
+    "walk_hours": 5,
+    "osm_relation": 1401974
+  },
+  {
+    "id": "nahal-kina",
+    "name": "נחל קינה",
+    "region": "judean",
+    "distance_km": 7.29,
+    "walk_time": "כ-3 שעות",
+    "blurb": "השביל הירוק בנחל קינה, ערוץ מדבר עם מצוקים בין ערד לדימונה.",
+    "walk_hours": 3,
+    "osm_relation": 3467324
+  },
+  {
+    "id": "ramat-saharonim",
+    "name": "רמת סהרונים",
+    "region": "negev",
+    "distance_km": 2.32,
+    "walk_time": "כשעה",
+    "blurb": "שביל כחול ברמת סהרונים שבחלקו המזרחי של מכתש רמון, בין גבעות סלע צבעוניות.",
+    "walk_hours": 1,
+    "osm_relation": 2142320
+  },
+  {
+    "id": "nahal-gov",
+    "name": "נחל גוב",
+    "region": "negev",
+    "distance_km": 3.95,
+    "walk_time": "כשעתיים",
+    "blurb": "שביל ירוק בנחל גוב, ערוץ מדבר במזרח הנגב.",
+    "walk_hours": 2,
+    "osm_relation": 2189106
+  },
+  {
+    "id": "nahal-shualim",
+    "name": "נחל שועלים",
+    "region": "negev",
+    "distance_km": 11.65,
+    "walk_time": "כ-5 שעות",
+    "blurb": "שביל ירוק לאורך נחל שועלים, ערוץ מדבר בנגב התיכון.",
+    "walk_hours": 5,
+    "osm_relation": 5441761
+  },
+  {
+    "id": "borot-lotz",
+    "name": "סובב בורות לוץ",
+    "region": "negev",
+    "distance_km": 3.93,
+    "walk_time": "כשעתיים",
+    "blurb": "מסלול מעגלי במערב הר הנגב סביב בורות לוץ, בורות מים עתיקים שנחצבו בסלע.",
+    "walk_hours": 2,
+    "osm_relation": 2189151
+  },
+  {
+    "id": "arif-karkom",
+    "name": "שביל עריף-כרכום",
+    "region": "negev",
+    "distance_km": 18.27,
+    "walk_time": "כ-8 שעות",
+    "blurb": "שביל ארוך ומרוחק במערב הר הנגב, מאזור הר עריף לכיוון הר כרכום. חלק מהאזור הוא שטח אש, אז לפני היציאה בדקו מתי מותר להיכנס.",
+    "walk_hours": 8.0,
+    "osm_relation": 6414088
+  },
+  {
+    "id": "nahal-seifim",
+    "name": "נחל סעיפים",
+    "region": "eilat",
+    "distance_km": 1.93,
+    "walk_time": "כשעה",
+    "blurb": "שביל ירוק קצר בנחל סעיפים שבהרי אילת, בין סלעי גרניט ומגמה כהים.",
+    "walk_hours": 1,
+    "osm_relation": 13619903
   }
 ]

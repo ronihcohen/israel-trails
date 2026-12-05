@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>מכורזים לכפר נחום</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/12876760"><text>OpenStreetMap relation 12876760</text></link>
+  </metadata>
+  <trk>
+    <name>מכורזים לכפר נחום</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="32.912447" lon="35.566023"><ele>64</ele></trkpt>
+      <trkpt lat="32.912115" lon="35.565963"><ele>64</ele></trkpt>
+      <trkpt lat="32.912007" lon="35.565669"><ele>63</ele></trkpt>
+      <trkpt lat="32.911968" lon="35.565412"><ele>62</ele></trkpt>
+      <trkpt lat="32.911706" lon="35.565320"><ele>61</ele></trkpt>
+      <trkpt lat="32.911182" lon="35.565338"><ele>61</ele></trkpt>
+      <trkpt lat="32.910542" lon="35.565402"><ele>62</ele></trkpt>
+      <trkpt lat="32.909362" lon="35.565311"><ele>61</ele></trkpt>
+      <trkpt lat="32.908991" lon="35.565320"><ele>60</ele></trkpt>
+      <trkpt lat="32.908945" lon="35.564318"><ele>48</ele></trkpt>
+      <trkpt lat="32.908583" lon="35.564355"><ele>47</ele></trkpt>
+      <trkpt lat="32.908305" lon="35.564769"><ele>51</ele></trkpt>
+      <trkpt lat="32.908066" lon="35.564842"><ele>45</ele></trkpt>
+      <trkpt lat="32.907873" lon="35.565026"><ele>43</ele></trkpt>
+      <trkpt lat="32.907704" lon="35.565311"><ele>43</ele></trkpt>
+      <trkpt lat="32.907249" lon="35.565228"><ele>33</ele></trkpt>
+      <trkpt lat="32.907094" lon="35.564879"><ele>22</ele></trkpt>
+      <trkpt lat="32.907218" lon="35.564557"><ele>18</ele></trkpt>
+      <trkpt lat="32.907249" lon="35.564282"><ele>13</ele></trkpt>
+      <trkpt lat="32.907341" lon="35.563969"><ele>10</ele></trkpt>
+      <trkpt lat="32.907233" lon="35.563648"><ele>3</ele></trkpt>
+      <trkpt lat="32.907171" lon="35.563244"><ele>-2</ele></trkpt>
+      <trkpt lat="32.906670" lon="35.563721"><ele>-6</ele></trkpt>
+      <trkpt lat="32.905529" lon="35.564181"><ele>-17</ele></trkpt>
+      <trkpt lat="32.904804" lon="35.564521"><ele>-19</ele></trkpt>
+      <trkpt lat="32.903794" lon="35.564704"><ele>-25</ele></trkpt>
+      <trkpt lat="32.903331" lon="35.564704"><ele>-27</ele></trkpt>
+      <trkpt lat="32.902544" lon="35.564971"><ele>-35</ele></trkpt>
+      <trkpt lat="32.901973" lon="35.565292"><ele>-36</ele></trkpt>
+      <trkpt lat="32.901680" lon="35.565503"><ele>-39</ele></trkpt>
+      <trkpt lat="32.901133" lon="35.566018"><ele>-40</ele></trkpt>
+      <trkpt lat="32.900801" lon="35.566918"><ele>-50</ele></trkpt>
+      <trkpt lat="32.900400" lon="35.567322"><ele>-49</ele></trkpt>
+      <trkpt lat="32.899698" lon="35.568195"><ele>-59</ele></trkpt>
+      <trkpt lat="32.898911" lon="35.568939"><ele>-68</ele></trkpt>
+      <trkpt lat="32.898187" lon="35.569316"><ele>-75</ele></trkpt>
+      <trkpt lat="32.896667" lon="35.569931"><ele>-89</ele></trkpt>
+      <trkpt lat="32.895919" lon="35.570207"><ele>-93</ele></trkpt>
+      <trkpt lat="32.895456" lon="35.570455"><ele>-92</ele></trkpt>
+      <trkpt lat="32.894885" lon="35.571713"><ele>-104</ele></trkpt>
+      <trkpt lat="32.894307" lon="35.572567"><ele>-109</ele></trkpt>
+      <trkpt lat="32.893944" lon="35.572898"><ele>-112</ele></trkpt>
+      <trkpt lat="32.893775" lon="35.573229"><ele>-117</ele></trkpt>
+      <trkpt lat="32.893466" lon="35.573605"><ele>-120</ele></trkpt>
+      <trkpt lat="32.893281" lon="35.573863"><ele>-122</ele></trkpt>
+      <trkpt lat="32.892803" lon="35.574166"><ele>-126</ele></trkpt>
+      <trkpt lat="32.892487" lon="35.574258"><ele>-128</ele></trkpt>
+      <trkpt lat="32.891947" lon="35.574717"><ele>-132</ele></trkpt>
+      <trkpt lat="32.891569" lon="35.574965"><ele>-136</ele></trkpt>
+      <trkpt lat="32.891283" lon="35.575323"><ele>-139</ele></trkpt>
+      <trkpt lat="32.890975" lon="35.575654"><ele>-142</ele></trkpt>
+      <trkpt lat="32.890003" lon="35.576315"><ele>-150</ele></trkpt>
+      <trkpt lat="32.889347" lon="35.576674"><ele>-154</ele></trkpt>
+      <trkpt lat="32.888799" lon="35.577059"><ele>-159</ele></trkpt>
+      <trkpt lat="32.888575" lon="35.577506"><ele>-162</ele></trkpt>
+      <trkpt lat="32.888285" lon="35.577871"><ele>-165</ele></trkpt>
+      <trkpt lat="32.887915" lon="35.578185"><ele>-168</ele></trkpt>
+      <trkpt lat="32.887623" lon="35.578473"><ele>-170</ele></trkpt>
+      <trkpt lat="32.887226" lon="35.578648"><ele>-173</ele></trkpt>
+      <trkpt lat="32.886192" lon="35.579272"><ele>-182</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

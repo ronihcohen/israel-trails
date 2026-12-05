@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>שביל השומרות</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/1675851"><text>OpenStreetMap relation 1675851</text></link>
+  </metadata>
+  <trk>
+    <name>שביל השומרות</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="31.775561" lon="35.129809"><ele>644</ele></trkpt>
+      <trkpt lat="31.775692" lon="35.130060"><ele>641</ele></trkpt>
+      <trkpt lat="31.775824" lon="35.130259"><ele>642</ele></trkpt>
+      <trkpt lat="31.775855" lon="35.130355"><ele>642</ele></trkpt>
+      <trkpt lat="31.775867" lon="35.130608"><ele>640</ele></trkpt>
+      <trkpt lat="31.775893" lon="35.130762"><ele>640</ele></trkpt>
+      <trkpt lat="31.776042" lon="35.131247"><ele>636</ele></trkpt>
+      <trkpt lat="31.776122" lon="35.131435"><ele>635</ele></trkpt>
+      <trkpt lat="31.776511" lon="35.132012"><ele>636</ele></trkpt>
+      <trkpt lat="31.776585" lon="35.132155"><ele>637</ele></trkpt>
+      <trkpt lat="31.776630" lon="35.132281"><ele>636</ele></trkpt>
+      <trkpt lat="31.776724" lon="35.132453"><ele>636</ele></trkpt>
+      <trkpt lat="31.776718" lon="35.132623"><ele>635</ele></trkpt>
+      <trkpt lat="31.776563" lon="35.132820"><ele>630</ele></trkpt>
+      <trkpt lat="31.776339" lon="35.133005"><ele>620</ele></trkpt>
+      <trkpt lat="31.776243" lon="35.133253"><ele>615</ele></trkpt>
+      <trkpt lat="31.776347" lon="35.133319"><ele>619</ele></trkpt>
+      <trkpt lat="31.776405" lon="35.133561"><ele>619</ele></trkpt>
+      <trkpt lat="31.776574" lon="35.133996"><ele>621</ele></trkpt>
+      <trkpt lat="31.777289" lon="35.134830"><ele>628</ele></trkpt>
+      <trkpt lat="31.777312" lon="35.134906"><ele>627</ele></trkpt>
+      <trkpt lat="31.777299" lon="35.134991"><ele>626</ele></trkpt>
+      <trkpt lat="31.777257" lon="35.135037"><ele>625</ele></trkpt>
+      <trkpt lat="31.777164" lon="35.135045"><ele>624</ele></trkpt>
+      <trkpt lat="31.776778" lon="35.135022"><ele>614</ele></trkpt>
+      <trkpt lat="31.776472" lon="35.134658"><ele>610</ele></trkpt>
+      <trkpt lat="31.776160" lon="35.134328"><ele>600</ele></trkpt>
+      <trkpt lat="31.775948" lon="35.134017"><ele>592</ele></trkpt>
+      <trkpt lat="31.775770" lon="35.133478"><ele>592</ele></trkpt>
+      <trkpt lat="31.775750" lon="35.133366"><ele>593</ele></trkpt>
+      <trkpt lat="31.775726" lon="35.132831"><ele>596</ele></trkpt>
+      <trkpt lat="31.775707" lon="35.132697"><ele>596</ele></trkpt>
+      <trkpt lat="31.775666" lon="35.132558"><ele>595</ele></trkpt>
+      <trkpt lat="31.775203" lon="35.131667"><ele>595</ele></trkpt>
+      <trkpt lat="31.774824" lon="35.130798"><ele>595</ele></trkpt>
+      <trkpt lat="31.774720" lon="35.130657"><ele>596</ele></trkpt>
+      <trkpt lat="31.774654" lon="35.130607"><ele>595</ele></trkpt>
+      <trkpt lat="31.774237" lon="35.130408"><ele>588</ele></trkpt>
+      <trkpt lat="31.774029" lon="35.130267"><ele>585</ele></trkpt>
+      <trkpt lat="31.773899" lon="35.130153"><ele>583</ele></trkpt>
+      <trkpt lat="31.773879" lon="35.129998"><ele>587</ele></trkpt>
+      <trkpt lat="31.773097" lon="35.129177"><ele>585</ele></trkpt>
+      <trkpt lat="31.773069" lon="35.129067"><ele>588</ele></trkpt>
+      <trkpt lat="31.772845" lon="35.128751"><ele>590</ele></trkpt>
+      <trkpt lat="31.772628" lon="35.128500"><ele>589</ele></trkpt>
+      <trkpt lat="31.772470" lon="35.128230"><ele>590</ele></trkpt>
+      <trkpt lat="31.772463" lon="35.127911"><ele>597</ele></trkpt>
+      <trkpt lat="31.772404" lon="35.127718"><ele>600</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

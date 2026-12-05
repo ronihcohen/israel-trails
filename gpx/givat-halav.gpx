@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>גבעת חלב</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/6159782"><text>OpenStreetMap relation 6159782</text></link>
+  </metadata>
+  <trk>
+    <name>גבעת חלב</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="33.024649" lon="35.438763"><ele>747</ele></trkpt>
+      <trkpt lat="33.025256" lon="35.438527"><ele>754</ele></trkpt>
+      <trkpt lat="33.025431" lon="35.438268"><ele>758</ele></trkpt>
+      <trkpt lat="33.025690" lon="35.438120"><ele>762</ele></trkpt>
+      <trkpt lat="33.025989" lon="35.438249"><ele>765</ele></trkpt>
+      <trkpt lat="33.026211" lon="35.438188"><ele>769</ele></trkpt>
+      <trkpt lat="33.027203" lon="35.438330"><ele>776</ele></trkpt>
+      <trkpt lat="33.027792" lon="35.438231"><ele>783</ele></trkpt>
+      <trkpt lat="33.028273" lon="35.438058"><ele>790</ele></trkpt>
+      <trkpt lat="33.028558" lon="35.438150"><ele>793</ele></trkpt>
+      <trkpt lat="33.029094" lon="35.438773"><ele>803</ele></trkpt>
+      <trkpt lat="33.029203" lon="35.439217"><ele>805</ele></trkpt>
+      <trkpt lat="33.029342" lon="35.439599"><ele>806</ele></trkpt>
+      <trkpt lat="33.029254" lon="35.440043"><ele>806</ele></trkpt>
+      <trkpt lat="33.029280" lon="35.440536"><ele>805</ele></trkpt>
+      <trkpt lat="33.029492" lon="35.441404"><ele>802</ele></trkpt>
+      <trkpt lat="33.029411" lon="35.442199"><ele>803</ele></trkpt>
+      <trkpt lat="33.029544" lon="35.442316"><ele>802</ele></trkpt>
+      <trkpt lat="33.029638" lon="35.442274"><ele>802</ele></trkpt>
+      <trkpt lat="33.029923" lon="35.442053"><ele>801</ele></trkpt>
+      <trkpt lat="33.030057" lon="35.441923"><ele>800</ele></trkpt>
+      <trkpt lat="33.030676" lon="35.441582"><ele>793</ele></trkpt>
+      <trkpt lat="33.031004" lon="35.441342"><ele>788</ele></trkpt>
+      <trkpt lat="33.031518" lon="35.441127"><ele>782</ele></trkpt>
+      <trkpt lat="33.031897" lon="35.441056"><ele>777</ele></trkpt>
+      <trkpt lat="33.032297" lon="35.440957"><ele>772</ele></trkpt>
+      <trkpt lat="33.032674" lon="35.440901"><ele>766</ele></trkpt>
+      <trkpt lat="33.033236" lon="35.441013"><ele>759</ele></trkpt>
+      <trkpt lat="33.033738" lon="35.441162"><ele>752</ele></trkpt>
+      <trkpt lat="33.033980" lon="35.441264"><ele>748</ele></trkpt>
+      <trkpt lat="33.034240" lon="35.441429"><ele>745</ele></trkpt>
+      <trkpt lat="33.034616" lon="35.441004"><ele>737</ele></trkpt>
+      <trkpt lat="33.034922" lon="35.440575"><ele>730</ele></trkpt>
+      <trkpt lat="33.035075" lon="35.440317"><ele>726</ele></trkpt>
+      <trkpt lat="33.035516" lon="35.439813"><ele>724</ele></trkpt>
+      <trkpt lat="33.035866" lon="35.438998"><ele>716</ele></trkpt>
+      <trkpt lat="33.036352" lon="35.437978"><ele>709</ele></trkpt>
+      <trkpt lat="33.037494" lon="35.435886"><ele>693</ele></trkpt>
+      <trkpt lat="33.037653" lon="35.434899"><ele>681</ele></trkpt>
+      <trkpt lat="33.037791" lon="35.434223"><ele>670</ele></trkpt>
+      <trkpt lat="33.037863" lon="35.433987"><ele>666</ele></trkpt>
+      <trkpt lat="33.037890" lon="35.433837"><ele>664</ele></trkpt>
+      <trkpt lat="33.038066" lon="35.434127"><ele>663</ele></trkpt>
+      <trkpt lat="33.038152" lon="35.434009"><ele>660</ele></trkpt>
+      <trkpt lat="33.038461" lon="35.434223"><ele>653</ele></trkpt>
+      <trkpt lat="33.038686" lon="35.434009"><ele>640</ele></trkpt>
+      <trkpt lat="33.038849" lon="35.433891"><ele>630</ele></trkpt>
+      <trkpt lat="33.038984" lon="35.433633"><ele>619</ele></trkpt>
+      <trkpt lat="33.039128" lon="35.433569"><ele>610</ele></trkpt>
+      <trkpt lat="33.039231" lon="35.433456"><ele>604</ele></trkpt>
+      <trkpt lat="33.039281" lon="35.433317"><ele>600</ele></trkpt>
+      <trkpt lat="33.039420" lon="35.433172"><ele>595</ele></trkpt>
+      <trkpt lat="33.039627" lon="35.432839"><ele>588</ele></trkpt>
+      <trkpt lat="33.039662" lon="35.432405"><ele>587</ele></trkpt>
+      <trkpt lat="33.039618" lon="35.431992"><ele>590</ele></trkpt>
+      <trkpt lat="33.039487" lon="35.431429"><ele>592</ele></trkpt>
+      <trkpt lat="33.039527" lon="35.431138"><ele>596</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

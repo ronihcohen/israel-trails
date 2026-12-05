@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="israel-trails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>מחרבת סעדים לעין תמר</name>
+    <copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/2162505"><text>OpenStreetMap relation 2162505</text></link>
+  </metadata>
+  <trk>
+    <name>מחרבת סעדים לעין תמר</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="31.751181" lon="35.130800"><ele>740</ele></trkpt>
+      <trkpt lat="31.751114" lon="35.131065"><ele>740</ele></trkpt>
+      <trkpt lat="31.751010" lon="35.131830"><ele>743</ele></trkpt>
+      <trkpt lat="31.751050" lon="35.132156"><ele>745</ele></trkpt>
+      <trkpt lat="31.751169" lon="35.132589"><ele>748</ele></trkpt>
+      <trkpt lat="31.751246" lon="35.132716"><ele>749</ele></trkpt>
+      <trkpt lat="31.751320" lon="35.132760"><ele>749</ele></trkpt>
+      <trkpt lat="31.751644" lon="35.132761"><ele>744</ele></trkpt>
+      <trkpt lat="31.751939" lon="35.132727"><ele>741</ele></trkpt>
+      <trkpt lat="31.752480" lon="35.132890"><ele>742</ele></trkpt>
+      <trkpt lat="31.752840" lon="35.133020"><ele>740</ele></trkpt>
+      <trkpt lat="31.753160" lon="35.133320"><ele>743</ele></trkpt>
+      <trkpt lat="31.753830" lon="35.134550"><ele>743</ele></trkpt>
+      <trkpt lat="31.754000" lon="35.135040"><ele>746</ele></trkpt>
+      <trkpt lat="31.754140" lon="35.135170"><ele>743</ele></trkpt>
+      <trkpt lat="31.754530" lon="35.135890"><ele>734</ele></trkpt>
+      <trkpt lat="31.754530" lon="35.136330"><ele>737</ele></trkpt>
+      <trkpt lat="31.754440" lon="35.136780"><ele>743</ele></trkpt>
+      <trkpt lat="31.754600" lon="35.136920"><ele>742</ele></trkpt>
+      <trkpt lat="31.755060" lon="35.137050"><ele>734</ele></trkpt>
+      <trkpt lat="31.755740" lon="35.137410"><ele>732</ele></trkpt>
+      <trkpt lat="31.756760" lon="35.137180"><ele>719</ele></trkpt>
+      <trkpt lat="31.757000" lon="35.137290"><ele>719</ele></trkpt>
+      <trkpt lat="31.757390" lon="35.137650"><ele>718</ele></trkpt>
+      <trkpt lat="31.757530" lon="35.137980"><ele>715</ele></trkpt>
+      <trkpt lat="31.757550" lon="35.138062"><ele>715</ele></trkpt>
+      <trkpt lat="31.757219" lon="35.138552"><ele>719</ele></trkpt>
+      <trkpt lat="31.757090" lon="35.138670"><ele>721</ele></trkpt>
+      <trkpt lat="31.756880" lon="35.139010"><ele>724</ele></trkpt>
+      <trkpt lat="31.756300" lon="35.139560"><ele>735</ele></trkpt>
+      <trkpt lat="31.755790" lon="35.140200"><ele>743</ele></trkpt>
+      <trkpt lat="31.754869" lon="35.141726"><ele>755</ele></trkpt>
+      <trkpt lat="31.754935" lon="35.141901"><ele>757</ele></trkpt>
+      <trkpt lat="31.755168" lon="35.141962"><ele>756</ele></trkpt>
+      <trkpt lat="31.755381" lon="35.141535"><ele>747</ele></trkpt>
+      <trkpt lat="31.755550" lon="35.141476"><ele>745</ele></trkpt>
+      <trkpt lat="31.755658" lon="35.141332"><ele>742</ele></trkpt>
+      <trkpt lat="31.756079" lon="35.141202"><ele>735</ele></trkpt>
+      <trkpt lat="31.756212" lon="35.140938"><ele>728</ele></trkpt>
+      <trkpt lat="31.756198" lon="35.140821"><ele>726</ele></trkpt>
+      <trkpt lat="31.756274" lon="35.140785"><ele>725</ele></trkpt>
+      <trkpt lat="31.756318" lon="35.140739"><ele>724</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

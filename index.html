@@ -155,6 +155,7 @@ span.ri { color: var(--muted); }
 .stats dt { font-size: .8rem; letter-spacing: .05em; color: var(--muted); }
 .stats dd { margin: 0; font-size: var(--step-1); font-weight: 600; }
 .stats dd small { font-size: .8rem; font-weight: 400; color: var(--muted); margin-inline-start: .25rem; }
+.stats dd small.note { display: block; margin: .1rem 0 0; }
 .notes { display: grid; gap: .45rem; margin: 0; font-size: .95rem; }
 .notes div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; }
 .notes dt { color: var(--muted); font-size: .85rem; padding-top: .1rem; }
@@ -626,7 +627,8 @@ function trailFacts(t, heading = "h3") {
   stat("מרחק", t.distance_km.toFixed(1), "ק״מ");
   const loop = t.loop ?? t.loop_gap_m < 300;
   // OSM routes are one marked trail end to end: their walk time is one way
-  stat("זמן הליכה", ltrRanges(t.osm_relation && !loop ? `${t.walk_time} לכיוון אחד` : t.walk_time));
+  stat("זמן הליכה", ltrRanges(t.walk_time));
+  if (t.osm_relation && !loop) dl.lastChild.querySelector("dd").append(el("small", { class: "note" }, "לכיוון אחד"));
   stat("סוג", loop ? "מעגלי" : "קווי");
   if (t.ascent_m != null) { stat("עלייה מצטברת", t.ascent_m.toLocaleString("en-US"), "מ׳"); stat("ירידה מצטברת", t.descent_m.toLocaleString("en-US"), "מ׳"); }
   facts.append(dl);

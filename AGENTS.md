@@ -53,7 +53,9 @@ Fewer trails is fine. A wrong trail is not.
 3. `tools/import_osm.py <relation-id> <id>` writes `gpx/<id>.gpx`.
    It runs the automatic gate (below) and exits with `refusing relation …` if the route fails.
    Don't work around a refusal. Drop the trail.
-4. `tools/add_elevation.py <id>` adds elevations. The profile and the climb figure are built from them.
+4. `tools/add_elevation.py <id>` adds elevations from the Copernicus GLO-90 terrain model, read from
+   local tiles (downloaded once into `~/.cache/israel-trails/dem`; needs `rasterio`). No API, no rate limit.
+   The profile and the climb figure are built from them.
 5. **Verify** (next section). Only then build and commit.
 
 For a GPX the owner recorded, use `tools/import_gpx.py <file.gpx> <id>` instead of step 3.

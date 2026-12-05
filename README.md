@@ -20,7 +20,8 @@ Static site, served by GitHub Pages.
    then review it with `tools/review_track.py <id>`, which draws it over topo and satellite maps).
    (the card then links to it, and the walk time reads as one way for linear routes).
 3. `tools/add_elevation.py <id>` adds `<ele>` to each point from the Copernicus 90 m terrain model
-   (via the Open-Meteo elevation API; only the track coordinates are sent). The page draws the
+   (GLO-90), read locally: the 1° tiles are downloaded once from the AWS open-data bucket into
+   `~/.cache/israel-trails/dem`, nothing is sent anywhere. Needs `rasterio` (`pip install rasterio`). The page draws the
    elevation profile from it.
 4. `./build.py` regenerates `index.html`.
 

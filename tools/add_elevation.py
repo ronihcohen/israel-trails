@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Add <ele> to every point of a public GPX from a terrain model.
 
-Elevations come from the Open-Meteo elevation API (Copernicus DEM GLO-90,
-~90 m grid), so every trail's profile is built the same way regardless of
-how its track was recorded. Only the track coordinates are sent.
+Elevations come from the Copernicus DEM GLO-90 (~90 m grid), read from local copies of its
+1-degree tiles (downloaded once from the AWS open-data bucket into ~/.cache/israel-trails/dem),
+so every trail's profile is built the same way regardless of how its track was recorded.
+Nothing about the track is sent anywhere.
 When the original recording already has elevations, take them from it instead
 (the public GPX keeps a subset of its points, so each one is matched to the
 nearest original point; nothing is sent anywhere).
@@ -11,28 +12,43 @@ Usage:
     tools/add_elevation.py <trail-id> [<trail-id> ...]
     tools/add_elevation.py <trail-id> --from <original.gpx>
 """
-import json, math, re, sys, time, urllib.error, urllib.request
+import math, re, sys, urllib.request
 from pathlib import Path
+import rasterio
 
 ROOT = Path(__file__).resolve().parent.parent
-API = "https://api.open-meteo.com/v1/elevation"
-BATCH = 100  # the API's per-request limit
+CACHE = Path.home() / ".cache" / "israel-trails" / "dem"
+TILE = "Copernicus_DSM_COG_30_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM"
+URL = "https://copernicus-dem-90m.s3.amazonaws.com/{t}/{t}.tif"
+_open = {}
+
+def tile(la, lo):
+    """The GLO-90 tile containing (la, lo), downloaded on first use."""
+    key = (math.floor(la), math.floor(lo))
+    if key not in _open:
+        t = TILE.format(ns="N" if key[0] >= 0 else "S", lat=abs(key[0]), ew="E" if key[1] >= 0 else "W", lon=abs(key[1]))
+        f = CACHE / f"{t}.tif"
+        if not f.exists():
+            CACHE.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(URL.format(t=t), headers={"User-Agent": "israel-trails/1.0"})
+            f.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+        ds = rasterio.open(f)
+        _open[key] = (ds.transform, ds.read(1))
+    return _open[key]
 
 def elevations(pts):
+    """Bilinear interpolation between the four nearest grid points."""
     out = []
-    for i in range(0, len(pts), BATCH):
-        chunk = pts[i:i + BATCH]
-        q = "latitude=" + ",".join(f"{la:.6f}" for la, _ in chunk) + "&longitude=" + ",".join(f"{lo:.6f}" for _, lo in chunk)
-        for attempt in range(10):
-            try:
-                with urllib.request.urlopen(f"{API}?{q}", timeout=30) as r:
-                    out += json.load(r)["elevation"]
-                break
-            except urllib.error.HTTPError as e:
-                if attempt == 9: raise
-                # free tier: per-minute limit; wait it out
-                time.sleep(65 if e.code == 429 else 2 ** attempt)
-        time.sleep(1)
+    for la, lo in pts:
+        tr, a = tile(la, lo)
+        c, r = ~tr * (lo, la)          # fractional column/row, pixel corners at integers
+        c, r = c - 0.5, r - 0.5         # to pixel centres
+        c0, r0 = int(math.floor(c)), int(math.floor(r))
+        c0 = min(max(c0, 0), a.shape[1] - 2); r0 = min(max(r0, 0), a.shape[0] - 2)
+        fc, fr = min(max(c - c0, 0.0), 1.0), min(max(r - r0, 0.0), 1.0)  # no extrapolation at tile edges
+        z = (a[r0, c0] * (1 - fc) * (1 - fr) + a[r0, c0 + 1] * fc * (1 - fr)
+             + a[r0 + 1, c0] * (1 - fc) * fr + a[r0 + 1, c0 + 1] * fc * fr)
+        out.append(float(z))
     return out
 
 def from_original(pts, src):

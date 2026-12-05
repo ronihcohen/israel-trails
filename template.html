@@ -91,6 +91,29 @@ span.ri { color: var(--muted); }
 .region-head h2 { font-size: var(--step-3); }
 .region-head p { margin: 0; color: var(--muted); max-width: 40em; }
 
+/* overview map: every trail's start point, clustered */
+.overview { margin-bottom: 1rem; scroll-margin-top: 4.5rem; }
+.overview[hidden] { display: none; }
+.fbtn.fmap svg { opacity: .75; }
+/* whole-pixel height: a fractional one puts tiles at half pixels and leaves hairline seams */
+#trails-map { height: 380px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--sheet); isolation: isolate; }
+#trails-map:empty { display: none; }
+.leaflet-container { font-family: var(--font-body); }
+#trails-map .leaflet-tile-pane { opacity: .6; }
+/* tiles overlap by a pixel so sub-pixel positions never show a hairline between them */
+#trails-map .leaflet-tile { width: 257px !important; height: 257px !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #trails-map .leaflet-tile-pane { opacity: .38; } }
+:root[data-theme="dark"] #trails-map .leaflet-tile-pane { opacity: .38; }
+.tpin { background: var(--pine); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 5px rgb(0 0 0 / .35); }
+.tcluster span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); font: 700 .95rem var(--font-data); box-shadow: 0 0 0 7px color-mix(in srgb, var(--pine) 28%, transparent); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--sheet); color: var(--ink); }
+.leaflet-popup-content { margin: .8rem 1rem; }
+.tpop { display: grid; gap: .25rem; font-size: .92rem; text-align: right; }
+.tpop strong { font-size: 1rem; }
+.tpop span { color: var(--muted); }
+.tpop a { color: var(--pine); font-weight: 700; text-decoration: none; }
+.tpop a:hover { text-decoration: underline; }
+
 /* filters: a plain strip pinned under the top edge; buttons stay quiet until a filter is set */
 .filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
 .filters.stuck { border-bottom-color: var(--line); }
@@ -142,6 +165,20 @@ span.ri { color: var(--muted); }
 .segment summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-weight: 600; }
 .segment summary .num { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .segment[open] summary { border-bottom: 1px solid var(--line); }
+.profile { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--line); padding: 1rem clamp(1rem, 2.5vw, 1.5rem) .75rem; display: grid; gap: .4rem; }
+.profile figcaption { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; color: var(--muted); }
+.profile .ph { font-weight: 600; color: var(--ink); }
+.profile .num { font-family: var(--font-data); unicode-bidi: isolate; }
+.profile-svg { width: 100%; height: auto; display: block; touch-action: pan-y; overflow: visible; }
+.profile-svg .pg { stroke: var(--grid); stroke-width: 1; }
+.profile-svg .paxis { stroke: var(--line); stroke-width: 1.2; }
+.profile-svg .pl { font-family: var(--font-data); font-size: 11px; fill: var(--muted); direction: ltr; }
+.profile-svg .pline { fill: none; stroke: var(--pine); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.profile-svg .pvl { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; opacity: .5; }
+.profile-svg .pdot { fill: var(--sheet); stroke: var(--pine); stroke-width: 2.5; }
+.profile-svg .ptipbg { fill: var(--ink); opacity: .88; }
+.profile-svg .ptip { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--sheet); direction: rtl; unicode-bidi: plaintext; }
+.mdot { fill: var(--sheet); stroke: var(--pine); }
 .transit-body { padding: 1rem; display: grid; gap: .8rem; }
 .transit-body .checked { margin: 0; font-size: .85rem; color: var(--muted); }
 .segments + .segments { border-top: 0; padding-top: 0; }
@@ -176,15 +213,20 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
   .fsep { display: none; }
   .fmenu { inset-inline: 0; min-width: 0; }
   .fmeta { gap: .6rem; font-size: .82rem; }
+  .fbtn.fmap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fbtn.fmap svg { width: 18px; height: 18px; }
   .regions li.has .ri { border-color: var(--pine); }
   .axis { display: none; }
   .trail { grid-template-columns: 1fr; }
   .map { border-left: 0; border-bottom: 1px solid var(--line); }
   .notes div { grid-template-columns: 1fr; gap: 0; }
   .segment-body { grid-template-columns: 1fr; }
+  #trails-map { height: 300px; }
 }
 @media (prefers-reduced-motion: reduce) { .filters, .fbtn, .fbtn svg { transition: none; } .btn { transition: none; } .btn:hover { transform: none; } }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
 </head>
 <body>
 <div class="page" lang="he">
@@ -204,12 +246,14 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
       <ol class="regions" id="regions"></ol>
       <div class="axis"><span aria-hidden="true">▼</span>דרום</div>
     </nav>
-    <main id="main"><div id="filters-sentinel" aria-hidden="true"></div><div class="filters" id="filters" ></div><div id="results"></div></main>
+    <main id="main"><section class="overview" id="overview" aria-label="מפת המסלולים" hidden><div id="trails-map" dir="ltr"></div></section><div id="filters-sentinel" aria-hidden="true"></div><div class="filters" id="filters" ></div><div id="results"></div></main>
   </div>
 
   <footer><div class="wrap">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth.</div></footer>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
 <script>
 const TRAILS = /*__TRAILS__*/[];
 
@@ -301,6 +345,79 @@ function shareButton(t) {
   return b;
 }
 
+// Elevation profile: distance (km, 0 on the left) against elevation (m). Hovering marks the spot on the route map.
+function niceStep(range, maxTicks, steps) { return steps.find(s => range / s <= maxTicks) || steps[steps.length - 1]; }
+function elevationProfile(t, mapFig) {
+  const p = t.profile;
+  // narrow screens get a narrower drawing so the labels stay ~11px instead of shrinking to half
+  const narrow = matchMedia("(max-width: 700px)").matches;
+  const W = narrow ? 340 : 640, H = narrow ? 190 : 200, L = narrow ? 36 : 46, R = narrow ? 8 : 14, T = 16, B = 30, iw = W - L - R, ih = H - T - B;
+  const total = p.d[p.d.length - 1];
+  const lo = Math.min(...p.e), hi = Math.max(...p.e);
+  const ys = niceStep(Math.max(hi - lo, 20), 4, [10, 20, 25, 50, 100, 200, 250, 500]);
+  const y0 = Math.floor((lo - ys * .25) / ys) * ys, y1 = Math.ceil((hi + ys * .1) / ys) * ys;
+  const xs = niceStep(total, narrow ? 4 : 6, [.5, 1, 2, 5, 10, 20]);
+  const X = d => L + d / total * iw, Y = e => T + (y1 - e) / (y1 - y0) * ih;
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "profile-svg", role: "img", dir: "ltr", "aria-label": `גרף גובה: בין ${lo} ל-${hi} מ׳ לאורך ${total.toFixed(1)} ק״מ` });
+  const gid = `pg-${t.id}`;
+  const grad = s("linearGradient", { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 });
+  grad.append(s("stop", { offset: "0", style: "stop-color: var(--pine); stop-opacity: .32" }), s("stop", { offset: "1", style: "stop-color: var(--pine); stop-opacity: .04" }));
+  const defs = s("defs"); defs.append(grad); svg.append(defs);
+  const label = (x, y, txt, anchor) => { const n = s("text", { x, y, "text-anchor": anchor, class: "pl" }); n.textContent = txt; svg.append(n); };
+  for (let v = y0; v <= y1 + 1e-9; v += ys) {
+    svg.append(s("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "pg" }));
+    label(L - 8, Y(v) + 4, String(v), "end");
+  }
+  for (let d = 0; d <= total + 1e-9; d += xs) {
+    if (d) svg.append(s("line", { x1: X(d), x2: X(d), y1: T, y2: T + ih, class: "pg" }));
+    label(X(d), H - 10, d ? String(+d.toFixed(1)) : "0 ק״מ", d ? "middle" : "start");
+  }
+  label(L - 8, T - 4, "מ׳", "end");
+  const line = p.d.map((d, i) => `${i ? "L" : "M"}${X(d).toFixed(1)} ${Y(p.e[i]).toFixed(1)}`).join(" ");
+  svg.append(s("path", { d: `${line} L${X(total)} ${T + ih} L${L} ${T + ih} Z`, fill: `url(#${gid})` }));
+  svg.append(s("path", { d: line, class: "pline" }));
+  svg.append(s("line", { x1: L, x2: W - R, y1: T + ih, y2: T + ih, class: "paxis" }));
+
+  // hover readout + marker on the map
+  const cur = s("g", { class: "pcur", visibility: "hidden" });
+  const vl = s("line", { y1: T, y2: T + ih, class: "pvl" });
+  const dot = s("circle", { r: 4.5, class: "pdot" });
+  const tipBg = s("rect", { rx: 6, height: 22, class: "ptipbg" });
+  const tip = s("text", { class: "ptip", "text-anchor": "middle" });
+  cur.append(vl, dot, tipBg, tip);
+  svg.append(cur);
+  const msvg = mapFig.querySelector("svg"), msize = t.svg.size;
+  const mdot = s("circle", { r: msize / 70, class: "mdot", visibility: "hidden", "stroke-width": msize / 260 });
+  msvg.append(mdot);
+  const hit = s("rect", { x: L, y: T, width: iw, height: ih, fill: "transparent" });
+  svg.append(hit);
+  const show = ev => {
+    const r = svg.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width * W;
+    const d = Math.min(Math.max((px - L) / iw, 0), 1) * total;
+    let i = 0; while (i < p.d.length - 1 && p.d[i + 1] < d) i++;
+    if (i < p.d.length - 1 && p.d[i + 1] - d < d - p.d[i]) i++;
+    const cx = X(p.d[i]), cy = Y(p.e[i]);
+    vl.setAttribute("x1", cx); vl.setAttribute("x2", cx);
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
+    tip.textContent = `${p.d[i].toFixed(1)} ק״מ · ${p.e[i]} מ׳`;
+    const tw = tip.getComputedTextLength() + 16, tx = Math.min(Math.max(cx, L + tw / 2), W - R - tw / 2);
+    tip.setAttribute("x", tx); tip.setAttribute("y", T + 15);
+    tipBg.setAttribute("x", tx - tw / 2); tipBg.setAttribute("y", T); tipBg.setAttribute("width", tw);
+    cur.setAttribute("visibility", "visible");
+    mdot.setAttribute("cx", p.x[i]); mdot.setAttribute("cy", p.y[i]); mdot.setAttribute("visibility", "visible");
+  };
+  const hide = () => { cur.setAttribute("visibility", "hidden"); mdot.setAttribute("visibility", "hidden"); };
+  hit.addEventListener("pointermove", show);
+  hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", hide);
+
+  const fig = el("figure", { class: "profile" });
+  fig.append(el("figcaption", {}, el("span", { class: "ph" }, "גובה לאורך המסלול"), el("span", { class: "num" }, `${lo}–${hi} מ׳`)), svg);
+  fig.querySelector(".num").textContent = ltrRanges(`${lo}–${hi}`) + " מ׳";
+  return fig;
+}
+
 function trailFacts(t, heading = "h3") {
   const facts = el("div", { class: "facts" });
   if (heading) facts.append(el(heading, {}, t.name));
@@ -345,7 +462,9 @@ function trailFacts(t, heading = "h3") {
 
 function trailCard(t) {
   const card = el("article", { class: "trail", id: t.id });
-  card.append(routeMap(t), trailFacts(t));
+  const map = routeMap(t);
+  card.append(map, trailFacts(t));
+  if (t.profile) card.append(elevationProfile(t, map));
   if (t.transit) {
     const d = el("details", { class: "segment transit", id: `${t.id}-transit` });
     d.append(el("summary", {}, el("span", {}, "איך מגיעים בתחבורה ציבורית")));
@@ -360,7 +479,10 @@ function trailCard(t) {
     for (const seg of t.segments) {
       const d = el("details", { class: "segment", id: seg.id });
       d.append(el("summary", {}, el("span", {}, seg.name), el("span", { class: "num" }, `${seg.distance_km.toFixed(1)} ק״מ`)));
-      d.append(el("div", { class: "segment-body" }, routeMap(seg), trailFacts(seg, null)));
+      const smap = routeMap(seg);
+      const body = el("div", { class: "segment-body" }, smap, trailFacts(seg, null));
+      if (seg.profile) body.append(elevationProfile(seg, smap));
+      d.append(body);
       segs.append(d);
     }
     card.append(segs);
@@ -407,6 +529,7 @@ function matches(t, except) {
 
 // "5–10" inside Hebrew text: keep the range reading left to right
 const ltrRanges = str => str.replace(/\d+(?:\.\d+)?–\d+(?:\.\d+)?/g, m => "⁦" + m + "⁩");
+const ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg>';
 const ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 let openGroup = null;
 
@@ -436,6 +559,12 @@ function renderFilters() {
     if (bar.children.length) bar.append(el("span", { class: "fsep", "aria-hidden": "true" }));
     bar.append(pick);
   }
+  // the overview map stays closed until asked for
+  const mapBtn = el("button", { type: "button", class: "fbtn fmap" + (mapOpen ? " on" : ""), "aria-pressed": String(mapOpen), "aria-controls": "overview" });
+  mapBtn.insertAdjacentHTML("beforeend", ICON_MAP);
+  mapBtn.append(el("span", {}, mapOpen ? "הסתרת מפה" : "מפה"));
+  mapBtn.addEventListener("click", e => { e.stopPropagation(); toggleMap(); });
+  bar.append(el("span", { class: "fsep", "aria-hidden": "true" }), mapBtn);
   const shown = TRAILS.filter(t => matches(t)).length;
   const meta = el("div", { class: "fmeta" }, el("span", { "aria-live": "polite" }, shown === TRAILS.length ? `${TRAILS.length} מסלולים` : `${shown} מתוך ${TRAILS.length}`));
   if (Object.values(chosen).some(Boolean)) {
@@ -466,7 +595,52 @@ document.addEventListener("keydown", e => {
 new IntersectionObserver(([e]) => document.getElementById("filters").classList.toggle("stuck", !e.isIntersecting), { rootMargin: "-1px 0px 0px 0px" })
   .observe(document.getElementById("filters-sentinel"));
 
-function update() { renderFilters(); render(); }
+// Overview map (Leaflet + MarkerCluster). If the CDN is unreachable the page works without it.
+let trailsMap = null, cluster = null, mapOpen = false;
+function toggleMap() {
+  mapOpen = !mapOpen;
+  const box = document.getElementById("overview");
+  box.hidden = !mapOpen;
+  if (mapOpen) {
+    if (!trailsMap) initMap(); // Leaflet and tiles load only when the map is first opened
+    trailsMap?.invalidateSize();
+    updateMap();
+    // opened from the pinned bar further down: bring the map into view
+    if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  renderFilters();
+}
+function initMap() {
+  if (!window.L || !L.markerClusterGroup) return;
+  trailsMap = L.map("trails-map", { scrollWheelZoom: false });
+  // OpenStreetMap's own tiles (no key; fine for a small site with attribution), toned down in CSS
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(trailsMap);
+  cluster = L.markerClusterGroup({
+    showCoverageOnHover: false, maxClusterRadius: 50,
+    iconCreateFunction: c => L.divIcon({ html: `<span>${c.getChildCount()}</span>`, className: "tcluster", iconSize: L.point(40, 40) }),
+  });
+  trailsMap.addLayer(cluster);
+}
+function updateMap() {
+  if (!trailsMap || !mapOpen) return;
+  cluster.clearLayers();
+  const shown = TRAILS.filter(t => matches(t));
+  for (const t of shown) {
+    const m = L.marker(t.start, { icon: L.divIcon({ className: "tpin", iconSize: [18, 18] }), title: t.name, alt: t.name });
+    const pop = el("div", { class: "tpop", dir: "rtl" },
+      el("strong", {}, t.name),
+      el("span", {}, `${t.distance_km.toFixed(1)} ק״מ · ${ltrRanges(t.walk_time)}`),
+      el("a", { href: `#${t.id}` }, "למסלול ←"));
+    m.bindPopup(pop);
+    cluster.addLayer(m);
+  }
+  if (shown.length) trailsMap.fitBounds(L.latLngBounds(shown.map(t => t.start)), { padding: [40, 40], maxZoom: 11 });
+}
+
+function update() { renderFilters(); render(); updateMap(); }
 
 function render() {
   const list = document.getElementById("regions");

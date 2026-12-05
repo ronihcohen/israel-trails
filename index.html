@@ -188,7 +188,7 @@ span.ri { color: var(--muted); }
 .credit a { color: var(--pine); }
 .coords { font-size: .85rem; color: var(--muted); }
 .coords .num { unicode-bidi: isolate; }
-.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: .6rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .btn { font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .65rem 1rem; border-radius: 10px; border: 1px solid var(--pine); cursor: pointer; text-decoration: none; transition: transform .12s ease, background-color .12s ease; }
 .btn.primary { background: var(--pine); color: var(--pine-ink); }
 .btn.ghost { background: transparent; color: var(--pine); }
@@ -196,6 +196,12 @@ span.ri { color: var(--muted); }
 .btn.ghost:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.more { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-top: -.25rem; }
+.more .btn, .more .btn.share { min-height: 0; padding: .35rem .25rem; border: 0; background: none; color: var(--pine); font-weight: 600; font-size: .92rem; }
+.more .btn svg { width: 1.05em; height: 1.05em; }
+.more .btn:hover { background: none; text-decoration: underline; transform: none; }
+.map .map-3d { position: absolute; top: .7rem; inset-inline-start: .7rem; min-height: 0; padding: .4rem .8rem; font-size: .9rem; background: var(--sheet); color: var(--pine); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+.map .map-3d svg { width: 1.1em; height: 1.1em; }
 .btn.share { grid-column: 1 / -1; min-height: 2.4rem; border-style: dashed; font-weight: 600; font-size: .92rem; }
 .btn.share.done { border-style: solid; background: color-mix(in srgb, var(--pine) 12%, transparent); }
 
@@ -235,7 +241,8 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 #view3d .v3-title { flex: 1; margin: 0; font-size: 1rem; background: var(--sheet); padding: .45rem .8rem; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
 #view3d button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: .45rem .9rem; background: var(--sheet); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .3); cursor: pointer; }
 #view3d button.play { background: var(--pine); color: var(--pine-ink); }
-#view3d .v3-msg[hidden] { display: none; }
+#view3d .v3-progress { background: var(--sheet); padding: .45rem .8rem; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); font-family: var(--font-data); white-space: nowrap; }
+#view3d .v3-progress[hidden], #view3d .v3-msg[hidden] { display: none; }
 #view3d .v3-msg { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.05rem; pointer-events: none; }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
@@ -268,6 +275,7 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
     <div class="v3-bar">
       <button type="button" class="close" aria-label="סגירה">✕</button>
       <h2 class="v3-title"></h2>
+      <span class="v3-progress" dir="ltr" hidden aria-live="off"></span>
       <button type="button" class="play">▶ טיסה לאורך המסלול</button>
     </div>
   </dialog>
@@ -345,12 +353,14 @@ const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 
 const ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
 
+// Geoformation can't open on a point until yoavnegev/geoformation#7 is merged; flip to true then.
+const GEOFORMATION_LINKS = false;
 // Amud Anan fetches the GPX itself, so it needs the public URL even when the page is opened locally.
 const PUBLIC_BASE = "https://ronihcohen.github.io/israel-trails/";
 function amudAnanButton(t) {
   const a = el("a", { class: "btn ghost", href: `https://amudanan.co.il/?url=${PUBLIC_BASE}${t.gpx_url}`, target: "_blank", rel: "noopener", "aria-label": "פתיחת המסלול באתר עמוד ענן (מפה טופוגרפית ותצלום לוויין)" });
   a.innerHTML = ICON_MAP;
-  a.append("פתיחה בעמוד ענן");
+  a.append("עמוד ענן");
   return a;
 }
 
@@ -392,7 +402,7 @@ function bearingDeg(a, b) {
 const view3d = (() => {
   const dlg = document.getElementById("view3d");
   const box = dlg.querySelector(".v3-map"), msg = dlg.querySelector(".v3-msg");
-  const playBtn = dlg.querySelector(".play");
+  const playBtn = dlg.querySelector(".play"), progress = dlg.querySelector(".v3-progress");
   let map = null, coords = [], cum = [], raf = 0, flying = false, overview = null;
 
   function at(d) {  // point at distance d (m) along the track
@@ -408,6 +418,16 @@ const view3d = (() => {
     if (!duration) map.jumpTo(view);
     else { map.easeTo({ ...view, duration }); map.once("moveend", () => map.jumpTo(view)); }
   }
+  const pointFeature = c => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } });
+  function showHiker(d) {
+    const here = at(d), i = cum.findIndex(c => c >= d);
+    const walked = i <= 0 ? [coords[0], here] : [...coords.slice(0, i), here];
+    map.getSource("hiker").setData(pointFeature(here));
+    map.getSource("walked").setData({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walked } });
+    progress.textContent = `${(d / 1000).toFixed(1)} / ${(cum[cum.length - 1] / 1000).toFixed(1)} ק״מ`;
+    progress.hidden = false;
+    return here;
+  }
   function stopFlight() {
     cancelAnimationFrame(raf); flying = false; playBtn.textContent = "▶ טיסה לאורך המסלול";
   }
@@ -420,7 +440,7 @@ const view3d = (() => {
     const step = ts => {
       if (t0 === null) t0 = ts;
       const k = Math.min(1, (ts - t0) / ms), d = k * total;
-      const here = at(d), ahead = at(Math.min(total, d + 250)), behind = at(Math.max(0, d - 250));
+      const here = showHiker(d), ahead = at(Math.min(total, d + 250)), behind = at(Math.max(0, d - 250));
       const target = bearingDeg(behind, ahead);
       bearing += ((target - bearing + 540) % 360 - 180) * 0.04;  // ease towards the heading, no snapping
       // MapLibre 5 keeps the centre on the terrain surface (centerClampedToGround), so the track stays mid-screen.
@@ -434,7 +454,7 @@ const view3d = (() => {
 
   async function open(t) {
     dlg.querySelector(".v3-title").textContent = t.name;
-    msg.textContent = "טוען הדמיה…"; msg.hidden = false; playBtn.disabled = true;
+    msg.textContent = "טוען הדמיה…"; msg.hidden = false; playBtn.disabled = true; progress.hidden = true;
     dlg.showModal();
     try {
       const [, c] = await Promise.all([loadMapLibre(), trackCoords(t)]);
@@ -456,8 +476,14 @@ const view3d = (() => {
         map.addLayer({ id: "trail-casing", type: "line", source: "trail", layout, paint: { "line-color": "#ffffff", "line-width": 7, "line-opacity": .85 } });
         map.addLayer({ id: "trail", type: "line", source: "trail", layout, paint: { "line-color": "#e0245e", "line-width": 4 } });
         // Start point as a draped circle: an HTML marker would sit at sea level, off the terrain.
+        map.addSource("walked", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [coords[0], coords[0]] } } });
+        map.addLayer({ id: "walked", type: "line", source: "walked", layout, paint: { "line-color": "#ffb800", "line-width": 5 } });
         map.addSource("start", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: coords[0] } } });
         map.addLayer({ id: "start", type: "circle", source: "start", paint: { "circle-radius": 8, "circle-color": "#2d6849", "circle-stroke-color": "#ffffff", "circle-stroke-width": 3, "circle-pitch-alignment": "map" } });
+        // The hiker: shown at the start, moves during the fly-along.
+        map.addSource("hiker", { type: "geojson", data: pointFeature(coords[0]) });
+        map.addLayer({ id: "hiker-halo", type: "circle", source: "hiker", paint: { "circle-radius": 16, "circle-color": "#1a73e8", "circle-opacity": .3, "circle-pitch-alignment": "viewport" } });
+        map.addLayer({ id: "hiker", type: "circle", source: "hiker", paint: { "circle-radius": 8, "circle-color": "#1a73e8", "circle-stroke-color": "#ffffff", "circle-stroke-width": 3, "circle-pitch-alignment": "viewport" } });
         const lons = coords.map(p => p[0]), lats = coords.map(p => p[1]);
         overview = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
         frameOverview(0);
@@ -480,9 +506,9 @@ const view3d = (() => {
   return { open };
 })();
 function view3dButton(t) {
-  const b = el("button", { type: "button", class: "btn ghost", "aria-label": "הדמיה תלת מימדית של המסלול על תצלום לוויין" });
+  const b = el("button", { type: "button", class: "btn map-3d", "aria-label": "הדמיה תלת מימדית של המסלול על תצלום לוויין" });
   b.innerHTML = ICON_3D;
-  b.append("הדמיה בתלת מימד");
+  b.append("תלת מימד");
   b.addEventListener("click", () => view3d.open(t));
   return b;
 }
@@ -606,8 +632,7 @@ function trailFacts(t, heading = "h3") {
   facts.append(dl);
 
   const [lat, lon] = t.start;
-  facts.append(el("div", { class: "coords" }, "נקודת התחלה ", el("span", { class: "num", dir: "ltr" }, `${lat.toFixed(5)}°N ${lon.toFixed(5)}°E`)));
-  facts.append(el("p", { class: "credit" }, "הגיאולוגיה בנקודת ההתחלה: ",
+  if (GEOFORMATION_LINKS) facts.append(el("p", { class: "credit" }, "הגיאולוגיה בנקודת ההתחלה: ",
     el("a", { href: `https://yoavnegev.github.io/geoformation/?ll=${lat},${lon}`, target: "_blank", rel: "noopener" }, "Geoformation")));
 
   const actions = el("div", { class: "actions" });
@@ -617,8 +642,8 @@ function trailFacts(t, heading = "h3") {
   const nav = el("a", { class: "btn ghost", href: `https://waze.com/ul?ll=${lat},${lon}&navigate=yes`, target: "_blank", rel: "noopener", "aria-label": "ניווט לנקודת ההתחלה ב-Waze" });
   nav.innerHTML = ICON_PIN;
   nav.append("ניווט ב-Waze");
-  actions.append(btn, nav, view3dButton(t), amudAnanButton(t), shareButton(t));
-  facts.append(actions);
+  actions.append(btn, nav);
+  facts.append(actions, el("div", { class: "more" }, amudAnanButton(t), shareButton(t)));
 
   if (t.credit) {
     const a = el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name);
@@ -634,6 +659,7 @@ function trailFacts(t, heading = "h3") {
 function trailCard(t) {
   const card = el("article", { class: "trail", id: t.id });
   const map = routeMap(t);
+  map.append(view3dButton(t));
   card.append(map, trailFacts(t));
   if (t.profile) card.append(elevationProfile(t, map));
   if (t.transit) {

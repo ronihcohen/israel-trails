@@ -128,6 +128,9 @@ span.ri { color: var(--muted); }
 .segment summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-weight: 600; }
 .segment summary .num { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .segment[open] summary { border-bottom: 1px solid var(--line); }
+.transit-body { padding: 1rem; display: grid; gap: .8rem; }
+.transit-body .checked { margin: 0; font-size: .85rem; color: var(--muted); }
+.segments + .segments { border-top: 0; padding-top: 0; }
 .segment-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 .credit { font-size: .85rem; color: var(--muted); }
 .credit a { color: var(--pine); }
@@ -324,6 +327,14 @@ function trailFacts(t, heading = "h3") {
 function trailCard(t) {
   const card = el("article", { class: "trail", id: t.id });
   card.append(routeMap(t), trailFacts(t));
+  if (t.transit) {
+    const d = el("details", { class: "segment transit", id: `${t.id}-transit` });
+    d.append(el("summary", {}, el("span", {}, "איך מגיעים בתחבורה ציבורית")));
+    const nl = el("dl", { class: "notes" });
+    for (const [k, v] of t.transit.items) nl.append(el("div", {}, el("dt", {}, k), el("dd", {}, v)));
+    d.append(el("div", { class: "transit-body" }, nl, el("p", { class: "checked" }, t.transit.checked)));
+    card.append(el("section", { class: "segments" }, d));
+  }
   if (t.segments) {
     const segs = el("section", { class: "segments", "aria-labelledby": `seg-${t.id}` });
     segs.append(el("h4", { id: `seg-${t.id}` }, `מקטעים (${t.segments.length})`));

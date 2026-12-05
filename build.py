@@ -17,8 +17,11 @@ def trail_data(t, parent=None):
     # furniture (which template.html sizes as a fraction of the map) never clip.
     pad = max(70, 0.12 * max(max(xs) - min(xs), max(ys) - min(ys)))
     minx, maxx, miny, maxy = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
-    w, h = maxx - minx, maxy - miny; size = max(w, h)
-    minx -= (size - w) / 2; miny -= (size - h) / 2
+    w, h = maxx - minx, maxy - miny
+    # Keep a band along the top clear: the 3D button and the north arrow sit there.
+    BAND = 0.15
+    size = max(w, h / (1 - BAND)); band = BAND * size
+    minx -= (size - w) / 2; miny -= band + (size - h - band) / 2
     path = "M" + " L".join(f"{x - minx:.1f} {y - miny:.1f}" for x, y in simp)
     eles = [float(e) for e in re.findall(r"<ele>([^<]+)</ele>", gpx)]
     prof = profile(pts, [(x - minx, y - miny) for x, y in xy], eles) if len(eles) == len(pts) else None

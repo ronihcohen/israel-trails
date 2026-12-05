@@ -1,7 +1,7 @@
 # Agent guide: israel-trails
 
 Static site of marked hiking trails in Israel, served by GitHub Pages from `main`
-(https://ronihcohen.github.io/israel-trails/). `./build.py` turns `trails.json`, `template.html`
+(https://israel-trails.com/; the domain is set by the `CNAME` file, DNS at Spaceship). `./build.py` turns `trails.json`, `template.html`
 and `gpx/*.gpx` into `index.html`. Commit the generated `index.html` with your change.
 
 **First rule: publish only trails we can stand behind.** A track on this site sends real people
@@ -133,12 +133,12 @@ EOF
   - the map, profile and stats render;
   - no console errors;
   - both desktop and phone (390 px) widths.
-- **3D view**: the MapTiler key in `template.html` only works from the `ronihcohen.github.io` origin.
+- **3D view**: the MapTiler key in `template.html` only works from the site's allowed origins (`israel-trails.com`, `www.israel-trails.com`, `ronihcohen.github.io`).
   To test it locally:
   1. Serve the folder over HTTPS with a self-signed certificate on port 8443.
-  2. Launch Chromium with `--host-resolver-rules="MAP ronihcohen.github.io 127.0.0.1:8443"`
+  2. Launch Chromium with `--host-resolver-rules="MAP israel-trails.com 127.0.0.1:8443"`
      and `--ignore-certificate-errors`.
-  3. Open `https://ronihcohen.github.io/israel-trails/`.
+  3. Open `https://israel-trails.com/`.
 - **After pushing to `main`**, wait for Pages to deploy, then load the live site and open the new trail.
 
 ## Misc

@@ -1,7 +1,7 @@
 # שבילי הארץ
 
 Nature hiking trails in Israel, by region (north → south), each with a route map and a GPX download.
-Static site, served by GitHub Pages.
+Static site at https://israel-trails.com, served by GitHub Pages (domain in `CNAME`, DNS at Spaceship).
 
 ## Add a trail
 

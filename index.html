@@ -363,7 +363,11 @@ const ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 // Geoformation can't open on a point until yoavnegev/geoformation#7 is merged; flip to true then.
 const GEOFORMATION_LINKS = false;
 // Amud Anan fetches the GPX itself, so it needs the public URL even when the page is opened locally.
-const PUBLIC_BASE = "https://ronihcohen.github.io/israel-trails/";
+// Absolute base URL of the site (Amud Anan fetches GPX files from it). Taken from the page itself so
+// it follows the custom domain; the fallback is for a local file:// copy.
+const PUBLIC_BASE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)
+  ? location.origin + location.pathname.replace(/[^/]*$/, "")
+  : "https://israel-trails.com/";
 function amudAnanButton(t) {
   const a = el("a", { class: "btn ghost", href: `https://amudanan.co.il/?url=${PUBLIC_BASE}${t.gpx_url}`, target: "_blank", rel: "noopener", "aria-label": "פתיחת המסלול באתר עמוד ענן (מפה טופוגרפית ותצלום לוויין)" });
   a.innerHTML = ICON_MAP;

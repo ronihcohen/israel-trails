@@ -95,7 +95,7 @@ a.ri:hover { background: var(--sheet); }
 span.ri { color: var(--muted); }
 .regions .count { font-family: var(--font-data); font-size: .85rem; color: var(--muted); }
 
-.region { display: grid; gap: 1.25rem; scroll-margin-top: 6rem; }
+.region { display: grid; gap: 1.25rem; scroll-margin-top: calc(var(--fh, 9rem) + 1.75rem); }
 .region + .region { margin-top: 3.5rem; }
 .region-head { display: grid; gap: .25rem; }
 .region-head h2 { font-size: var(--step-3); }
@@ -136,9 +136,9 @@ span.ri { color: var(--muted); }
 .tpop a:hover { text-decoration: underline; }
 
 /* filters: a plain strip pinned under the top edge; buttons stay quiet until a filter is set */
-.filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
-.filters.stuck { border-bottom-color: var(--line); }
-.filters { display: flex; flex-direction: column; gap: .5rem; }
+.filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease, box-shadow .2s ease; }
+.filters.stuck { border-bottom-color: var(--line); box-shadow: 0 12px 20px -18px rgb(0 0 0 / .45); }
+.filters { display: flex; flex-direction: column; gap: .55rem; padding-bottom: .75rem; }
 #fslot { min-width: 0; }
 /* free-text search with suggestions (a combobox) */
 .search { position: relative; width: min(100%, 24rem); }
@@ -182,7 +182,7 @@ span.ri { color: var(--muted); }
 .empty { color: var(--muted); padding: 2rem 0; }
 
 /* trail card */
-.trail { scroll-margin-top: 6rem; }
+.trail { scroll-margin-top: calc(var(--fh, 9rem) + 1.25rem); }
 .trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; }
 /* reading order: text on the right (start), map on the left */
 .trail > .facts, .segment-body > .facts { order: -1; }
@@ -210,7 +210,7 @@ span.ri { color: var(--muted); }
 .notes dd { margin: 0; }
 .segments { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: .6rem; }
 .segments h4 { font-size: var(--step-1); margin: 0 0 .2rem; }
-.segment { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 6rem; }
+.segment { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: calc(var(--fh, 9rem) + 1.25rem); }
 .segment summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-weight: 600; }
 .segment summary .num { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .segment[open] summary { border-bottom: 1px solid var(--line); }
@@ -383,11 +383,11 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 <nav class="crumbs" aria-label="מיקום באתר"><ol><li><a href="/">שבילי הארץ</a></li><li><a href="/#region-jerusalem">הרי ירושלים</a></li><li aria-current="page">חורבת עתאב</li></ol></nav>
 <article class="trail" id="hurvat-atab"><figure class="map" style="margin:0"><svg viewBox="0 0 2347 2347" role="img" aria-label="מפת המסלול חורבת עתאב">
 <g stroke="var(--grid)" stroke-width="5.9"><line x1="100" y1="0" x2="100" y2="2347"/><line x1="0" y1="100" x2="2347" y2="100"/><line x1="200" y1="0" x2="200" y2="2347"/><line x1="0" y1="200" x2="2347" y2="200"/><line x1="300" y1="0" x2="300" y2="2347"/><line x1="0" y1="300" x2="2347" y2="300"/><line x1="400" y1="0" x2="400" y2="2347"/><line x1="0" y1="400" x2="2347" y2="400"/><line x1="500" y1="0" x2="500" y2="2347"/><line x1="0" y1="500" x2="2347" y2="500"/><line x1="600" y1="0" x2="600" y2="2347"/><line x1="0" y1="600" x2="2347" y2="600"/><line x1="700" y1="0" x2="700" y2="2347"/><line x1="0" y1="700" x2="2347" y2="700"/><line x1="800" y1="0" x2="800" y2="2347"/><line x1="0" y1="800" x2="2347" y2="800"/><line x1="900" y1="0" x2="900" y2="2347"/><line x1="0" y1="900" x2="2347" y2="900"/><line x1="1000" y1="0" x2="1000" y2="2347"/><line x1="0" y1="1000" x2="2347" y2="1000"/><line x1="1100" y1="0" x2="1100" y2="2347"/><line x1="0" y1="1100" x2="2347" y2="1100"/><line x1="1200" y1="0" x2="1200" y2="2347"/><line x1="0" y1="1200" x2="2347" y2="1200"/><line x1="1300" y1="0" x2="1300" y2="2347"/><line x1="0" y1="1300" x2="2347" y2="1300"/><line x1="1400" y1="0" x2="1400" y2="2347"/><line x1="0" y1="1400" x2="2347" y2="1400"/><line x1="1500" y1="0" x2="1500" y2="2347"/><line x1="0" y1="1500" x2="2347" y2="1500"/><line x1="1600" y1="0" x2="1600" y2="2347"/><line x1="0" y1="1600" x2="2347" y2="1600"/><line x1="1700" y1="0" x2="1700" y2="2347"/><line x1="0" y1="1700" x2="2347" y2="1700"/><line x1="1800" y1="0" x2="1800" y2="2347"/><line x1="0" y1="1800" x2="2347" y2="1800"/><line x1="1900" y1="0" x2="1900" y2="2347"/><line x1="0" y1="1900" x2="2347" y2="1900"/><line x1="2000" y1="0" x2="2000" y2="2347"/><line x1="0" y1="2000" x2="2347" y2="2000"/><line x1="2100" y1="0" x2="2100" y2="2347"/><line x1="0" y1="2100" x2="2347" y2="2100"/><line x1="2200" y1="0" x2="2200" y2="2347"/><line x1="0" y1="2200" x2="2347" y2="2200"/><line x1="2300" y1="0" x2="2300" y2="2347"/><line x1="0" y1="2300" x2="2347" y2="2300"/></g>
-<path d="M2120 1174 L2096 1205 L2081 1243 L2070 1308 L2070 1367 L1957 1372 L1804 1390 L1774 1399 L1754 1408 L1713 1431 L1631 1468 L1609 1476 L1546 1506 L1523 1511 L1413 1503 L1371 1510 L1205 1524 L1134 1525 L1049 1500 L996 1474 L994 1467 L941 1433 L935 1421 L897 1374 L871 1314 L858 1299 L839 1283 L825 1275 L805 1271 L785 1270 L726 1287 L702 1287 L682 1283 L675 1279 L645 1247 L638 1243 L586 1246 L558 1252 L542 1252 L522 1247 L499 1252 L468 1264 L448 1265 L436 1269 L412 1288 L384 1306 L347 1322 L329 1324 L301 1317 L261 1297 L227 1292 L249 1263 L258 1224 L277 1195" fill="none" stroke="var(--halo)" stroke-width="53.1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M2120 1174 L2096 1205 L2081 1243 L2070 1308 L2070 1367 L1957 1372 L1804 1390 L1774 1399 L1754 1408 L1713 1431 L1631 1468 L1609 1476 L1546 1506 L1523 1511 L1413 1503 L1371 1510 L1205 1524 L1134 1525 L1049 1500 L996 1474 L994 1467 L941 1433 L935 1421 L897 1374 L871 1314 L858 1299 L839 1283 L825 1275 L805 1271 L785 1270 L726 1287 L702 1287 L682 1283 L675 1279 L645 1247 L638 1243 L586 1246 L558 1252 L542 1252 L522 1247 L499 1252 L468 1264 L448 1265 L436 1269 L412 1288 L384 1306 L347 1322 L329 1324 L301 1317 L261 1297 L227 1292 L249 1263 L258 1224 L277 1195" fill="none" stroke="var(--blaze)" stroke-width="20.4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="277" cy="1195" r="32.7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="12.2"/>
-<circle cx="2120" cy="1174" r="40.8" fill="var(--pine)" stroke="var(--halo)" stroke-width="12.2"/>
-<text x="2120" y="1104.6" text-anchor="middle" fill="var(--ink)" font-size="90.3" font-family="Assistant, sans-serif" font-weight="700">התחלה</text>
+<path d="M2120 1021 L2096 1052 L2081 1090 L2070 1155 L2070 1215 L1957 1220 L1804 1237 L1774 1247 L1754 1255 L1713 1279 L1631 1315 L1609 1323 L1546 1354 L1523 1358 L1413 1350 L1371 1357 L1205 1372 L1134 1373 L1049 1348 L996 1322 L994 1314 L941 1281 L935 1269 L897 1221 L871 1161 L858 1146 L839 1130 L825 1122 L805 1118 L785 1118 L726 1134 L702 1135 L682 1131 L675 1127 L645 1095 L638 1090 L586 1093 L558 1100 L542 1099 L522 1095 L499 1100 L468 1111 L448 1113 L436 1116 L412 1135 L384 1153 L347 1170 L329 1172 L301 1165 L261 1145 L227 1139 L249 1110 L258 1072 L277 1042" fill="none" stroke="var(--halo)" stroke-width="53.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2120 1021 L2096 1052 L2081 1090 L2070 1155 L2070 1215 L1957 1220 L1804 1237 L1774 1247 L1754 1255 L1713 1279 L1631 1315 L1609 1323 L1546 1354 L1523 1358 L1413 1350 L1371 1357 L1205 1372 L1134 1373 L1049 1348 L996 1322 L994 1314 L941 1281 L935 1269 L897 1221 L871 1161 L858 1146 L839 1130 L825 1122 L805 1118 L785 1118 L726 1134 L702 1135 L682 1131 L675 1127 L645 1095 L638 1090 L586 1093 L558 1100 L542 1099 L522 1095 L499 1100 L468 1111 L448 1113 L436 1116 L412 1135 L384 1153 L347 1170 L329 1172 L301 1165 L261 1145 L227 1139 L249 1110 L258 1072 L277 1042" fill="none" stroke="var(--blaze)" stroke-width="20.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="1042" r="32.7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="12.2"/>
+<circle cx="2120" cy="1021" r="40.8" fill="var(--pine)" stroke="var(--halo)" stroke-width="12.2"/>
+<text x="2120" y="924" text-anchor="middle" fill="var(--ink)" stroke="var(--sheet)" stroke-width="14.7" paint-order="stroke" stroke-linejoin="round" font-size="90.3" font-family="Assistant, sans-serif" font-weight="700">התחלה</text>
 <g transform="translate(187.8 234.7)"><path d="M0 -93.9 L46.9 58.7 L0 26.4 L-46.9 58.7 Z" fill="var(--ink)"/><text x="0" y="-117.3" text-anchor="middle" fill="var(--ink)" font-size="76.3" font-family="IBM Plex Mono, monospace">N</text></g>
 </svg><figcaption>רשת 100 מ׳</figcaption></figure><div class="facts"><div class="eyebrow"><span class="chip"><svg viewBox="0 0 18 12" width="21" height="14" aria-hidden="true" class="blaze"><rect x=".5" y=".5" width="17" height="11" rx="1.5" fill="#fff" stroke="var(--line)"/><rect x=".5" y="4" width="17" height="4" fill="#1f63c6"/></svg>סימון כחול</span><span class="chip">מסלול קווי</span></div><h1>חורבת עתאב</h1><p class="blurb">שביל מקצה בר גיורא, בין כרמים וחורש, אל חורבת עתאב.</p><dl class="stats"><div><dd>2.3<small>ק״מ</small></dd><dt>מרחק</dt></div><div><dd>כשעה</dd><dt>הליכה, כיוון אחד</dt></div><div><dd>20<small>מ׳</small></dd><dt>עלייה מצטברת</dt></div></dl><div class="actions"><a class="btn primary" href="/gpx/hurvat-atab.gpx" download="חורבת עתאב.gpx" type="application/gpx+xml">הורדת GPX</a><a class="btn ghost" href="https://waze.com/ul?ll=31.73456,35.07125&amp;navigate=yes" rel="noopener" aria-label="ניווט לנקודת ההתחלה ב-Waze">ניווט ב-Waze</a></div><p><a class="interactive" href="/#hurvat-atab">פרופיל גובה, הדמיה בתלת מימד ומפת כל המסלולים ←</a></p><div class="facts-foot"><div class="more"><a class="btn ghost" href="https://amudanan.co.il/?url=https://israel-trails.com/gpx/hurvat-atab.gpx" rel="noopener">פתיחה בעמוד ענן</a><a class="btn ghost report" href="mailto:descent_adroit.5z@icloud.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%3A%20%D7%97%D7%95%D7%A8%D7%91%D7%AA%20%D7%A2%D7%AA%D7%90%D7%91&amp;body=%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%3A%20%D7%97%D7%95%D7%A8%D7%91%D7%AA%20%D7%A2%D7%AA%D7%90%D7%91%0Ahttps%3A//israel-trails.com/trails/hurvat-atab/%0A%0A%D7%9E%D7%94%20%D7%94%D7%91%D7%A2%D7%99%D7%94%3F%20%28%D7%A9%D7%91%D7%99%D7%9C%20%D7%A1%D7%92%D7%95%D7%A8%2C%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%97%D7%A1%D7%A8%2C%20%D7%AA%D7%95%D7%95%D7%90%D7%99%20%D7%A9%D7%9C%D7%90%20%D7%AA%D7%95%D7%90%D7%9D%20%D7%9C%D7%A9%D7%98%D7%97...%29%0A%0A">מצאתי בעיה</a></div><p class="credit">תוואי: <a href="https://www.openstreetmap.org/relation/1300400" rel="noopener">OpenStreetMap</a></p></div></div></article>
 <section class="notice"><p style="margin:0">לפני היציאה: בדקו שהשביל פתוח ושאין אזהרות באזור, הצטיידו במים, ובשטח לכו לפי סימון השבילים. <a href="/about/">איך בדקנו את המסלולים</a></p></section>

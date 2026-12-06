@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build index.html from trails.json + gpx/<id>.gpx (public files only)."""
-import json, re, sys
+import json, math, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "tools"))
 from geo import hav, project, rdp_mask
@@ -19,11 +19,13 @@ def trail_data(t, parent=None):
     pad = max(70, 0.12 * max(max(xs) - min(xs), max(ys) - min(ys)))
     minx, maxx, miny, maxy = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
     w, h = maxx - minx, maxy - miny
-    # Keep a band along the top clear: the 3D button and the north arrow sit there.
-    BAND = 0.15
-    size = max(w, h / (1 - BAND)); band = BAND * size
-    minx -= (size - w) / 2; miny -= band + (size - h - band) / 2
+    # Keep bands clear of the route: the top for the 3D button and the north arrow,
+    # the bottom for the scale bar and the grid note. The route never runs under them.
+    TOP, BOT = 0.15, 0.13
+    size = max(w, h / (1 - TOP - BOT)); free = size * (1 - TOP - BOT)
+    minx -= (size - w) / 2; miny -= TOP * size + (free - h) / 2
     path = "M" + " L".join(f"{x - minx:.0f} {y - miny:.0f}" for x, y in simp)
+    label = place_label([(x - minx, y - miny) for x, y in simp], size)
     eles = [float(e) for e in re.findall(r"<ele>([^<]+)</ele>", gpx)]
     prof = profile(pts, [(x - minx, y - miny) for x, y in xy], eles) if len(eles) == len(pts) else None
     # Total climb from the terrain model, for trails without a recorded figure (5 m hysteresis: DEM jitter isn't climbing)
@@ -42,9 +44,58 @@ def trail_data(t, parent=None):
             "gpx_name": (f"{parent['name']} - " if parent else "") + t["name"].replace(":", " -") + ".gpx",
             "svg": {"size": round(size), "path": path,
                     "start": [round(xy[0][0] - minx), round(xy[0][1] - miny)],
-                    "end": [round(xy[-1][0] - minx), round(xy[-1][1] - miny)]},
+                    "end": [round(xy[-1][0] - minx), round(xy[-1][1] - miny)],
+                    "label": label},
             "profile": prof,
             **({"climb_m": round(climb / 10) * 10} if climb is not None else {})}
+
+def place_label(pts, size):
+    """Where the "התחלה" label goes: [x, y] of its baseline centre (text-anchor middle).
+
+    The label must not cover the route (with its halo), the end marker, or the furniture the
+    template draws over the map (north arrow, 3D button, scale bar, grid note). Try spots around
+    the start, nearest first, and take the first clear one; if none is clear, the least covered.
+    Sizes match routeMap() in template.html: line width w = size/115, font size = size/26."""
+    w = size / 115; fs = size / 26
+    # measured in the browser: the bold label is 2.87 em wide and spans 1.0 em above the baseline to
+    # 0.31 em below it; the text halo adds a little on each side
+    tw, up, down = fs * 3.1, fs * 1.1, fs * .4
+    H = up + down
+    # route sampled every half line width, so a box can't slip between two far-apart vertices
+    samp = []
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(x2 - x1, y2 - y1) / (w / 2)))
+        samp += [(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n) for i in range(n)]
+    samp.append(pts[-1])
+    sx, sy = pts[0]; ex, ey = pts[-1]
+    halo = w * 1.6                      # the route's white halo is 2.6 w wide, plus a hair
+    furniture = [  # (x0, y0, x1, y1) as fractions of the map
+        (0, 0, .2, .15),        # north arrow, top-left
+        (.6, 0, 1, .13),        # 3D button, top-right (HTML overlay)
+        (0, .86, .62, 1),       # scale bar, bottom-left
+        (.68, .88, 1, 1),       # grid note, bottom-right (HTML overlay)
+    ]
+    def cost(bx, by):  # box centre
+        x0, x1, y0, y1 = bx - tw / 2, bx + tw / 2, by - H / 2, by + H / 2
+        if x0 < size * .02 or x1 > size * .98 or y0 < size * .02 or y1 > size * .98: return 10**6
+        c = sum(1 for px, py in samp if x0 - halo < px < x1 + halo and y0 - halo < py < y1 + halo)
+        c += 50 * sum(1 for fx0, fy0, fx1, fy1 in furniture
+                      if x0 < fx1 * size and x1 > fx0 * size and y0 < fy1 * size and y1 > fy0 * size)
+        r = w * 2.6  # start and end markers with their outlines
+        for mx, my in ((sx, sy), (ex, ey)):
+            if x0 - r < mx < x1 + r and y0 - r < my < y1 + r: c += 50
+        return c
+    best = None
+    for gap in (w * 3, w * 4.5, w * 6.5, w * 9, w * 12):
+        for dx, dy in ((0, -1), (0, 1), (1, 0), (-1, 0), (1, -1), (-1, -1), (1, 1), (-1, 1)):
+            bx, by = sx + dx * (gap + tw / 2), sy + dy * (gap + H / 2)
+            c = cost(bx, by)
+            if best is None or c < best[0]: best = (c, bx, by)
+            if c == 0: break
+        if best[0] == 0: break
+    _, bx, by = best
+    return [round(bx), round(by - H / 2 + up)]   # baseline
+
 
 def profile(pts, xy, eles, n=150):
     """Elevation samples evenly spaced along the track (km = total length), with each sample's map position."""

@@ -96,7 +96,7 @@ a.ri:hover { background: var(--sheet); }
 span.ri { color: var(--muted); }
 .regions .count { font-family: var(--font-data); font-size: .85rem; color: var(--muted); }
 
-.region { display: grid; gap: 1.25rem; scroll-margin-top: 6rem; }
+.region { display: grid; gap: 1.25rem; scroll-margin-top: calc(var(--fh, 9rem) + 1.75rem); }
 .region + .region { margin-top: 3.5rem; }
 .region-head { display: grid; gap: .25rem; }
 .region-head h2 { font-size: var(--step-3); }
@@ -137,9 +137,9 @@ span.ri { color: var(--muted); }
 .tpop a:hover { text-decoration: underline; }
 
 /* filters: a plain strip pinned under the top edge; buttons stay quiet until a filter is set */
-.filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
-.filters.stuck { border-bottom-color: var(--line); }
-.filters { display: flex; flex-direction: column; gap: .5rem; }
+.filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease, box-shadow .2s ease; }
+.filters.stuck { border-bottom-color: var(--line); box-shadow: 0 12px 20px -18px rgb(0 0 0 / .45); }
+.filters { display: flex; flex-direction: column; gap: .55rem; padding-bottom: .75rem; }
 #fslot { min-width: 0; }
 /* free-text search with suggestions (a combobox) */
 .search { position: relative; width: min(100%, 24rem); }
@@ -183,7 +183,7 @@ span.ri { color: var(--muted); }
 .empty { color: var(--muted); padding: 2rem 0; }
 
 /* trail card */
-.trail { scroll-margin-top: 6rem; }
+.trail { scroll-margin-top: calc(var(--fh, 9rem) + 1.25rem); }
 .trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; }
 /* reading order: text on the right (start), map on the left */
 .trail > .facts, .segment-body > .facts { order: -1; }
@@ -211,7 +211,7 @@ span.ri { color: var(--muted); }
 .notes dd { margin: 0; }
 .segments { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: .6rem; }
 .segments h4 { font-size: var(--step-1); margin: 0 0 .2rem; }
-.segment { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 6rem; }
+.segment { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: calc(var(--fh, 9rem) + 1.25rem); }
 .segment summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-weight: 600; }
 .segment summary .num { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .segment[open] summary { border-bottom: 1px solid var(--line); }
@@ -441,7 +441,9 @@ function routeMap(t) {
   // end (hollow) then start (filled) so start sits on top
   svg.append(s("circle", { cx: end[0], cy: end[1], r: w * 1.6, fill: "var(--sheet)", stroke: "var(--ink)", "stroke-width": w * .6 }));
   svg.append(s("circle", { cx: start[0], cy: start[1], r: w * 2, fill: "var(--pine)", stroke: "var(--halo)", "stroke-width": w * .6 }));
-  const lbl = s("text", { x: start[0], y: start[1] - w * 3.4, "text-anchor": "middle", fill: "var(--ink)", "font-size": size / 26, "font-family": "Assistant, sans-serif", "font-weight": 700 });
+  // build.py picks a spot for the label that's clear of the route, the markers and the map furniture
+  const [lx, ly] = t.svg.label || [start[0], start[1] - w * 3.4];
+  const lbl = s("text", { x: lx, y: ly, "text-anchor": "middle", fill: "var(--ink)", stroke: "var(--sheet)", "stroke-width": size / 160, "paint-order": "stroke", "stroke-linejoin": "round", "font-size": size / 26, "font-family": "Assistant, sans-serif", "font-weight": 700 });
   lbl.textContent = "התחלה";
   svg.append(lbl);
   // north arrow (top-left in screen space)
@@ -451,8 +453,8 @@ function routeMap(t) {
   const N = s("text", { x: 0, y: -u * 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": u * 1.3, "font-family": "IBM Plex Mono, monospace" });
   N.textContent = "N"; na.append(N);
   svg.append(na);
-  // scale bar (bottom-left), two grid squares long
-  const x0 = size * .06, y0 = size * .93, len = step * 2;
+  // scale bar (bottom-left, in the band build.py keeps clear of the route): two grid squares, or one if that's too long
+  const x0 = size * .06, y0 = size * .95, len = step * 2 <= size * .45 ? step * 2 : step;
   const fmt = m => m >= 1000 ? `${m / 1000} ק״מ` : `${m} מ׳`;
   svg.append(s("rect", { x: x0, y: y0 - u * .35, width: len / 2, height: u * .35, fill: "var(--ink)" }));
   svg.append(s("rect", { x: x0 + len / 2, y: y0 - u * .35, width: len / 2, height: u * .35, fill: "var(--sheet)", stroke: "var(--ink)", "stroke-width": u * .08 }));
@@ -1211,6 +1213,9 @@ function updateMap() {
 }
 
 function update() { renderFilters(); render(); updateMap(); spy(); }
+// anchors land below the sticky filter bar, whatever its height (it changes with the width and the search box)
+new ResizeObserver(([e]) => document.documentElement.style.setProperty("--fh", Math.ceil(e.target.offsetHeight) + "px"))
+  .observe(document.getElementById("filters"));
 
 // Run a re-render without moving what the visitor is looking at: remember the first section or card
 // at the top of the screen and scroll so it stays at the same height (drive bars make cards taller).
@@ -1229,7 +1234,7 @@ function keepInView(fn) {
 // Scroll-spy: mark the region whose section is at the top of the screen (just under the sticky filters)
 function spy() {
   const secs = document.querySelectorAll("#results section.region[id^='region-']");
-  const line = (document.getElementById("filters")?.offsetHeight || 0) + 24;
+  const line = (document.getElementById("filters")?.offsetHeight || 0) + 56;  // a little past the anchor offset (scroll-margin-top)
   let cur = null;
   for (const sec of secs) { if (sec.getBoundingClientRect().top <= line) cur = sec.id.slice(7); else break; }
   // above the first region (hero, filters): nothing is current yet; at the very bottom, the last one is

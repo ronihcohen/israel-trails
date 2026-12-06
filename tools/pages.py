@@ -155,7 +155,7 @@ def route_svg(t):
 <path d="{sv['path']}" fill="none" stroke="var(--blaze)" stroke-width="{f(w)}" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="{ex}" cy="{ey}" r="{f(w * 1.6)}" fill="var(--sheet)" stroke="var(--ink)" stroke-width="{f(w * .6)}"/>
 <circle cx="{sx}" cy="{sy}" r="{f(w * 2)}" fill="var(--pine)" stroke="var(--halo)" stroke-width="{f(w * .6)}"/>
-<text x="{sx}" y="{f(sy - w * 3.4)}" text-anchor="middle" fill="var(--ink)" font-size="{f(size / 26)}" font-family="Assistant, sans-serif" font-weight="700">התחלה</text>
+<text x="{sv['label'][0]}" y="{sv['label'][1]}" text-anchor="middle" fill="var(--ink)" stroke="var(--sheet)" stroke-width="{f(size / 160)}" paint-order="stroke" stroke-linejoin="round" font-size="{f(size / 26)}" font-family="Assistant, sans-serif" font-weight="700">התחלה</text>
 <g transform="translate({f(size * .08)} {f(size * .1)})"><path d="M0 {f(-u * 1.6)} L{f(u * .8)} {f(u)} L0 {f(u * .45)} L{f(-u * .8)} {f(u)} Z" fill="var(--ink)"/><text x="0" y="{f(-u * 2)}" text-anchor="middle" fill="var(--ink)" font-size="{f(u * 1.3)}" font-family="IBM Plex Mono, monospace">N</text></g>
 </svg><figcaption>רשת {fmt(step)}</figcaption></figure>"""
 

@@ -5,7 +5,7 @@ Static site of marked hiking trails and mountain-bike singletracks in Israel, se
 and `gpx/*.gpx` into `index.html`, and (via `tools/pages.py`) a static page per trail at
 `trails/<id>/index.html`, `about/index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 Commit all generated files with your change. `og.png` (the share image) comes from
-`tools/make_og.py`; rerun it only when the hero design changes.
+`tools/make_og.py`; rerun it only when the hero design changes. Icons: `favicon.svg` is the source; `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` are drawn from it (same shapes); redraw them if it changes.
 
 **First rule: publish only trails we can stand behind.** A track on this site sends real people
 into the field. If a route can't be verified as a marked, open, walkable path, leave it out.

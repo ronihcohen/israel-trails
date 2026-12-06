@@ -207,7 +207,9 @@ span.ri { color: var(--muted); }
 .credit a { color: var(--pine); }
 .coords { font-size: .85rem; color: var(--muted); }
 .coords .num { unicode-bidi: isolate; }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 380px) { .actions .btn { padding-inline: .5rem; font-size: .95rem; gap: .35rem; } }
+.actions .act-3d { display: none; }
 .btn { font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .65rem 1rem; border-radius: 10px; border: 1px solid var(--pine); cursor: pointer; text-decoration: none; transition: transform .12s ease, background-color .12s ease; }
 .btn.primary { background: var(--pine); color: var(--pine-ink); }
 .btn.ghost { background: transparent; color: var(--pine); }
@@ -270,6 +272,11 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   .regions li.has .ri { border-color: var(--pine); }
   .axis { display: none; }
   .trail { grid-template-columns: 1fr; }
+  /* phones: the card leads with the name and facts; the route shape is in the elevation profile and the 3D view */
+  .trail > .map, .segment-body > .map { display: none; }
+  .facts h3 { order: -1; margin-top: 0; }
+  .actions .primary { grid-column: 1 / -1; }
+  .actions .act-3d { display: flex; }
   .map { border-left: 0; border-bottom: 1px solid var(--line); }
   .notes div { grid-template-columns: 1fr; gap: 0; }
   .segment-body { grid-template-columns: 1fr; }
@@ -731,6 +738,8 @@ function trailFacts(t, heading = "h3") {
   nav.innerHTML = ICON_PIN;
   nav.append("ניווט ב-Waze");
   actions.append(btn, nav);
+  // phones hide the route map, so the 3D button moves here (whole trails only, like on the map)
+  if (heading) { const b3 = view3dButton(t); b3.className = "btn ghost act-3d"; actions.append(b3); }
   facts.append(actions);
 
   // Footer: secondary actions on one side, source on the other

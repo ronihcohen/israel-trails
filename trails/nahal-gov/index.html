@@ -159,8 +159,10 @@ span.ri { color: var(--muted); }
 
 /* trail card */
 .trail { scroll-margin-top: 6rem; }
-.trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; }
-.map { position: relative; border-left: 1px solid var(--line); background: var(--sheet); }
+.trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; }
+/* reading order: text on the right (start), map on the left */
+.trail > .facts, .segment-body > .facts { order: -1; }
+.map { position: relative; border-inline-start: 1px solid var(--line); background: var(--sheet); }
 .map svg { display: block; width: 100%; height: auto; aspect-ratio: 1; max-width: 100%; }
 .map figcaption { position: absolute; inset: auto .8rem .7rem auto; font-size: .78rem; color: var(--muted); }
 .facts { padding: clamp(1.25rem, 3vw, 1.9rem); display: flex; flex-direction: column; gap: 1rem; }
@@ -206,7 +208,7 @@ span.ri { color: var(--muted); }
 .transit-body { padding: 1rem; display: grid; gap: .8rem; }
 .transit-body .checked { margin: 0; font-size: .85rem; color: var(--muted); }
 .segments + .segments { border-top: 0; padding-top: 0; }
-.segment-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.segment-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 .credit { font-size: .85rem; color: var(--muted); }
 .credit a { color: var(--pine); }
 .coords { font-size: .85rem; color: var(--muted); }
@@ -294,7 +296,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   .facts .drive-bar { order: -2; }
   .actions .primary { grid-column: 1 / -1; }
   .actions .act-3d { display: flex; }
-  .map { border-left: 0; border-bottom: 1px solid var(--line); }
+  .map { border-inline-start: 0; border-top: 1px solid var(--line); }
   .notes div { grid-template-columns: 1fr; gap: 0; }
   .segment-body { grid-template-columns: 1fr; }
   #trails-map { height: 300px; }
@@ -340,6 +342,8 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 .prose .notice { margin: 2rem 0; }
 .prose .notice h2 { margin-top: 0; }
 .notice { background: var(--sheet); border: 1px solid var(--line); border-inline-start: 4px solid var(--blaze); border-radius: 10px; padding: 1rem 1.2rem; }
+/* the trail page's map is its only map: keep it on phones too (the home page hides it there) */
+@media (max-width: 860px) { .sub .trail > .map { display: block; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TouristAttraction", "@id": "https://israel-trails.com/trails/nahal-gov/#trail", "name": "נחל גוב", "description": "שביל ירוק בנחל גוב, ערוץ מדבר במזרח הנגב, ליד מעלה עקרבים.", "url": "https://israel-trails.com/trails/nahal-gov/", "touristType": "מטיילים רגליים", "geo": {"@type": "GeoCoordinates", "latitude": 30.91862, "longitude": 35.13804}, "containedInPlace": {"@type": "Place", "name": "נגב, ישראל"}, "isPartOf": {"@type": "WebSite", "@id": "https://israel-trails.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "שבילי הארץ", "item": "https://israel-trails.com/"}, {"@type": "ListItem", "position": 2, "name": "נגב", "item": "https://israel-trails.com/#region-negev"}, {"@type": "ListItem", "position": 3, "name": "נחל גוב", "item": "https://israel-trails.com/trails/nahal-gov/"}]}]}</script>
 </head>

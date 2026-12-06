@@ -42,6 +42,8 @@ EXTRA_CSS = """
 .prose .notice { margin: 2rem 0; }
 .prose .notice h2 { margin-top: 0; }
 .notice { background: var(--sheet); border: 1px solid var(--line); border-inline-start: 4px solid var(--blaze); border-radius: 10px; padding: 1rem 1.2rem; }
+/* the trail page's map is its only map: keep it on phones too (the home page hides it there) */
+@media (max-width: 860px) { .sub .trail > .map { display: block; } }
 """
 
 

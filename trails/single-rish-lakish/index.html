@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סינגל ריש לקיש – סינגל לאופני שטח בגליל תחתון ועמקים | שבילי הארץ</title>
+<meta name="description" content="סינגל מעגלי לאופני שטח, 19.4 ק״מ בגליל תחתון ועמקים, 270 מ׳ עלייה מצטברת. לולאה ביערות נחל ציפורי, בגליל התחתון. חוצה את כביש 79 בצומת הסוללים.">
+<link rel="canonical" href="https://israel-trails.com/trails/single-rish-lakish/">
+<meta property="og:site_name" content="שבילי הארץ">
+<meta property="og:title" content="סינגל ריש לקיש – סינגל לאופני שטח בגליל תחתון ועמקים | שבילי הארץ">
+<meta property="og:description" content="סינגל מעגלי לאופני שטח, 19.4 ק״מ בגליל תחתון ועמקים, 270 מ׳ עלייה מצטברת. לולאה ביערות נחל ציפורי, בגליל התחתון. חוצה את כביש 79 בצומת הסוללים.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://israel-trails.com/trails/single-rish-lakish/">
+<meta property="og:image" content="https://israel-trails.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: topographic hero, then a north→south region rail beside the trail sections; each trail is a map sheet + facts. */
+:root {
+  color-scheme: light;
+  --ground: #e7ebe3;      /* chalk with a green bias (Shfela limestone) */
+  --sheet: #f5f7f1;       /* map sheet / card surface */
+  --ink: #1d2620;
+  --muted: #5b675e;
+  --line: #c9d1c6;
+  --contour: rgba(46, 74, 56, .16);
+  --contour-index: rgba(46, 74, 56, .30);
+  --pine: #2d6849;        /* accent */
+  --pine-ink: #ffffff;
+  --blaze: #b8342b;       /* trail-marking red for the route */
+  --halo: #ffffff;
+  --grid: rgba(29, 38, 32, .07);
+  --font-display: "Suez One", "Frank Ruhl Libre", Georgia, serif;
+  --font-body: "Assistant", "Heebo", "Segoe UI", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step--1: .875rem; --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: 2.3rem; --step-4: clamp(2.6rem, 7vw, 4.6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #111612; --sheet: #182019; --ink: #e2e8df; --muted: #97a397; --line: #2c372e;
+    --contour: rgba(150, 196, 165, .10); --contour-index: rgba(150, 196, 165, .22);
+    --pine: #74b791; --pine-ink: #0d1a12; --blaze: #e8695d; --halo: #182019; --grid: rgba(226, 232, 223, .06);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #111612; --sheet: #182019; --ink: #e2e8df; --muted: #97a397; --line: #2c372e;
+  --contour: rgba(150, 196, 165, .10); --contour-index: rgba(150, 196, 165, .22);
+  --pine: #74b791; --pine-ink: #0d1a12; --blaze: #e8695d; --halo: #182019; --grid: rgba(226, 232, 223, .06);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6; }
+.page { direction: rtl; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+a { color: var(--pine); }
+:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; border-radius: 4px; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: clamp(3rem, 9vw, 6rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1rem; }
+.mark { display: inline-flex; align-items: center; gap: .6rem; font-size: var(--step--1); letter-spacing: .06em; color: var(--muted); }
+.blaze { display: inline-grid; grid-template-rows: 1fr 1fr 1fr; width: 14px; height: 24px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.blaze i { display: block; background: #fff; }
+.blaze i:nth-child(2) { background: var(--blaze); }
+.hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.hero p { margin: 0; max-width: 34em; font-size: var(--step-1); color: var(--muted); }
+
+/* body layout */
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 2.5rem 4rem; align-items: start; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); }
+.rail h2 { font-family: var(--font-body); font-weight: 700; font-size: var(--step--1); letter-spacing: .08em; color: var(--muted); margin-bottom: .75rem; }
+.axis { font-size: .78rem; letter-spacing: .1em; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+.regions { list-style: none; margin: .5rem 0; padding: 0 .9rem 0 0; border-right: 2px solid var(--line); display: grid; gap: .15rem; }
+.regions li { position: relative; }
+.regions li::before { content: ""; position: absolute; right: calc(-.9rem - 6px); top: .78em; width: 10px; height: 10px; border-radius: 50%; background: var(--ground); border: 2px solid var(--line); }
+.regions li.has::before { background: var(--pine); border-color: var(--pine); }
+.regions .ri { display: flex; justify-content: space-between; gap: .5rem; padding: .3rem .4rem; border-radius: 6px; text-decoration: none; }
+a.ri { color: var(--ink); font-weight: 600; }
+a.ri:hover { background: var(--sheet); }
+span.ri { color: var(--muted); }
+.regions .count { font-family: var(--font-data); font-size: .85rem; color: var(--muted); }
+
+.region { display: grid; gap: 1.25rem; scroll-margin-top: 6rem; }
+.region + .region { margin-top: 3.5rem; }
+.region-head { display: grid; gap: .25rem; }
+.region-head h2 { font-size: var(--step-3); }
+.region-head p { margin: 0; color: var(--muted); max-width: 40em; }
+
+/* overview map: every trail's start point, clustered */
+.overview { margin-bottom: 1rem; scroll-margin-top: 4.5rem; }
+.overview[hidden] { display: none; }
+.fbtn.fmap svg { opacity: .75; }
+.fbtn.fnear svg { width: 17px; height: 17px; flex: none; }
+.fbtn.fnear:disabled { opacity: .6; cursor: progress; }
+.chip.bike { color: var(--pine); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
+.chip.bike svg { width: 16px; height: 16px; flex: none; }
+.bike-note { font-size: .85rem; color: var(--muted); margin: -.3rem 0 0; }
+.drive-bar { display: flex; align-items: center; gap: .55rem; padding: .4rem .45rem; padding-inline-end: .9rem; border-radius: 999px; background: color-mix(in srgb, var(--pine) 14%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent); }
+.drive-bar .di { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); }
+.drive-bar .di svg { width: 18px; height: 18px; }
+.drive-bar strong { font-size: 1.12rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.drive-bar .dl { font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.drive-bar .dk { margin-inline-start: auto; font-family: var(--font-data); font-size: .88rem; color: var(--muted); white-space: nowrap; }
+/* whole-pixel height: a fractional one puts tiles at half pixels and leaves hairline seams */
+#trails-map { height: 380px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--sheet); isolation: isolate; }
+#trails-map:empty { display: none; }
+.leaflet-container { font-family: var(--font-body); }
+#trails-map .leaflet-tile-pane { opacity: .6; }
+/* tiles overlap by a pixel so sub-pixel positions never show a hairline between them */
+#trails-map .leaflet-tile { width: 257px !important; height: 257px !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #trails-map .leaflet-tile-pane { opacity: .38; } }
+:root[data-theme="dark"] #trails-map .leaflet-tile-pane { opacity: .38; }
+.tpin { background: var(--pine); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 5px rgb(0 0 0 / .35); }
+.tcluster span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); font: 700 .95rem var(--font-data); box-shadow: 0 0 0 7px color-mix(in srgb, var(--pine) 28%, transparent); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--sheet); color: var(--ink); }
+.leaflet-popup-content { margin: .8rem 1rem; }
+.tpop { display: grid; gap: .25rem; font-size: .92rem; text-align: right; }
+.tpop strong { font-size: 1rem; }
+.tpop span { color: var(--muted); }
+.tpop a { color: var(--pine); font-weight: 700; text-decoration: none; }
+.tpop a:hover { text-decoration: underline; }
+
+/* filters: a plain strip pinned under the top edge; buttons stay quiet until a filter is set */
+.filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+.filters.stuck { border-bottom-color: var(--line); }
+.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.fpick { position: relative; }
+.frow { display: contents; }
+.fbtn { font: inherit; font-size: .95rem; line-height: 1.2; display: inline-flex; align-items: center; gap: .3rem; padding: .45rem .7rem; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; transition: background-color .12s ease; }
+.fbtn:hover, .fbtn[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.fbtn svg { width: 14px; height: 14px; flex: none; opacity: .55; transition: transform .15s ease; }
+.fbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.fbtn.on { background: var(--pine); color: var(--pine-ink); font-weight: 600; }
+.fbtn.on svg { opacity: .8; }
+.fbtn.on:hover { filter: brightness(1.08); }
+.fsep { width: 1px; height: 1.1rem; background: var(--line); margin-inline: .25rem; }
+.fmenu { position: absolute; top: calc(100% + .35rem); inset-inline-start: 0; min-width: 12.5rem; padding: .3rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px -16px rgb(0 0 0 / .35); display: grid; gap: .1rem; }
+.fmenu[hidden] { display: none; }
+.fopt { font: inherit; font-size: .95rem; display: grid; grid-template-columns: minmax(0, 1fr) auto 1rem; align-items: center; gap: .75rem; padding: .5rem .7rem; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; text-align: start; }
+.fopt:hover:not(:disabled), .fopt:focus-visible { background: color-mix(in srgb, var(--pine) 10%, transparent); outline: none; }
+.fopt .n { font-family: var(--font-data); font-size: .8rem; color: var(--muted); }
+.fopt::after { content: ""; color: var(--pine); }
+.fopt[aria-checked="true"] { font-weight: 700; }
+.fopt[aria-checked="true"]::after { content: "✓"; }
+.fopt:disabled { opacity: .4; cursor: default; }
+.fmeta { margin-inline-start: auto; display: flex; align-items: center; gap: .9rem; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.fmeta button { font: inherit; background: none; border: 0; padding: .2rem 0; color: var(--pine); font-weight: 600; cursor: pointer; }
+.fmeta button:hover { text-decoration: underline; }
+.empty { color: var(--muted); padding: 2rem 0; }
+
+/* trail card */
+.trail { scroll-margin-top: 6rem; }
+.trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; }
+/* reading order: text on the right (start), map on the left */
+.trail > .facts, .segment-body > .facts { order: -1; }
+.map { position: relative; border-inline-start: 1px solid var(--line); background: var(--sheet); }
+.map svg { display: block; width: 100%; height: auto; aspect-ratio: 1; max-width: 100%; }
+.map figcaption { position: absolute; inset: auto .8rem .7rem auto; font-size: .78rem; color: var(--muted); }
+.facts { padding: clamp(1.25rem, 3vw, 1.9rem); display: flex; flex-direction: column; gap: 1rem; }
+.facts h3 { font-size: var(--step-2); margin-top: -.35rem; }
+.facts p { margin: 0; }
+.facts .blurb { color: color-mix(in srgb, var(--ink) 78%, var(--sheet)); line-height: 1.65; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .6rem; line-height: 1.5; }
+.chip .blaze { flex: none; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: auto; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--ground) 55%, var(--sheet)); }
+.stats div { display: flex; flex-direction: column; gap: .15rem; padding: .75rem .9rem; }
+.stats div + div { border-inline-start: 1px solid var(--line); }
+.stats dd { margin: 0; order: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.stats dd small { font-size: .8rem; font-weight: 600; color: var(--muted); margin-inline-start: .3rem; }
+.stats dt { order: 1; font-size: .78rem; color: var(--muted); text-wrap: balance; }
+.facts-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--line); }
+.facts-foot .credit { margin: 0; }
+.notes { display: grid; gap: .45rem; margin: 0; font-size: .95rem; }
+.notes div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; }
+.notes dt { color: var(--muted); font-size: .85rem; padding-top: .1rem; }
+.notes dd { margin: 0; }
+.segments { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: .6rem; }
+.segments h4 { font-size: var(--step-1); margin: 0 0 .2rem; }
+.segment { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 6rem; }
+.segment summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-weight: 600; }
+.segment summary .num { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.segment[open] summary { border-bottom: 1px solid var(--line); }
+.profile { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--line); padding: 1rem clamp(1rem, 2.5vw, 1.5rem) .75rem; display: grid; gap: .4rem; }
+.profile figcaption { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; color: var(--muted); }
+.profile .ph { font-weight: 600; color: var(--ink); }
+.profile .num { font-family: var(--font-data); unicode-bidi: isolate; }
+.profile .num .unit { font-family: var(--font-body); margin-inline-start: .6em; }
+.profile-svg { width: 100%; height: auto; display: block; touch-action: pan-y; overflow: visible; }
+.profile-svg .pg { stroke: var(--grid); stroke-width: 1; }
+.profile-svg .paxis { stroke: var(--line); stroke-width: 1.2; }
+.profile-svg .pl { font-family: var(--font-data); font-size: 11px; fill: var(--muted); direction: ltr; }
+.profile-svg .pline { fill: none; stroke: var(--pine); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.profile-svg .pvl { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; opacity: .5; }
+.profile-svg .pdot { fill: var(--sheet); stroke: var(--pine); stroke-width: 2.5; }
+.profile-svg .ptipbg { fill: var(--ink); opacity: .88; }
+.profile-svg .ptip { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--sheet); direction: rtl; unicode-bidi: plaintext; }
+.mdot { fill: var(--sheet); stroke: var(--pine); }
+.transit-body { padding: 1rem; display: grid; gap: .8rem; }
+.transit-body .checked { margin: 0; font-size: .85rem; color: var(--muted); }
+.segments + .segments { border-top: 0; padding-top: 0; }
+.segment-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.credit { font-size: .85rem; color: var(--muted); }
+.credit a { color: var(--pine); }
+.coords { font-size: .85rem; color: var(--muted); }
+.coords .num { unicode-bidi: isolate; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 380px) { .actions .btn { padding-inline: .5rem; font-size: .95rem; gap: .35rem; } }
+.actions .act-3d { display: none; }
+.btn { font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .65rem 1rem; border-radius: 10px; border: 1px solid var(--pine); cursor: pointer; text-decoration: none; transition: transform .12s ease, background-color .12s ease; }
+.btn.primary { background: var(--pine); color: var(--pine-ink); }
+.btn.ghost { background: transparent; color: var(--pine); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.btn:hover { transform: translateY(-1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.more { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
+.more .btn, .more .btn.share { min-height: 0; padding: .2rem 0; border: 0; background: none; color: var(--pine); font-weight: 600; font-size: .88rem; }
+.more .btn svg { width: 1.05em; height: 1.05em; }
+.more .btn:hover { background: none; text-decoration: underline; transform: none; }
+.map .map-3d { position: absolute; top: .7rem; inset-inline-start: .7rem; min-height: 0; padding: .4rem .8rem; font-size: .9rem; background: var(--sheet); color: var(--pine); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+.map .map-3d svg { width: 1.1em; height: 1.1em; }
+.btn.share { grid-column: 1 / -1; min-height: 2.4rem; border-style: dashed; font-weight: 600; font-size: .92rem; }
+.btn.share.done { border-style: solid; background: color-mix(in srgb, var(--pine) 12%, transparent); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); }
+footer a { color: var(--pine); }
+/* Until the script builds the cards, hold the space so the footer doesn't jump (layout shift) */
+#results:empty { min-height: 150vh; }
+.facts h3 a { color: inherit; text-decoration: none; }
+.facts h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+/* static list of every trail page: links for search engines and a quick index */
+.directory { border-top: 1px solid var(--line); }
+.directory .wrap { padding-block: 2rem 1rem; }
+.directory h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+.dir-cols { columns: 3 15rem; column-gap: 2rem; }
+.dir-cols > div { break-inside: avoid; margin-bottom: 1.2rem; }
+.dir-cols h3 { font-family: var(--font-body); font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+.dir-cols ul { list-style: none; margin: 0; padding: 0; font-size: .92rem; }
+.dir-cols a { color: var(--ink); }
+footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
+.foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.foot-brand { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); }
+.foot-brand .blaze { width: 12px; height: 20px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.foot-nav a { font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; transition: border-color .12s ease, background-color .12s ease; }
+.foot-nav a:hover { border-color: var(--pine); background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.foot-note { margin: 0; max-width: 48em; line-height: 1.6; }
+.foot-credits { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: 1rem 2rem; font-size: .8rem; line-height: 1.5; }
+.foot-credits dt { font-weight: 700; color: var(--ink); margin-bottom: .15rem; }
+.foot-credits dd { margin: 0; }
+.foot-credits [dir="ltr"] { display: block; text-align: right; }
+@media (max-width: 700px) { .foot-credits { grid-template-columns: 1fr; } }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
+  .rail { position: static; }
+  .regions { border-right: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .regions li::before { display: none; }
+  .regions .ri { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
+  /* phones: count line on top, then one row of pills that scrolls sideways */
+  .fbar { position: relative; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .4rem; }
+  .frow { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-block: 2px; }
+  /* fade over the row's far end so it's clear it scrolls (an overlay, not a mask: a mask would hide the menus) */
+  .fbar::after { content: ""; position: absolute; left: 0; bottom: 0; width: 2.5rem; height: calc(100% - 1.8rem); pointer-events: none;
+                 background: linear-gradient(to right, var(--ground), transparent); transition: opacity .15s ease; }
+  .fbar.end::after { opacity: 0; }
+  .frow::-webkit-scrollbar { display: none; }
+  .fpick { position: static; flex: none; }
+  .fbtn { padding: .5rem .85rem; font-size: .93rem; border-color: var(--line); background: var(--sheet); }
+  .fbtn:hover, .fbtn[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 7%, var(--sheet)); }
+  .fbtn.on { border-color: var(--pine); background: var(--pine); }
+  .fbtn.fnear { order: -1; flex: none; color: var(--pine); font-weight: 600; border-color: color-mix(in srgb, var(--pine) 55%, var(--line)); }
+  .fbtn.fnear.on { color: var(--pine-ink); }
+  .fbtn.fmap { flex: none; padding-inline: .7rem; position: relative; }
+  .fsep { display: none; }
+  .fmenu { inset-inline: 0; min-width: 0; top: 100%; margin-top: .35rem; }
+  .fmeta { order: -1; margin-inline-start: 0; justify-content: space-between; gap: .6rem; font-size: .82rem; min-height: 1.4rem; }
+  .fbtn.fmap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fbtn.fmap svg { width: 18px; height: 18px; }
+  .regions li.has .ri { border-color: var(--pine); }
+  .axis { display: none; }
+  .trail { grid-template-columns: 1fr; }
+  /* phones: the card leads with the name and facts; the route shape is in the elevation profile and the 3D view */
+  .trail > .map, .segment-body > .map { display: none; }
+  .facts h3 { order: -1; margin-top: 0; }
+  .facts .drive-bar { order: -2; }
+  .actions .primary { grid-column: 1 / -1; }
+  .actions .act-3d { display: flex; }
+  .map { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .notes div { grid-template-columns: 1fr; gap: 0; }
+  .segment-body { grid-template-columns: 1fr; }
+  #trails-map { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .filters, .fbtn, .fbtn svg { transition: none; } .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* 3D view: one shared full-screen dialog, MapLibre loaded on first open */
+#view3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); }
+#view3d:focus { outline: none; }
+#view3d::backdrop { background: rgb(0 0 0 / .6); }
+#view3d .v3-map { position: absolute; inset: 0; }
+#view3d .v3-bar { position: absolute; z-index: 2; top: .75rem; inset-inline: .75rem; display: flex; gap: .5rem; align-items: center; pointer-events: none; }
+#view3d .v3-bar > * { pointer-events: auto; }
+#view3d .v3-title { flex: 1; margin: 0; font-size: 1rem; background: var(--sheet); padding: .45rem .8rem; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+#view3d .v3-bar button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: .45rem .9rem; background: var(--sheet); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .3); cursor: pointer; }
+#view3d .v3-bar button.play { background: var(--pine); color: var(--pine-ink); }
+#view3d .v3-progress { background: var(--sheet); padding: .45rem .8rem; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); font-family: var(--font-data); white-space: nowrap; }
+#view3d .v3-progress[hidden], #view3d .v3-msg[hidden] { display: none; }
+#view3d .v3-msg { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.05rem; pointer-events: none; }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+.top a { color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 1.35rem; }
+.top a.home-link { font-family: var(--font-body); font-size: .95rem; color: var(--pine); font-weight: 600; }
+.crumbs { font-size: .88rem; color: var(--muted); margin: 1.5rem 0 1rem; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.crumbs li + li::before { content: "‹"; margin-inline-end: .4rem; }
+.crumbs a { color: var(--pine); }
+.sub { padding-bottom: 3rem; }
+.sub .facts h1 { font-size: var(--step-3); margin-top: -.35rem; }
+.interactive { font-weight: 600; color: var(--pine); }
+.sub section { margin-top: 2rem; }
+.sub h2 { font-size: var(--step-2); margin-bottom: .6rem; }
+.linklist { margin: 0; padding-inline-start: 1.2rem; columns: 2 16rem; column-gap: 2rem; }
+.linklist li { margin-bottom: .3rem; break-inside: avoid; }
+.linklist a { color: var(--pine); }
+.linklist .num { font-size: .85rem; color: var(--muted); margin-inline-start: .4rem; }
+.prose { max-width: 42em; }
+.prose p, .prose ul { margin: 0 0 1rem; }
+.prose li { margin-bottom: .35rem; }
+.prose a { color: var(--pine); }
+.prose h2 { margin: 2.25rem 0 .7rem; }
+.prose .notice { margin: 2rem 0; }
+.prose .notice h2 { margin-top: 0; }
+.notice { background: var(--sheet); border: 1px solid var(--line); border-inline-start: 4px solid var(--blaze); border-radius: 10px; padding: 1rem 1.2rem; }
+/* the trail page's map is its only map: keep it on phones too (the home page hides it there) */
+@media (max-width: 860px) { .sub .trail > .map { display: block; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TouristAttraction", "@id": "https://israel-trails.com/trails/single-rish-lakish/#trail", "name": "סינגל ריש לקיש", "description": "לולאה ביערות נחל ציפורי, בגליל התחתון. חוצה את כביש 79 בצומת הסוללים.", "url": "https://israel-trails.com/trails/single-rish-lakish/", "touristType": "רוכבי אופני שטח", "geo": {"@type": "GeoCoordinates", "latitude": 32.75167, "longitude": 35.24518}, "containedInPlace": {"@type": "Place", "name": "גליל תחתון ועמקים, ישראל"}, "isPartOf": {"@type": "WebSite", "@id": "https://israel-trails.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "שבילי הארץ", "item": "https://israel-trails.com/"}, {"@type": "ListItem", "position": 2, "name": "גליל תחתון ועמקים", "item": "https://israel-trails.com/#region-galilee"}, {"@type": "ListItem", "position": 3, "name": "סינגל ריש לקיש", "item": "https://israel-trails.com/trails/single-rish-lakish/"}]}]}</script>
+</head>
+<body>
+<div class="page" lang="he">
+  <header class="top"><div class="wrap"><a href="/">שבילי הארץ</a><a class="home-link" href="/">כל המסלולים</a></div></header>
+  <main class="wrap sub">
+<nav class="crumbs" aria-label="מיקום באתר"><ol><li><a href="/">שבילי הארץ</a></li><li><a href="/#region-galilee">גליל תחתון ועמקים</a></li><li aria-current="page">סינגל ריש לקיש</li></ol></nav>
+<article class="trail" id="single-rish-lakish"><figure class="map" style="margin:0"><svg viewBox="0 0 5685 5685" role="img" aria-label="מפת המסלול סינגל ריש לקיש">
+<g stroke="var(--grid)" stroke-width="14.2"><line x1="500" y1="0" x2="500" y2="5685"/><line x1="0" y1="500" x2="5685" y2="500"/><line x1="1000" y1="0" x2="1000" y2="5685"/><line x1="0" y1="1000" x2="5685" y2="1000"/><line x1="1500" y1="0" x2="1500" y2="5685"/><line x1="0" y1="1500" x2="5685" y2="1500"/><line x1="2000" y1="0" x2="2000" y2="5685"/><line x1="0" y1="2000" x2="5685" y2="2000"/><line x1="2500" y1="0" x2="2500" y2="5685"/><line x1="0" y1="2500" x2="5685" y2="2500"/><line x1="3000" y1="0" x2="3000" y2="5685"/><line x1="0" y1="3000" x2="5685" y2="3000"/><line x1="3500" y1="0" x2="3500" y2="5685"/><line x1="0" y1="3500" x2="5685" y2="3500"/><line x1="4000" y1="0" x2="4000" y2="5685"/><line x1="0" y1="4000" x2="5685" y2="4000"/><line x1="4500" y1="0" x2="4500" y2="5685"/><line x1="0" y1="4500" x2="5685" y2="4500"/><line x1="5000" y1="0" x2="5000" y2="5685"/><line x1="0" y1="5000" x2="5685" y2="5000"/><line x1="5500" y1="0" x2="5500" y2="5685"/><line x1="0" y1="5500" x2="5685" y2="5500"/></g>
+<path d="M1311 3724 L1277 3690 L1233 3639 L1162 3547 L1086 3454 L1064 3431 L1039 3411 L962 3369 L925 3352 L853 3328 L617 3261 L595 3252 L585 3245 L576 3215 L564 3199 L562 3192 L571 3161 L574 3130 L586 3100 L585 3088 L580 3073 L563 3046 L553 3034 L551 3023 L556 3016 L563 3013 L590 3010 L620 2997 L643 2982 L670 2975 L683 2966 L690 2956 L688 2949 L665 2934 L656 2920 L654 2913 L654 2861 L681 2812 L700 2799 L705 2793 L704 2785 L683 2775 L680 2767 L694 2722 L703 2675 L783 2577 L797 2569 L805 2560 L858 2532 L863 2526 L883 2514 L910 2502 L933 2485 L974 2460 L1059 2452 L1129 2472 L1154 2471 L1236 2445 L1260 2443 L1280 2434 L1295 2397 L1303 2367 L1304 2321 L1311 2308 L1324 2297 L1349 2284 L1362 2288 L1373 2282 L1389 2270 L1455 2246 L1474 2240 L1493 2239 L1504 2233 L1529 2208 L1539 2206 L1554 2212 L1572 2201 L1598 2189 L1610 2188 L1662 2188 L1688 2185 L1695 2179 L1699 2171 L1701 2143 L1709 2122 L1724 2109 L1721 2093 L1708 2080 L1708 2069 L1719 2057 L1760 2038 L1775 2021 L1818 1995 L1828 1994 L1865 2002 L1895 2006 L1920 2005 L1946 1998 L1972 1995 L1990 1974 L2002 1971 L2020 1972 L2037 1978 L2083 2000 L2147 2027 L2198 2055 L2239 2069 L2254 2080 L2297 2104 L2335 2123 L2364 2143 L2395 2159 L2417 2178 L2429 2194 L2435 2217 L2450 2239 L2472 2252 L2490 2254 L2533 2266 L2559 2277 L2576 2285 L2620 2318 L2659 2360 L2676 2371 L2703 2401 L2713 2434 L2723 2448 L2745 2502 L2756 2516 L2768 2524 L2781 2525 L2816 2490 L2827 2484 L2835 2476 L2838 2469 L2850 2464 L2893 2435 L2922 2422 L2945 2408 L2950 2401 L2948 2386 L2958 2382 L2978 2393 L3007 2417 L3016 2428 L3007 2440 L2987 2447 L2995 2452 L3063 2450 L3077 2438 L3076 2426 L3061 2419 L3059 2406 L3082 2415 L3094 2424 L3112 2428 L3135 2429 L3145 2441 L3150 2453 L3162 2461 L3169 2474 L3192 2479 L3198 2484 L3209 2485 L3215 2492 L3203 2505 L3242 2518 L3270 2522 L3283 2527 L3367 2591 L3384 2616 L3411 2644 L3423 2667 L3435 2682 L3439 2710 L3451 2739 L3449 2781 L3444 2796 L3439 2799 L3436 2797 L3435 2793 L3434 2772 L3428 2771 L3420 2775 L3416 2785 L3414 2808 L3408 2838 L3384 2889 L3377 2915 L3364 2947 L3348 2964 L3332 2975 L3317 2978 L3291 2994 L3270 2998 L3263 3004 L3246 3026 L3213 3088 L3206 3097 L3172 3120 L3158 3138 L3164 3143 L3184 3143 L3230 3122 L3242 3122 L3256 3117 L3280 3116 L3287 3109 L3292 3082 L3298 3077 L3313 3076 L3328 3071 L3345 3073 L3376 3060 L3386 3060 L3406 3050 L3427 3036 L3439 3011 L3448 3013 L3457 3004 L3478 2955 L3485 2932 L3493 2921 L3510 2918 L3524 2912 L3570 2905 L3599 2909 L3611 2909 L3624 2905 L3655 2877 L3683 2835 L3695 2813 L3715 2741 L3725 2723 L3734 2697 L3743 2662 L3743 2649 L3732 2603 L3705 2530 L3697 2488 L3678 2447 L3674 2425 L3679 2387 L3690 2362 L3706 2348 L3728 2336 L3739 2334 L3750 2324 L3769 2317 L3808 2317 L3820 2314 L3827 2310 L3849 2280 L3883 2218 L3902 2180 L3905 2157 L3904 2145 L3894 2118 L3891 2088 L3902 2063 L3908 2035 L3920 2007 L3930 1977 L3922 1939 L3930 1920 L3966 1880 L3976 1862 L3989 1846 L3999 1815 L4000 1754 L4005 1738 L4014 1731 L4046 1728 L4062 1728 L4086 1733 L4137 1737 L4148 1742 L4166 1743 L4178 1713 L4198 1704 L4252 1694 L4314 1693 L4351 1689 L4375 1691 L4385 1688 L4411 1666 L4435 1630 L4441 1626 L4451 1628 L4455 1637 L4453 1652 L4455 1658 L4466 1660 L4483 1657 L4488 1660 L4485 1666 L4472 1675 L4461 1689 L4448 1715 L4447 1729 L4453 1748 L4458 1748 L4464 1742 L4481 1720 L4490 1701 L4499 1693 L4512 1689 L4532 1688 L4554 1695 L4579 1699 L4637 1723 L4664 1749 L4677 1767 L4691 1779 L4729 1799 L4754 1822 L4775 1850 L4787 1886 L4795 1895 L4825 1909 L4848 1925 L4873 1936 L4881 1947 L4910 1958 L4915 1966 L4936 1986 L4937 2005 L4932 2037 L4914 2090 L4904 2138 L4881 2187 L4852 2224 L4831 2284 L4829 2303 L4839 2365 L4848 2394 L4849 2407 L4846 2435 L4848 2446 L4862 2470 L4877 2485 L4901 2532 L4903 2561 L4913 2583 L4918 2640 L4933 2678 L4950 2704 L4957 2720 L4962 2752 L4968 2771 L4999 2822 L5014 2841 L5022 2868 L5040 2897 L5050 2922 L5055 2965 L5073 3010 L5074 3032 L5065 3052 L5061 3077 L5062 3092 L5067 3109 L5071 3117 L5089 3138 L5100 3159 L5123 3180 L5135 3198 L5106 3216 L5086 3220 L5046 3204 L4930 3175 L4887 3182 L4863 3173 L4822 3142 L4800 3136 L4783 3113 L4784 3092 L4791 3074 L4794 3053 L4803 3027 L4806 3006 L4793 2958 L4779 2933 L4740 2898 L4725 2875 L4694 2845 L4681 2828 L4639 2794 L4630 2791 L4605 2788 L4589 2791 L4574 2794 L4554 2823 L4504 2857 L4487 2858 L4460 2855 L4431 2863 L4402 2862 L4382 2866 L4333 2894 L4325 2903 L4317 2921 L4311 2923 L4295 2959 L4294 2982 L4300 3008 L4316 3029 L4324 3048 L4335 3062 L4347 3073 L4358 3121 L4358 3149 L4355 3158 L4349 3164 L4317 3180 L4294 3187 L4237 3187 L4212 3165 L4200 3151 L4177 3140 L4161 3128 L4142 3122 L4128 3125 L4117 3134 L4078 3151 L4062 3169 L4061 3211 L4066 3224 L4096 3268 L4090 3289 L4075 3306 L4051 3318 L4017 3326 L3978 3322 L3949 3326 L3916 3339 L3909 3346 L3897 3350 L3881 3347 L3861 3352 L3848 3368 L3821 3382 L3801 3397 L3779 3401 L3765 3398 L3725 3399 L3688 3409 L3617 3420 L3589 3428 L3571 3447 L3565 3465 L3554 3466 L3542 3455 L3522 3451 L3517 3454 L3475 3498 L3459 3506 L3458 3512 L3468 3529 L3457 3536 L3426 3536 L3402 3532 L3382 3534 L3377 3541 L3407 3545 L3420 3549 L3424 3556 L3440 3571 L3455 3569 L3474 3571 L3563 3609 L3605 3621 L3658 3626 L3674 3619 L3706 3624 L3765 3654 L3770 3660 L3809 3683 L3852 3720 L3842 3719 L3799 3705 L3697 3668 L3670 3662 L3617 3656 L3594 3649 L3579 3648 L3557 3637 L3447 3622 L3422 3628 L3422 3638 L3445 3638 L3473 3647 L3493 3657 L3515 3661 L3539 3670 L3548 3669 L3557 3676 L3543 3683 L3506 3686 L3475 3691 L3445 3728 L3445 3756 L3448 3781 L3452 3790 L3454 3815 L3458 3827 L3460 3843 L3458 3857 L3462 3868 L3459 3897 L3463 3926 L3461 3959 L3472 3981 L3469 4000 L3442 4015 L3420 4016 L3335 3954 L3300 3939 L3253 3926 L3240 3924 L3218 3940 L3214 3948 L3204 3954 L3204 3971 L3259 4000 L3279 4015 L3295 4019 L3299 4024 L3298 4037 L3306 4049 L3331 4052 L3362 4069 L3406 4070 L3425 4090 L3451 4098 L3471 4111 L3484 4103 L3515 4102 L3525 4104 L3545 4098 L3550 4103 L3534 4132 L3536 4141 L3550 4145 L3559 4162 L3567 4163 L3591 4176 L3597 4181 L3614 4204 L3648 4209 L3651 4222 L3697 4251 L3696 4265 L3676 4275 L3672 4286 L3674 4313 L3681 4320 L3684 4329 L3663 4336 L3650 4360 L3643 4379 L3644 4407 L3640 4423 L3641 4456 L3650 4480 L3634 4501 L3611 4519 L3603 4534 L3605 4568 L3595 4664 L3583 4680 L3562 4675 L3547 4678 L3555 4695 L3555 4703 L3563 4728 L3558 4750 L3550 4755 L3540 4738 L3528 4732 L3522 4733 L3505 4755 L3468 4781 L3452 4778 L3422 4784 L3390 4804 L3363 4811 L3339 4824 L3316 4830 L3275 4847 L3253 4853 L3229 4867 L3180 4886 L3144 4906 L3102 4900 L3059 4903 L3036 4912 L3009 4901 L2987 4899 L2959 4890 L2946 4888 L2923 4879 L2907 4870 L2878 4848 L2856 4826 L2837 4811 L2820 4800 L2800 4802 L2785 4790 L2774 4771 L2750 4750 L2744 4740 L2741 4701 L2776 4647 L2774 4635 L2741 4618 L2725 4620 L2715 4618 L2693 4599 L2666 4583 L2622 4568 L2586 4537 L2569 4529 L2554 4516 L2549 4507 L2540 4451 L2531 4422 L2531 4407 L2519 4372 L2503 4312 L2499 4287 L2486 4276 L2467 4266 L2439 4261 L2370 4277 L2303 4286 L2293 4292 L2274 4288 L2262 4290 L2214 4289 L2160 4302 L2132 4295 L2109 4295 L2082 4284 L2057 4267 L2023 4249 L2002 4245 L1945 4217 L1909 4230 L1795 4147 L1645 4029 L1484 3886 L1425 3816 L1411 3796 L1402 3770 L1408 3753 L1398 3743 L1380 3740 L1355 3756 L1311 3724" fill="none" stroke="var(--halo)" stroke-width="128.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1311 3724 L1277 3690 L1233 3639 L1162 3547 L1086 3454 L1064 3431 L1039 3411 L962 3369 L925 3352 L853 3328 L617 3261 L595 3252 L585 3245 L576 3215 L564 3199 L562 3192 L571 3161 L574 3130 L586 3100 L585 3088 L580 3073 L563 3046 L553 3034 L551 3023 L556 3016 L563 3013 L590 3010 L620 2997 L643 2982 L670 2975 L683 2966 L690 2956 L688 2949 L665 2934 L656 2920 L654 2913 L654 2861 L681 2812 L700 2799 L705 2793 L704 2785 L683 2775 L680 2767 L694 2722 L703 2675 L783 2577 L797 2569 L805 2560 L858 2532 L863 2526 L883 2514 L910 2502 L933 2485 L974 2460 L1059 2452 L1129 2472 L1154 2471 L1236 2445 L1260 2443 L1280 2434 L1295 2397 L1303 2367 L1304 2321 L1311 2308 L1324 2297 L1349 2284 L1362 2288 L1373 2282 L1389 2270 L1455 2246 L1474 2240 L1493 2239 L1504 2233 L1529 2208 L1539 2206 L1554 2212 L1572 2201 L1598 2189 L1610 2188 L1662 2188 L1688 2185 L1695 2179 L1699 2171 L1701 2143 L1709 2122 L1724 2109 L1721 2093 L1708 2080 L1708 2069 L1719 2057 L1760 2038 L1775 2021 L1818 1995 L1828 1994 L1865 2002 L1895 2006 L1920 2005 L1946 1998 L1972 1995 L1990 1974 L2002 1971 L2020 1972 L2037 1978 L2083 2000 L2147 2027 L2198 2055 L2239 2069 L2254 2080 L2297 2104 L2335 2123 L2364 2143 L2395 2159 L2417 2178 L2429 2194 L2435 2217 L2450 2239 L2472 2252 L2490 2254 L2533 2266 L2559 2277 L2576 2285 L2620 2318 L2659 2360 L2676 2371 L2703 2401 L2713 2434 L2723 2448 L2745 2502 L2756 2516 L2768 2524 L2781 2525 L2816 2490 L2827 2484 L2835 2476 L2838 2469 L2850 2464 L2893 2435 L2922 2422 L2945 2408 L2950 2401 L2948 2386 L2958 2382 L2978 2393 L3007 2417 L3016 2428 L3007 2440 L2987 2447 L2995 2452 L3063 2450 L3077 2438 L3076 2426 L3061 2419 L3059 2406 L3082 2415 L3094 2424 L3112 2428 L3135 2429 L3145 2441 L3150 2453 L3162 2461 L3169 2474 L3192 2479 L3198 2484 L3209 2485 L3215 2492 L3203 2505 L3242 2518 L3270 2522 L3283 2527 L3367 2591 L3384 2616 L3411 2644 L3423 2667 L3435 2682 L3439 2710 L3451 2739 L3449 2781 L3444 2796 L3439 2799 L3436 2797 L3435 2793 L3434 2772 L3428 2771 L3420 2775 L3416 2785 L3414 2808 L3408 2838 L3384 2889 L3377 2915 L3364 2947 L3348 2964 L3332 2975 L3317 2978 L3291 2994 L3270 2998 L3263 3004 L3246 3026 L3213 3088 L3206 3097 L3172 3120 L3158 3138 L3164 3143 L3184 3143 L3230 3122 L3242 3122 L3256 3117 L3280 3116 L3287 3109 L3292 3082 L3298 3077 L3313 3076 L3328 3071 L3345 3073 L3376 3060 L3386 3060 L3406 3050 L3427 3036 L3439 3011 L3448 3013 L3457 3004 L3478 2955 L3485 2932 L3493 2921 L3510 2918 L3524 2912 L3570 2905 L3599 2909 L3611 2909 L3624 2905 L3655 2877 L3683 2835 L3695 2813 L3715 2741 L3725 2723 L3734 2697 L3743 2662 L3743 2649 L3732 2603 L3705 2530 L3697 2488 L3678 2447 L3674 2425 L3679 2387 L3690 2362 L3706 2348 L3728 2336 L3739 2334 L3750 2324 L3769 2317 L3808 2317 L3820 2314 L3827 2310 L3849 2280 L3883 2218 L3902 2180 L3905 2157 L3904 2145 L3894 2118 L3891 2088 L3902 2063 L3908 2035 L3920 2007 L3930 1977 L3922 1939 L3930 1920 L3966 1880 L3976 1862 L3989 1846 L3999 1815 L4000 1754 L4005 1738 L4014 1731 L4046 1728 L4062 1728 L4086 1733 L4137 1737 L4148 1742 L4166 1743 L4178 1713 L4198 1704 L4252 1694 L4314 1693 L4351 1689 L4375 1691 L4385 1688 L4411 1666 L4435 1630 L4441 1626 L4451 1628 L4455 1637 L4453 1652 L4455 1658 L4466 1660 L4483 1657 L4488 1660 L4485 1666 L4472 1675 L4461 1689 L4448 1715 L4447 1729 L4453 1748 L4458 1748 L4464 1742 L4481 1720 L4490 1701 L4499 1693 L4512 1689 L4532 1688 L4554 1695 L4579 1699 L4637 1723 L4664 1749 L4677 1767 L4691 1779 L4729 1799 L4754 1822 L4775 1850 L4787 1886 L4795 1895 L4825 1909 L4848 1925 L4873 1936 L4881 1947 L4910 1958 L4915 1966 L4936 1986 L4937 2005 L4932 2037 L4914 2090 L4904 2138 L4881 2187 L4852 2224 L4831 2284 L4829 2303 L4839 2365 L4848 2394 L4849 2407 L4846 2435 L4848 2446 L4862 2470 L4877 2485 L4901 2532 L4903 2561 L4913 2583 L4918 2640 L4933 2678 L4950 2704 L4957 2720 L4962 2752 L4968 2771 L4999 2822 L5014 2841 L5022 2868 L5040 2897 L5050 2922 L5055 2965 L5073 3010 L5074 3032 L5065 3052 L5061 3077 L5062 3092 L5067 3109 L5071 3117 L5089 3138 L5100 3159 L5123 3180 L5135 3198 L5106 3216 L5086 3220 L5046 3204 L4930 3175 L4887 3182 L4863 3173 L4822 3142 L4800 3136 L4783 3113 L4784 3092 L4791 3074 L4794 3053 L4803 3027 L4806 3006 L4793 2958 L4779 2933 L4740 2898 L4725 2875 L4694 2845 L4681 2828 L4639 2794 L4630 2791 L4605 2788 L4589 2791 L4574 2794 L4554 2823 L4504 2857 L4487 2858 L4460 2855 L4431 2863 L4402 2862 L4382 2866 L4333 2894 L4325 2903 L4317 2921 L4311 2923 L4295 2959 L4294 2982 L4300 3008 L4316 3029 L4324 3048 L4335 3062 L4347 3073 L4358 3121 L4358 3149 L4355 3158 L4349 3164 L4317 3180 L4294 3187 L4237 3187 L4212 3165 L4200 3151 L4177 3140 L4161 3128 L4142 3122 L4128 3125 L4117 3134 L4078 3151 L4062 3169 L4061 3211 L4066 3224 L4096 3268 L4090 3289 L4075 3306 L4051 3318 L4017 3326 L3978 3322 L3949 3326 L3916 3339 L3909 3346 L3897 3350 L3881 3347 L3861 3352 L3848 3368 L3821 3382 L3801 3397 L3779 3401 L3765 3398 L3725 3399 L3688 3409 L3617 3420 L3589 3428 L3571 3447 L3565 3465 L3554 3466 L3542 3455 L3522 3451 L3517 3454 L3475 3498 L3459 3506 L3458 3512 L3468 3529 L3457 3536 L3426 3536 L3402 3532 L3382 3534 L3377 3541 L3407 3545 L3420 3549 L3424 3556 L3440 3571 L3455 3569 L3474 3571 L3563 3609 L3605 3621 L3658 3626 L3674 3619 L3706 3624 L3765 3654 L3770 3660 L3809 3683 L3852 3720 L3842 3719 L3799 3705 L3697 3668 L3670 3662 L3617 3656 L3594 3649 L3579 3648 L3557 3637 L3447 3622 L3422 3628 L3422 3638 L3445 3638 L3473 3647 L3493 3657 L3515 3661 L3539 3670 L3548 3669 L3557 3676 L3543 3683 L3506 3686 L3475 3691 L3445 3728 L3445 3756 L3448 3781 L3452 3790 L3454 3815 L3458 3827 L3460 3843 L3458 3857 L3462 3868 L3459 3897 L3463 3926 L3461 3959 L3472 3981 L3469 4000 L3442 4015 L3420 4016 L3335 3954 L3300 3939 L3253 3926 L3240 3924 L3218 3940 L3214 3948 L3204 3954 L3204 3971 L3259 4000 L3279 4015 L3295 4019 L3299 4024 L3298 4037 L3306 4049 L3331 4052 L3362 4069 L3406 4070 L3425 4090 L3451 4098 L3471 4111 L3484 4103 L3515 4102 L3525 4104 L3545 4098 L3550 4103 L3534 4132 L3536 4141 L3550 4145 L3559 4162 L3567 4163 L3591 4176 L3597 4181 L3614 4204 L3648 4209 L3651 4222 L3697 4251 L3696 4265 L3676 4275 L3672 4286 L3674 4313 L3681 4320 L3684 4329 L3663 4336 L3650 4360 L3643 4379 L3644 4407 L3640 4423 L3641 4456 L3650 4480 L3634 4501 L3611 4519 L3603 4534 L3605 4568 L3595 4664 L3583 4680 L3562 4675 L3547 4678 L3555 4695 L3555 4703 L3563 4728 L3558 4750 L3550 4755 L3540 4738 L3528 4732 L3522 4733 L3505 4755 L3468 4781 L3452 4778 L3422 4784 L3390 4804 L3363 4811 L3339 4824 L3316 4830 L3275 4847 L3253 4853 L3229 4867 L3180 4886 L3144 4906 L3102 4900 L3059 4903 L3036 4912 L3009 4901 L2987 4899 L2959 4890 L2946 4888 L2923 4879 L2907 4870 L2878 4848 L2856 4826 L2837 4811 L2820 4800 L2800 4802 L2785 4790 L2774 4771 L2750 4750 L2744 4740 L2741 4701 L2776 4647 L2774 4635 L2741 4618 L2725 4620 L2715 4618 L2693 4599 L2666 4583 L2622 4568 L2586 4537 L2569 4529 L2554 4516 L2549 4507 L2540 4451 L2531 4422 L2531 4407 L2519 4372 L2503 4312 L2499 4287 L2486 4276 L2467 4266 L2439 4261 L2370 4277 L2303 4286 L2293 4292 L2274 4288 L2262 4290 L2214 4289 L2160 4302 L2132 4295 L2109 4295 L2082 4284 L2057 4267 L2023 4249 L2002 4245 L1945 4217 L1909 4230 L1795 4147 L1645 4029 L1484 3886 L1425 3816 L1411 3796 L1402 3770 L1408 3753 L1398 3743 L1380 3740 L1355 3756 L1311 3724" fill="none" stroke="var(--blaze)" stroke-width="49.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1311" cy="3724" r="79.1" fill="var(--sheet)" stroke="var(--ink)" stroke-width="29.7"/>
+<circle cx="1311" cy="3724" r="98.9" fill="var(--pine)" stroke="var(--halo)" stroke-width="29.7"/>
+<text x="1311" y="3555.9" text-anchor="middle" fill="var(--ink)" font-size="218.7" font-family="Assistant, sans-serif" font-weight="700">התחלה</text>
+<g transform="translate(454.8 568.5)"><path d="M0 -227.4 L113.7 142.1 L0 64.0 L-113.7 142.1 Z" fill="var(--ink)"/><text x="0" y="-284.2" text-anchor="middle" fill="var(--ink)" font-size="184.8" font-family="IBM Plex Mono, monospace">N</text></g>
+</svg><figcaption>רשת 500 מ׳</figcaption></figure><div class="facts"><div class="eyebrow"><span class="chip bike">אופני שטח</span><span class="chip">סינגל מעגלי</span></div><h1>סינגל ריש לקיש</h1><p class="blurb">לולאה ביערות נחל ציפורי, בגליל התחתון. חוצה את כביש 79 בצומת הסוללים.</p><dl class="stats"><div><dd>19.4<small>ק״מ</small></dd><dt>מרחק</dt></div><div><dd>270<small>מ׳</small></dd><dt>עלייה מצטברת</dt></div><div><dd>14<small>מ׳</small></dd><dt>עלייה לכל ק״מ</dt></div></dl><p class="bike-note">רכבו בכיוון השילוט בשטח. הסינגל מיועד לאופניים, לא להליכה.</p><div class="actions"><a class="btn primary" href="/gpx/single-rish-lakish.gpx" download="סינגל ריש לקיש.gpx" type="application/gpx+xml">הורדת GPX</a><a class="btn ghost" href="https://waze.com/ul?ll=32.75167,35.24518&amp;navigate=yes" rel="noopener" aria-label="ניווט לנקודת ההתחלה ב-Waze">ניווט ב-Waze</a></div><p><a class="interactive" href="/#single-rish-lakish">פרופיל גובה, הדמיה בתלת מימד ומפת כל המסלולים ←</a></p><div class="facts-foot"><div class="more"><a class="btn ghost" href="https://amudanan.co.il/?url=https://israel-trails.com/gpx/single-rish-lakish.gpx" rel="noopener">פתיחה בעמוד ענן</a><a class="btn ghost report" href="mailto:descent_adroit.5z@icloud.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%3A%20%D7%A1%D7%99%D7%A0%D7%92%D7%9C%20%D7%A8%D7%99%D7%A9%20%D7%9C%D7%A7%D7%99%D7%A9&amp;body=%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%3A%20%D7%A1%D7%99%D7%A0%D7%92%D7%9C%20%D7%A8%D7%99%D7%A9%20%D7%9C%D7%A7%D7%99%D7%A9%0Ahttps%3A//israel-trails.com/trails/single-rish-lakish/%0A%0A%D7%9E%D7%94%20%D7%94%D7%91%D7%A2%D7%99%D7%94%3F%20%28%D7%A9%D7%91%D7%99%D7%9C%20%D7%A1%D7%92%D7%95%D7%A8%2C%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%97%D7%A1%D7%A8%2C%20%D7%AA%D7%95%D7%95%D7%90%D7%99%20%D7%A9%D7%9C%D7%90%20%D7%AA%D7%95%D7%90%D7%9D%20%D7%9C%D7%A9%D7%98%D7%97...%29%0A%0A">מצאתי בעיה</a></div><p class="credit">תוואי: <a href="https://www.openstreetmap.org/relation/3152529" rel="noopener">OpenStreetMap</a></p></div></div></article>
+<section class="notice"><p style="margin:0">לפני היציאה: בדקו שהשביל פתוח ושאין אזהרות באזור, הצטיידו במים, ובשטח לכו לפי סימון השבילים. <a href="/about/">איך בדקנו את המסלולים</a></p></section>
+<section><h2>עוד מסלולים בגליל תחתון ועמקים</h2><ul class="linklist"><li><a href="/trails/nahal-tavor-basalt-canyon/">נחל תבור: קניון הבזלת</a><span class="num">3.7 ק״מ</span></li><li><a href="/trails/ramot-naftali-cliff/">מצוק רמות נפתלי</a><span class="num">4.7 ק״מ</span></li><li><a href="/trails/nahal-yitzhar/">נחל יצהר</a><span class="num">4.3 ק״מ</span></li><li><a href="/trails/tavor-summit-trail/">שביל הפסגה בהר תבור</a><span class="num">1.9 ק״מ</span></li><li><a href="/trails/shvil-hahoresh/">שביל החורש</a><span class="num">2.7 ק״מ</span></li><li><a href="/trails/miilya-ein-tamir/">ממעיליא לעין טמיר</a><span class="num">1.7 ק״מ</span></li><li><a href="/trails/givat-halav/">גבעת חלב</a><span class="num">2.7 ק״מ</span></li><li><a href="/trails/korazim-capernaum/">מכורזים לכפר נחום</a><span class="num">3.8 ק״מ</span></li><li><a href="/trails/arbel-synagogue-spring/">מבית הכנסת לעין ארבל</a><span class="num">2.3 ק״מ</span></li><li><a href="/trails/nofit-ohad-loop/">שביל אוהד, סובב נופית</a><span class="num">2.4 ק״מ</span></li><li><a href="/trails/tel-shimron-even-hashabat/">מתל שמרון לאבן השבת</a><span class="num">2.8 ק״מ</span></li><li><a href="/trails/havat-tamra/">חוות תמרת</a><span class="num">2.8 ק״מ</span></li><li><a href="/trails/balfour-forest/">יער בלפור</a><span class="num">1.8 ק״מ</span></li><li><a href="/trails/wadi-el-jurm/">ואדי אל ג׳ורם</a><span class="num">3.2 ק״מ</span></li><li><a href="/trails/single-har-hazon/">סינגל הר חזון</a><span class="num">28.7 ק״מ</span></li><li><a href="/trails/single-ahihud-forest/">סינגל יער אחיהוד</a><span class="num">21.4 ק״מ</span></li><li><a href="/trails/single-tzurit-gilon/">סובב צורית גילון</a><span class="num">11.8 ק״מ</span></li><li><a href="/trails/single-lavi-forest/">סינגל יער לביא</a><span class="num">8.2 ק״מ</span></li><li><a href="/trails/single-hoshaya/">סינגל הושעיה</a><span class="num">8.6 ק״מ</span></li><li><a href="/trails/single-hasolelim/">סינגל הסוללים</a><span class="num">5.7 ק״מ</span></li><li><a href="/trails/single-beit-keshet/">סינגל בית קשת</a><span class="num">20.1 ק״מ</span></li><li><a href="/trails/single-givat-ela/">סינגל גבעת אלה</a><span class="num">7.0 ק״מ</span></li><li><a href="/trails/single-timrat/">סינגל תמרת</a><span class="num">12.3 ק״מ</span></li><li><a href="/trails/single-kfar-hahoresh/">סינגל כפר החורש</a><span class="num">9.7 ק״מ</span></li></ul></section>
+  </main>
+  <footer><div class="wrap foot">
+    <div class="foot-top">
+      <span class="foot-brand"><span class="blaze" aria-hidden="true"><i></i><i></i><i></i></span>שבילי הארץ</span>
+      <nav class="foot-nav" aria-label="קישורים">
+        <a href="/about/">איך בדקנו את המסלולים</a>
+        <a href="mailto:descent_adroit.5z@icloud.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%98%D7%A2%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A9%D7%91%D7%99%D7%9C%D7%99%20%D7%94%D7%90%D7%A8%D7%A5">דיווח על טעות</a>
+      </nav>
+    </div>
+    <p class="foot-note">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth. לפני היציאה בדקו שהשביל פתוח, ובשטח לכו לפי הסימון.</p>
+    <dl class="foot-credits">
+      <div><dt>תוואי השבילים</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© תורמי OpenStreetMap</a>, ברישיון ODbL</dd></div>
+      <div><dt>זמני נסיעה</dt><dd><a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener">FOSSGIS OSRM</a>, לפי נתוני OpenStreetMap</dd></div>
+      <div><dt>הדמיה בתלת מימד</dt><dd><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a></dd></div>
+      <div><dt>נתוני גובה</dt><dd><span dir="ltr" lang="en">Copernicus DEM GLO-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA</span></dd></div>
+    </dl>
+  </div></footer>
+</div>
+</body>
+</html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>שבילי הארץ – מסלולי הליכה מסומנים בישראל, עם מפה וקובץ GPX</title>
-<meta name="description" content="מסלולי הליכה מסומנים בטבע בישראל, מהגולן ועד אילת. לכל מסלול: מפה, מרחק, זמן הליכה, פרופיל גובה וקובץ GPX להורדה. כל תוואי נבדק מול מפות לפני שעלה לאתר.">
+<title>שבילי הארץ – מסלולי הליכה וסינגלים לאופניים בישראל, עם מפה וקובץ GPX</title>
+<meta name="description" content="מסלולי הליכה מסומנים וסינגלים מעגליים לאופני שטח בישראל, מהגולן ועד אילת. לכל מסלול: מפה, מרחק, עלייה, פרופיל גובה וקובץ GPX להורדה. כל תוואי נבדק מול מפות לפני שעלה לאתר.">
 <link rel="canonical" href="https://israel-trails.com/">
 <meta property="og:site_name" content="שבילי הארץ">
-<meta property="og:title" content="שבילי הארץ – מסלולי הליכה מסומנים בישראל">
+<meta property="og:title" content="שבילי הארץ – מסלולי הליכה וסינגלים לאופניים בישראל">
 <meta property="og:description" content="מסלולי הליכה מסומנים בטבע בישראל, לפי אזור, עם מפה, פרופיל גובה וקובץ GPX להורדה.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
@@ -105,6 +105,9 @@ span.ri { color: var(--muted); }
 .fbtn.fmap svg { opacity: .75; }
 .fbtn.fnear svg { width: 17px; height: 17px; flex: none; }
 .fbtn.fnear:disabled { opacity: .6; cursor: progress; }
+.chip.bike { color: var(--pine); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
+.chip.bike svg { width: 16px; height: 16px; flex: none; }
+.bike-note { font-size: .85rem; color: var(--muted); margin: -.3rem 0 0; }
 .drive-bar { display: flex; align-items: center; gap: .55rem; padding: .4rem .45rem; padding-inline-end: .9rem; border-radius: 999px; background: color-mix(in srgb, var(--pine) 14%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent); }
 .drive-bar .di { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); }
 .drive-bar .di svg { width: 18px; height: 18px; }
@@ -328,7 +331,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
     <div class="wrap">
       <span class="mark"><span class="blaze" aria-hidden="true"><i></i><i></i><i></i></span>מסלולי הליכה בארץ ישראל</span>
       <h1>שבילי הארץ</h1>
-      <p>מסלולי הליכה בטבע, מסודרים לפי אזור מהצפון לדרום. לכל מסלול יש מפה וקובץ GPX להורדה לאפליקציית הניווט.</p>
+      <p>מסלולי הליכה בטבע וסינגלים לאופני שטח, מסודרים לפי אזור מהצפון לדרום. לכל מסלול יש מפה וקובץ GPX להורדה לאפליקציית הניווט.</p>
     </div>
   </header>
 
@@ -358,7 +361,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
       <span class="foot-brand"><span class="blaze" aria-hidden="true"><i></i><i></i><i></i></span>שבילי הארץ</span>
       <nav class="foot-nav" aria-label="קישורים">
         <a href="about/">איך בדקנו את המסלולים</a>
-        <a href="https://github.com/ronihcohen/israel-trails/issues" rel="noopener">דיווח על טעות</a>
+        <a href="mailto:descent_adroit.5z@icloud.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%98%D7%A2%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A9%D7%91%D7%99%D7%9C%D7%99%20%D7%94%D7%90%D7%A8%D7%A5">דיווח על טעות</a>
       </nav>
     </div>
     <p class="foot-note">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth. לפני היציאה בדקו שהשביל פתוח, ובשטח לכו לפי הסימון.</p>
@@ -450,6 +453,20 @@ const GEOFORMATION_LINKS = false;
 const PUBLIC_BASE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)
   ? location.origin + location.pathname.replace(/[^/]*$/, "")
   : "https://israel-trails.com/";
+// "found an issue": a plain mailto, so reports need no account and no form service
+const REPORT_EMAIL = "descent_adroit.5z@icloud.com";
+function reportHref(t) {
+  const subject = `דיווח על בעיה במסלול: ${t.name}`;
+  const body = `מסלול: ${t.name}\n${trailLink(t)}\n\nמה הבעיה? (שביל סגור, סימון חסר, תוואי שלא תואם לשטח...)\n\n`;
+  return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+function reportButton(t) {
+  const a = el("a", { class: "btn ghost report", href: reportHref(t) });
+  a.innerHTML = ICON_FLAG;
+  a.append("מצאתי בעיה");
+  return a;
+}
+
 function amudAnanButton(t) {
   const a = el("a", { class: "btn ghost", href: `https://amudanan.co.il/?url=${PUBLIC_BASE}${t.gpx_url}`, target: "_blank", rel: "noopener", "aria-label": "פתיחת המסלול באתר עמוד ענן (מפה טופוגרפית ותצלום לוויין)" });
   a.innerHTML = ICON_MAP;
@@ -725,8 +742,13 @@ function trailFacts(t, heading = "h3") {
   const oneWay = !!t.osm_relation && !loop;
 
   const eyebrow = el("div", { class: "eyebrow" });
-  if (t.marking && MARKING[t.marking]) eyebrow.append(el("span", { class: "chip" }, blaze(MARKING[t.marking][0]), `סימון ${MARKING[t.marking][1]}`));
-  eyebrow.append(el("span", { class: "chip" }, loop ? "מסלול מעגלי" : "מסלול קווי"));
+  if (isBike(t)) {
+    const c = el("span", { class: "chip bike" }); c.innerHTML = ICON_BIKE; c.append("אופני שטח");
+    eyebrow.append(c, el("span", { class: "chip" }, loop ? "סינגל מעגלי" : "סינגל קווי"));
+  } else {
+    if (t.marking && MARKING[t.marking]) eyebrow.append(el("span", { class: "chip" }, blaze(MARKING[t.marking][0]), `סימון ${MARKING[t.marking][1]}`));
+    eyebrow.append(el("span", { class: "chip" }, loop ? "מסלול מעגלי" : "מסלול קווי"));
+  }
 
   // driving time from the visitor, when they asked for it: the card's first line
   if (drive && drive[t.id]) {
@@ -753,10 +775,19 @@ function trailFacts(t, heading = "h3") {
     dl.append(el("div", {}, dd, el("dt", {}, label)));
   };
   stat("מרחק", t.distance_km.toFixed(1), "ק״מ");
-  stat(oneWay ? "הליכה, כיוון אחד" : "זמן הליכה", ltrRanges(t.walk_time));
   const climb = t.ascent_m ?? t.climb_m;
-  if (climb != null) stat("עלייה מצטברת", climb.toLocaleString("en-US"), "מ׳");
+  if (isBike(t)) {
+    // riders judge a loop by its climbing: total, and per kilometre
+    if (climb != null) {
+      stat("עלייה מצטברת", climb.toLocaleString("en-US"), "מ׳");
+      stat("עלייה לכל ק״מ", String(Math.round(climb / t.distance_km)), "מ׳");
+    }
+  } else {
+    stat(oneWay ? "הליכה, כיוון אחד" : "זמן הליכה", ltrRanges(t.walk_time));
+    if (climb != null) stat("עלייה מצטברת", climb.toLocaleString("en-US"), "מ׳");
+  }
   facts.append(dl);
+  if (isBike(t)) facts.append(el("p", { class: "bike-note" }, "רכבו בכיוון השילוט בשטח. הסינגל מיועד לאופניים, לא להליכה."));
 
   const [lat, lon] = t.start;
   if (GEOFORMATION_LINKS) facts.append(el("p", { class: "credit" }, "הגיאולוגיה בנקודת ההתחלה: ",
@@ -776,7 +807,7 @@ function trailFacts(t, heading = "h3") {
 
   // Footer: secondary actions on one side, source on the other
   const foot = el("div", { class: "facts-foot" });
-  foot.append(el("div", { class: "more" }, amudAnanButton(t), shareButton(t)));
+  foot.append(el("div", { class: "more" }, amudAnanButton(t), shareButton(t), reportButton(t)));
   if (t.credit) foot.append(el("p", { class: "credit" }, /^[\u0590-\u05FF]/.test(t.credit.name) ? "תודה ל" : "תודה ל-", el("a", { href: t.credit.url, target: "_blank", rel: "noopener" }, t.credit.name)));
   else if (t.osm_relation) foot.append(el("p", { class: "credit" }, "תוואי: ", el("a", { href: `https://www.openstreetmap.org/relation/${t.osm_relation}`, target: "_blank", rel: "noopener" }, "OpenStreetMap")));
   facts.append(foot);
@@ -828,6 +859,10 @@ function openFromHash() {
 
 // Filters: one choice per group ("הכל" = no filter). A multi-day trail is filtered as a whole.
 const FILTERS = [
+  { id: "kind", label: "פעילות", options: [
+    { id: "hike", label: "הליכה", test: t => !isBike(t) },
+    { id: "bike", label: "אופניים", test: t => isBike(t) },
+  ]},
   { id: "drive", label: "נסיעה", needsDrive: true, options: [
     { id: "d30", label: "עד חצי שעה", test: t => driveOf(t).min <= 30 },
     { id: "d60", label: "עד שעה", test: t => driveOf(t).min <= 60 },
@@ -891,7 +926,9 @@ function driveText(min) {
   return r ? `${hs} ו-${r} דק׳` : hs;
 }
 const ICON_CAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg>';
+const ICON_BIKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M9 9l3 8 3-8M14 6h3"/></svg>';
 const ICON_NEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>';
+function isBike(t) { return t.type === "bike"; }
 function isLoop(t) { return t.loop ?? t.loop_gap_m < 300; }
 function matches(t, except) {
   return FILTERS.every(g => g.id === except || !chosen[g.id] || (g.needsDrive && !drive) || g.options.find(o => o.id === chosen[g.id]).test(t));
@@ -899,6 +936,7 @@ function matches(t, except) {
 
 // "5–10" inside Hebrew text: keep the range reading left to right
 const ltrRanges = str => str.replace(/\d+(?:\.\d+)?–\d+(?:\.\d+)?/g, m => "⁦" + m + "⁩");
+const ICON_FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
 const ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg>';
 const ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 let openGroup = null;
@@ -1027,7 +1065,7 @@ function updateMap() {
     const m = L.marker(t.start, { icon: L.divIcon({ className: "tpin", iconSize: [18, 18] }), title: t.name, alt: t.name });
     const pop = el("div", { class: "tpop", dir: "rtl" },
       el("strong", {}, t.name),
-      el("span", {}, `${t.distance_km.toFixed(1)} ק״מ · ${ltrRanges(t.walk_time)}`),
+      el("span", {}, `${t.distance_km.toFixed(1)} ק״מ · ${isBike(t) ? "סינגל לאופניים" : ltrRanges(t.walk_time)}`),
       el("a", { href: `#${t.id}` }, "למסלול ←"));
     m.bindPopup(pop);
     cluster.addLayer(m);
@@ -1053,7 +1091,7 @@ function render() {
     }
   }
   for (const r of REGIONS) {
-    const trails = TRAILS.filter(t => t.region === r.id && matches(t));
+    const trails = TRAILS.filter(t => t.region === r.id && matches(t)).sort((a, b) => isBike(a) - isBike(b));
     const li = el("li", { class: trails.length ? "has" : "" });
     const inner = trails.length ? el("a", { class: "ri", href: `#region-${r.id}` }) : el("span", { class: "ri", title: "עוד אין מסלולים באזור הזה" });
     inner.append(el("span", {}, r.name), el("span", { class: "count" }, String(trails.length)));

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סינגל תמרת – סינגל לאופני שטח בגליל תחתון ועמקים | שבילי הארץ</title>
+<meta name="description" content="סינגל מעגלי לאופני שטח, 12.3 ק״מ בגליל תחתון ועמקים, 310 מ׳ עלייה מצטברת. לולאה ביער שליד תמרת, בגליל התחתון.">
+<link rel="canonical" href="https://israel-trails.com/trails/single-timrat/">
+<meta property="og:site_name" content="שבילי הארץ">
+<meta property="og:title" content="סינגל תמרת – סינגל לאופני שטח בגליל תחתון ועמקים | שבילי הארץ">
+<meta property="og:description" content="סינגל מעגלי לאופני שטח, 12.3 ק״מ בגליל תחתון ועמקים, 310 מ׳ עלייה מצטברת. לולאה ביער שליד תמרת, בגליל התחתון.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://israel-trails.com/trails/single-timrat/">
+<meta property="og:image" content="https://israel-trails.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: topographic hero, then a north→south region rail beside the trail sections; each trail is a map sheet + facts. */
+:root {
+  color-scheme: light;
+  --ground: #e7ebe3;      /* chalk with a green bias (Shfela limestone) */
+  --sheet: #f5f7f1;       /* map sheet / card surface */
+  --ink: #1d2620;
+  --muted: #5b675e;
+  --line: #c9d1c6;
+  --contour: rgba(46, 74, 56, .16);
+  --contour-index: rgba(46, 74, 56, .30);
+  --pine: #2d6849;        /* accent */
+  --pine-ink: #ffffff;
+  --blaze: #b8342b;       /* trail-marking red for the route */
+  --halo: #ffffff;
+  --grid: rgba(29, 38, 32, .07);
+  --font-display: "Suez One", "Frank Ruhl Libre", Georgia, serif;
+  --font-body: "Assistant", "Heebo", "Segoe UI", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step--1: .875rem; --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: 2.3rem; --step-4: clamp(2.6rem, 7vw, 4.6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #111612; --sheet: #182019; --ink: #e2e8df; --muted: #97a397; --line: #2c372e;
+    --contour: rgba(150, 196, 165, .10); --contour-index: rgba(150, 196, 165, .22);
+    --pine: #74b791; --pine-ink: #0d1a12; --blaze: #e8695d; --halo: #182019; --grid: rgba(226, 232, 223, .06);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #111612; --sheet: #182019; --ink: #e2e8df; --muted: #97a397; --line: #2c372e;
+  --contour: rgba(150, 196, 165, .10); --contour-index: rgba(150, 196, 165, .22);
+  --pine: #74b791; --pine-ink: #0d1a12; --blaze: #e8695d; --halo: #182019; --grid: rgba(226, 232, 223, .06);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6; }
+.page { direction: rtl; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+a { color: var(--pine); }
+:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; border-radius: 4px; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: clamp(3rem, 9vw, 6rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1rem; }
+.mark { display: inline-flex; align-items: center; gap: .6rem; font-size: var(--step--1); letter-spacing: .06em; color: var(--muted); }
+.blaze { display: inline-grid; grid-template-rows: 1fr 1fr 1fr; width: 14px; height: 24px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.blaze i { display: block; background: #fff; }
+.blaze i:nth-child(2) { background: var(--blaze); }
+.hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.hero p { margin: 0; max-width: 34em; font-size: var(--step-1); color: var(--muted); }
+
+/* body layout */
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 2.5rem 4rem; align-items: start; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); }
+.rail h2 { font-family: var(--font-body); font-weight: 700; font-size: var(--step--1); letter-spacing: .08em; color: var(--muted); margin-bottom: .75rem; }
+.axis { font-size: .78rem; letter-spacing: .1em; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+.regions { list-style: none; margin: .5rem 0; padding: 0 .9rem 0 0; border-right: 2px solid var(--line); display: grid; gap: .15rem; }
+.regions li { position: relative; }
+.regions li::before { content: ""; position: absolute; right: calc(-.9rem - 6px); top: .78em; width: 10px; height: 10px; border-radius: 50%; background: var(--ground); border: 2px solid var(--line); }
+.regions li.has::before { background: var(--pine); border-color: var(--pine); }
+.regions .ri { display: flex; justify-content: space-between; gap: .5rem; padding: .3rem .4rem; border-radius: 6px; text-decoration: none; }
+a.ri { color: var(--ink); font-weight: 600; }
+a.ri:hover { background: var(--sheet); }
+span.ri { color: var(--muted); }
+.regions .count { font-family: var(--font-data); font-size: .85rem; color: var(--muted); }
+
+.region { display: grid; gap: 1.25rem; scroll-margin-top: 6rem; }
+.region + .region { margin-top: 3.5rem; }
+.region-head { display: grid; gap: .25rem; }
+.region-head h2 { font-size: var(--step-3); }
+.region-head p { margin: 0; color: var(--muted); max-width: 40em; }
+
+/* overview map: every trail's start point, clustered */
+.overview { margin-bottom: 1rem; scroll-margin-top: 4.5rem; }
+.overview[hidden] { display: none; }
+.fbtn.fmap svg { opacity: .75; }
+.fbtn.fnear svg { width: 17px; height: 17px; flex: none; }
+.fbtn.fnear:disabled { opacity: .6; cursor: progress; }
+.chip.bike { color: var(--pine); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
+.chip.bike svg { width: 16px; height: 16px; flex: none; }
+.bike-note { font-size: .85rem; color: var(--muted); margin: -.3rem 0 0; }
+.drive-bar { display: flex; align-items: center; gap: .55rem; padding: .4rem .45rem; padding-inline-end: .9rem; border-radius: 999px; background: color-mix(in srgb, var(--pine) 14%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent); }
+.drive-bar .di { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); }
+.drive-bar .di svg { width: 18px; height: 18px; }
+.drive-bar strong { font-size: 1.12rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.drive-bar .dl { font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.drive-bar .dk { margin-inline-start: auto; font-family: var(--font-data); font-size: .88rem; color: var(--muted); white-space: nowrap; }
+/* whole-pixel height: a fractional one puts tiles at half pixels and leaves hairline seams */
+#trails-map { height: 380px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--sheet); isolation: isolate; }
+#trails-map:empty { display: none; }
+.leaflet-container { font-family: var(--font-body); }
+#trails-map .leaflet-tile-pane { opacity: .6; }
+/* tiles overlap by a pixel so sub-pixel positions never show a hairline between them */
+#trails-map .leaflet-tile { width: 257px !important; height: 257px !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #trails-map .leaflet-tile-pane { opacity: .38; } }
+:root[data-theme="dark"] #trails-map .leaflet-tile-pane { opacity: .38; }
+.tpin { background: var(--pine); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 5px rgb(0 0 0 / .35); }
+.tcluster span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); font: 700 .95rem var(--font-data); box-shadow: 0 0 0 7px color-mix(in srgb, var(--pine) 28%, transparent); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--sheet); color: var(--ink); }
+.leaflet-popup-content { margin: .8rem 1rem; }
+.tpop { display: grid; gap: .25rem; font-size: .92rem; text-align: right; }
+.tpop strong { font-size: 1rem; }
+.tpop span { color: var(--muted); }
+.tpop a { color: var(--pine); font-weight: 700; text-decoration: none; }
+.tpop a:hover { text-decoration: underline; }
+
+/* filters: a plain strip pinned under the top edge; buttons stay quiet until a filter is set */
+.filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+.filters.stuck { border-bottom-color: var(--line); }
+.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.fpick { position: relative; }
+.frow { display: contents; }
+.fbtn { font: inherit; font-size: .95rem; line-height: 1.2; display: inline-flex; align-items: center; gap: .3rem; padding: .45rem .7rem; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; transition: background-color .12s ease; }
+.fbtn:hover, .fbtn[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.fbtn svg { width: 14px; height: 14px; flex: none; opacity: .55; transition: transform .15s ease; }
+.fbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.fbtn.on { background: var(--pine); color: var(--pine-ink); font-weight: 600; }
+.fbtn.on svg { opacity: .8; }
+.fbtn.on:hover { filter: brightness(1.08); }
+.fsep { width: 1px; height: 1.1rem; background: var(--line); margin-inline: .25rem; }
+.fmenu { position: absolute; top: calc(100% + .35rem); inset-inline-start: 0; min-width: 12.5rem; padding: .3rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px -16px rgb(0 0 0 / .35); display: grid; gap: .1rem; }
+.fmenu[hidden] { display: none; }
+.fopt { font: inherit; font-size: .95rem; display: grid; grid-template-columns: minmax(0, 1fr) auto 1rem; align-items: center; gap: .75rem; padding: .5rem .7rem; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; text-align: start; }
+.fopt:hover:not(:disabled), .fopt:focus-visible { background: color-mix(in srgb, var(--pine) 10%, transparent); outline: none; }
+.fopt .n { font-family: var(--font-data); font-size: .8rem; color: var(--muted); }
+.fopt::after { content: ""; color: var(--pine); }
+.fopt[aria-checked="true"] { font-weight: 700; }
+.fopt[aria-checked="true"]::after { content: "✓"; }
+.fopt:disabled { opacity: .4; cursor: default; }
+.fmeta { margin-inline-start: auto; display: flex; align-items: center; gap: .9rem; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.fmeta button { font: inherit; background: none; border: 0; padding: .2rem 0; color: var(--pine); font-weight: 600; cursor: pointer; }
+.fmeta button:hover { text-decoration: underline; }
+.empty { color: var(--muted); padding: 2rem 0; }
+
+/* trail card */
+.trail { scroll-margin-top: 6rem; }
+.trail { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; }
+/* reading order: text on the right (start), map on the left */
+.trail > .facts, .segment-body > .facts { order: -1; }
+.map { position: relative; border-inline-start: 1px solid var(--line); background: var(--sheet); }
+.map svg { display: block; width: 100%; height: auto; aspect-ratio: 1; max-width: 100%; }
+.map figcaption { position: absolute; inset: auto .8rem .7rem auto; font-size: .78rem; color: var(--muted); }
+.facts { padding: clamp(1.25rem, 3vw, 1.9rem); display: flex; flex-direction: column; gap: 1rem; }
+.facts h3 { font-size: var(--step-2); margin-top: -.35rem; }
+.facts p { margin: 0; }
+.facts .blurb { color: color-mix(in srgb, var(--ink) 78%, var(--sheet)); line-height: 1.65; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .6rem; line-height: 1.5; }
+.chip .blaze { flex: none; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: auto; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--ground) 55%, var(--sheet)); }
+.stats div { display: flex; flex-direction: column; gap: .15rem; padding: .75rem .9rem; }
+.stats div + div { border-inline-start: 1px solid var(--line); }
+.stats dd { margin: 0; order: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.stats dd small { font-size: .8rem; font-weight: 600; color: var(--muted); margin-inline-start: .3rem; }
+.stats dt { order: 1; font-size: .78rem; color: var(--muted); text-wrap: balance; }
+.facts-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--line); }
+.facts-foot .credit { margin: 0; }
+.notes { display: grid; gap: .45rem; margin: 0; font-size: .95rem; }
+.notes div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; }
+.notes dt { color: var(--muted); font-size: .85rem; padding-top: .1rem; }
+.notes dd { margin: 0; }
+.segments { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: .6rem; }
+.segments h4 { font-size: var(--step-1); margin: 0 0 .2rem; }
+.segment { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 6rem; }
+.segment summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-weight: 600; }
+.segment summary .num { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.segment[open] summary { border-bottom: 1px solid var(--line); }
+.profile { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--line); padding: 1rem clamp(1rem, 2.5vw, 1.5rem) .75rem; display: grid; gap: .4rem; }
+.profile figcaption { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; color: var(--muted); }
+.profile .ph { font-weight: 600; color: var(--ink); }
+.profile .num { font-family: var(--font-data); unicode-bidi: isolate; }
+.profile .num .unit { font-family: var(--font-body); margin-inline-start: .6em; }
+.profile-svg { width: 100%; height: auto; display: block; touch-action: pan-y; overflow: visible; }
+.profile-svg .pg { stroke: var(--grid); stroke-width: 1; }
+.profile-svg .paxis { stroke: var(--line); stroke-width: 1.2; }
+.profile-svg .pl { font-family: var(--font-data); font-size: 11px; fill: var(--muted); direction: ltr; }
+.profile-svg .pline { fill: none; stroke: var(--pine); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.profile-svg .pvl { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; opacity: .5; }
+.profile-svg .pdot { fill: var(--sheet); stroke: var(--pine); stroke-width: 2.5; }
+.profile-svg .ptipbg { fill: var(--ink); opacity: .88; }
+.profile-svg .ptip { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--sheet); direction: rtl; unicode-bidi: plaintext; }
+.mdot { fill: var(--sheet); stroke: var(--pine); }
+.transit-body { padding: 1rem; display: grid; gap: .8rem; }
+.transit-body .checked { margin: 0; font-size: .85rem; color: var(--muted); }
+.segments + .segments { border-top: 0; padding-top: 0; }
+.segment-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.credit { font-size: .85rem; color: var(--muted); }
+.credit a { color: var(--pine); }
+.coords { font-size: .85rem; color: var(--muted); }
+.coords .num { unicode-bidi: isolate; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 380px) { .actions .btn { padding-inline: .5rem; font-size: .95rem; gap: .35rem; } }
+.actions .act-3d { display: none; }
+.btn { font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .65rem 1rem; border-radius: 10px; border: 1px solid var(--pine); cursor: pointer; text-decoration: none; transition: transform .12s ease, background-color .12s ease; }
+.btn.primary { background: var(--pine); color: var(--pine-ink); }
+.btn.ghost { background: transparent; color: var(--pine); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.btn:hover { transform: translateY(-1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.more { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
+.more .btn, .more .btn.share { min-height: 0; padding: .2rem 0; border: 0; background: none; color: var(--pine); font-weight: 600; font-size: .88rem; }
+.more .btn svg { width: 1.05em; height: 1.05em; }
+.more .btn:hover { background: none; text-decoration: underline; transform: none; }
+.map .map-3d { position: absolute; top: .7rem; inset-inline-start: .7rem; min-height: 0; padding: .4rem .8rem; font-size: .9rem; background: var(--sheet); color: var(--pine); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+.map .map-3d svg { width: 1.1em; height: 1.1em; }
+.btn.share { grid-column: 1 / -1; min-height: 2.4rem; border-style: dashed; font-weight: 600; font-size: .92rem; }
+.btn.share.done { border-style: solid; background: color-mix(in srgb, var(--pine) 12%, transparent); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); }
+footer a { color: var(--pine); }
+/* Until the script builds the cards, hold the space so the footer doesn't jump (layout shift) */
+#results:empty { min-height: 150vh; }
+.facts h3 a { color: inherit; text-decoration: none; }
+.facts h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+/* static list of every trail page: links for search engines and a quick index */
+.directory { border-top: 1px solid var(--line); }
+.directory .wrap { padding-block: 2rem 1rem; }
+.directory h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+.dir-cols { columns: 3 15rem; column-gap: 2rem; }
+.dir-cols > div { break-inside: avoid; margin-bottom: 1.2rem; }
+.dir-cols h3 { font-family: var(--font-body); font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+.dir-cols ul { list-style: none; margin: 0; padding: 0; font-size: .92rem; }
+.dir-cols a { color: var(--ink); }
+footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
+.foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.foot-brand { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); }
+.foot-brand .blaze { width: 12px; height: 20px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.foot-nav a { font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; transition: border-color .12s ease, background-color .12s ease; }
+.foot-nav a:hover { border-color: var(--pine); background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.foot-note { margin: 0; max-width: 48em; line-height: 1.6; }
+.foot-credits { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: 1rem 2rem; font-size: .8rem; line-height: 1.5; }
+.foot-credits dt { font-weight: 700; color: var(--ink); margin-bottom: .15rem; }
+.foot-credits dd { margin: 0; }
+.foot-credits [dir="ltr"] { display: block; text-align: right; }
+@media (max-width: 700px) { .foot-credits { grid-template-columns: 1fr; } }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
+  .rail { position: static; }
+  .regions { border-right: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .regions li::before { display: none; }
+  .regions .ri { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
+  /* phones: count line on top, then one row of pills that scrolls sideways */
+  .fbar { position: relative; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .4rem; }
+  .frow { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-block: 2px; }
+  /* fade over the row's far end so it's clear it scrolls (an overlay, not a mask: a mask would hide the menus) */
+  .fbar::after { content: ""; position: absolute; left: 0; bottom: 0; width: 2.5rem; height: calc(100% - 1.8rem); pointer-events: none;
+                 background: linear-gradient(to right, var(--ground), transparent); transition: opacity .15s ease; }
+  .fbar.end::after { opacity: 0; }
+  .frow::-webkit-scrollbar { display: none; }
+  .fpick { position: static; flex: none; }
+  .fbtn { padding: .5rem .85rem; font-size: .93rem; border-color: var(--line); background: var(--sheet); }
+  .fbtn:hover, .fbtn[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 7%, var(--sheet)); }
+  .fbtn.on { border-color: var(--pine); background: var(--pine); }
+  .fbtn.fnear { order: -1; flex: none; color: var(--pine); font-weight: 600; border-color: color-mix(in srgb, var(--pine) 55%, var(--line)); }
+  .fbtn.fnear.on { color: var(--pine-ink); }
+  .fbtn.fmap { flex: none; padding-inline: .7rem; position: relative; }
+  .fsep { display: none; }
+  .fmenu { inset-inline: 0; min-width: 0; top: 100%; margin-top: .35rem; }
+  .fmeta { order: -1; margin-inline-start: 0; justify-content: space-between; gap: .6rem; font-size: .82rem; min-height: 1.4rem; }
+  .fbtn.fmap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fbtn.fmap svg { width: 18px; height: 18px; }
+  .regions li.has .ri { border-color: var(--pine); }
+  .axis { display: none; }
+  .trail { grid-template-columns: 1fr; }
+  /* phones: the card leads with the name and facts; the route shape is in the elevation profile and the 3D view */
+  .trail > .map, .segment-body > .map { display: none; }
+  .facts h3 { order: -1; margin-top: 0; }
+  .facts .drive-bar { order: -2; }
+  .actions .primary { grid-column: 1 / -1; }
+  .actions .act-3d { display: flex; }
+  .map { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .notes div { grid-template-columns: 1fr; gap: 0; }
+  .segment-body { grid-template-columns: 1fr; }
+  #trails-map { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .filters, .fbtn, .fbtn svg { transition: none; } .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* 3D view: one shared full-screen dialog, MapLibre loaded on first open */
+#view3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); }
+#view3d:focus { outline: none; }
+#view3d::backdrop { background: rgb(0 0 0 / .6); }
+#view3d .v3-map { position: absolute; inset: 0; }
+#view3d .v3-bar { position: absolute; z-index: 2; top: .75rem; inset-inline: .75rem; display: flex; gap: .5rem; align-items: center; pointer-events: none; }
+#view3d .v3-bar > * { pointer-events: auto; }
+#view3d .v3-title { flex: 1; margin: 0; font-size: 1rem; background: var(--sheet); padding: .45rem .8rem; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+#view3d .v3-bar button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: .45rem .9rem; background: var(--sheet); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .3); cursor: pointer; }
+#view3d .v3-bar button.play { background: var(--pine); color: var(--pine-ink); }
+#view3d .v3-progress { background: var(--sheet); padding: .45rem .8rem; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); font-family: var(--font-data); white-space: nowrap; }
+#view3d .v3-progress[hidden], #view3d .v3-msg[hidden] { display: none; }
+#view3d .v3-msg { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.05rem; pointer-events: none; }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+.top a { color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 1.35rem; }
+.top a.home-link { font-family: var(--font-body); font-size: .95rem; color: var(--pine); font-weight: 600; }
+.crumbs { font-size: .88rem; color: var(--muted); margin: 1.5rem 0 1rem; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.crumbs li + li::before { content: "‹"; margin-inline-end: .4rem; }
+.crumbs a { color: var(--pine); }
+.sub { padding-bottom: 3rem; }
+.sub .facts h1 { font-size: var(--step-3); margin-top: -.35rem; }
+.interactive { font-weight: 600; color: var(--pine); }
+.sub section { margin-top: 2rem; }
+.sub h2 { font-size: var(--step-2); margin-bottom: .6rem; }
+.linklist { margin: 0; padding-inline-start: 1.2rem; columns: 2 16rem; column-gap: 2rem; }
+.linklist li { margin-bottom: .3rem; break-inside: avoid; }
+.linklist a { color: var(--pine); }
+.linklist .num { font-size: .85rem; color: var(--muted); margin-inline-start: .4rem; }
+.prose { max-width: 42em; }
+.prose p, .prose ul { margin: 0 0 1rem; }
+.prose li { margin-bottom: .35rem; }
+.prose a { color: var(--pine); }
+.prose h2 { margin: 2.25rem 0 .7rem; }
+.prose .notice { margin: 2rem 0; }
+.prose .notice h2 { margin-top: 0; }
+.notice { background: var(--sheet); border: 1px solid var(--line); border-inline-start: 4px solid var(--blaze); border-radius: 10px; padding: 1rem 1.2rem; }
+/* the trail page's map is its only map: keep it on phones too (the home page hides it there) */
+@media (max-width: 860px) { .sub .trail > .map { display: block; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TouristAttraction", "@id": "https://israel-trails.com/trails/single-timrat/#trail", "name": "סינגל תמרת", "description": "לולאה ביער שליד תמרת, בגליל התחתון.", "url": "https://israel-trails.com/trails/single-timrat/", "touristType": "רוכבי אופני שטח", "geo": {"@type": "GeoCoordinates", "latitude": 32.70352, "longitude": 35.21473}, "containedInPlace": {"@type": "Place", "name": "גליל תחתון ועמקים, ישראל"}, "isPartOf": {"@type": "WebSite", "@id": "https://israel-trails.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "שבילי הארץ", "item": "https://israel-trails.com/"}, {"@type": "ListItem", "position": 2, "name": "גליל תחתון ועמקים", "item": "https://israel-trails.com/#region-galilee"}, {"@type": "ListItem", "position": 3, "name": "סינגל תמרת", "item": "https://israel-trails.com/trails/single-timrat/"}]}]}</script>
+</head>
+<body>
+<div class="page" lang="he">
+  <header class="top"><div class="wrap"><a href="/">שבילי הארץ</a><a class="home-link" href="/">כל המסלולים</a></div></header>
+  <main class="wrap sub">
+<nav class="crumbs" aria-label="מיקום באתר"><ol><li><a href="/">שבילי הארץ</a></li><li><a href="/#region-galilee">גליל תחתון ועמקים</a></li><li aria-current="page">סינגל תמרת</li></ol></nav>
+<article class="trail" id="single-timrat"><figure class="map" style="margin:0"><svg viewBox="0 0 4560 4560" role="img" aria-label="מפת המסלול סינגל תמרת">
+<g stroke="var(--grid)" stroke-width="11.4"><line x1="500" y1="0" x2="500" y2="4560"/><line x1="0" y1="500" x2="4560" y2="500"/><line x1="1000" y1="0" x2="1000" y2="4560"/><line x1="0" y1="1000" x2="4560" y2="1000"/><line x1="1500" y1="0" x2="1500" y2="4560"/><line x1="0" y1="1500" x2="4560" y2="1500"/><line x1="2000" y1="0" x2="2000" y2="4560"/><line x1="0" y1="2000" x2="4560" y2="2000"/><line x1="2500" y1="0" x2="2500" y2="4560"/><line x1="0" y1="2500" x2="4560" y2="2500"/><line x1="3000" y1="0" x2="3000" y2="4560"/><line x1="0" y1="3000" x2="4560" y2="3000"/><line x1="3500" y1="0" x2="3500" y2="4560"/><line x1="0" y1="3500" x2="4560" y2="3500"/><line x1="4000" y1="0" x2="4000" y2="4560"/><line x1="0" y1="4000" x2="4560" y2="4000"/><line x1="4500" y1="0" x2="4500" y2="4560"/><line x1="0" y1="4500" x2="4560" y2="4500"/></g>
+<path d="M893 2560 L884 2558 L845 2577 L807 2579 L780 2573 L773 2567 L761 2541 L753 2531 L748 2526 L739 2525 L733 2528 L713 2552 L709 2577 L712 2623 L694 2641 L665 2662 L654 2667 L626 2670 L595 2666 L562 2670 L537 2659 L518 2661 L508 2653 L501 2643 L497 2632 L494 2616 L487 2602 L480 2598 L472 2589 L441 2579 L448 2569 L463 2532 L497 2468 L528 2422 L558 2390 L586 2347 L600 2333 L615 2326 L633 2332 L660 2288 L681 2264 L681 2246 L673 2213 L673 2203 L678 2192 L703 2188 L738 2190 L775 2187 L783 2153 L781 2123 L788 2106 L798 2096 L813 2091 L836 2075 L855 2050 L862 2032 L864 2015 L856 1976 L862 1963 L878 1954 L881 1945 L878 1895 L898 1842 L902 1795 L921 1776 L941 1737 L948 1731 L981 1721 L1035 1724 L1084 1747 L1152 1791 L1249 1796 L1335 1830 L1356 1845 L1401 1857 L1447 1876 L1485 1893 L1511 1918 L1570 1959 L1681 2004 L1779 2054 L1812 2058 L1852 2073 L1874 2070 L1948 2093 L1986 2113 L2017 2126 L2043 2124 L2067 2143 L2116 2188 L2158 2222 L2180 2247 L2186 2258 L2198 2265 L2210 2268 L2212 2279 L2219 2282 L2229 2279 L2233 2268 L2243 2259 L2246 2243 L2234 2218 L2255 2215 L2266 2208 L2275 2181 L2318 2116 L2335 2083 L2346 2052 L2375 2038 L2393 2046 L2403 2075 L2410 2162 L2453 2217 L2505 2294 L2523 2314 L2522 2327 L2506 2344 L2517 2372 L2552 2403 L2564 2445 L2587 2454 L2596 2467 L2582 2479 L2635 2494 L2611 2511 L2639 2519 L2783 2497 L2821 2474 L2822 2443 L2843 2439 L2874 2471 L2885 2444 L2875 2414 L2883 2410 L2935 2444 L2942 2443 L2944 2378 L2967 2332 L3045 2252 L3086 2195 L3096 2184 L3123 2163 L3155 2123 L3143 2081 L3099 1973 L3097 1926 L3105 1908 L3163 1872 L3219 1851 L3274 1816 L3292 1812 L3321 1817 L3349 1777 L3383 1692 L3383 1674 L3403 1637 L3408 1636 L3461 1652 L3575 1715 L3575 1725 L3558 1739 L3506 1757 L3501 1764 L3501 1772 L3524 1788 L3502 1838 L3502 1847 L3655 1887 L3663 1885 L3676 1896 L3709 1905 L3720 1916 L3774 1944 L3824 1959 L3902 1996 L3952 2015 L4029 2025 L4032 2040 L4049 2053 L4098 2029 L4118 2075 L4119 2084 L4112 2105 L4096 2131 L4088 2160 L4073 2182 L4064 2190 L4033 2205 L4027 2211 L4030 2238 L4027 2246 L4005 2251 L3989 2258 L3964 2254 L3944 2254 L3915 2262 L3871 2252 L3841 2235 L3834 2233 L3822 2237 L3778 2264 L3758 2293 L3749 2316 L3744 2346 L3750 2390 L3740 2441 L3675 2435 L3660 2436 L3599 2454 L3549 2463 L3530 2462 L3513 2457 L3466 2452 L3459 2459 L3439 2471 L3421 2490 L3399 2507 L3373 2541 L3367 2558 L3362 2564 L3352 2567 L3333 2566 L3327 2570 L3293 2610 L3267 2650 L3256 2659 L3242 2666 L3232 2675 L3188 2721 L3153 2750 L3123 2766 L3090 2792 L3043 2816 L3023 2831 L2996 2864 L2972 2910 L2906 3004 L2904 3011 L2911 3068 L2918 3098 L2921 3164 L2910 3207 L2911 3226 L2903 3293 L2898 3308 L2885 3326 L2877 3345 L2821 3402 L2744 3432 L2720 3452 L2711 3457 L2684 3457 L2654 3452 L2599 3438 L2592 3439 L2559 3457 L2444 3468 L2401 3468 L2385 3470 L2365 3481 L2352 3478 L2324 3451 L2321 3440 L2325 3392 L2293 3376 L2279 3375 L2271 3378 L2262 3389 L2244 3433 L2235 3477 L2235 3508 L2238 3516 L2249 3527 L2252 3534 L2249 3544 L2234 3558 L2232 3576 L2220 3600 L2213 3606 L2205 3608 L2183 3605 L2144 3604 L2134 3598 L2103 3576 L2098 3566 L2099 3553 L2095 3543 L2083 3532 L2082 3525 L2086 3515 L2177 3453 L2184 3446 L2210 3401 L2215 3391 L2215 3383 L2206 3379 L2118 3371 L2083 3374 L2034 3348 L1974 3338 L1964 3331 L1959 3318 L1956 3296 L1943 3268 L1939 3225 L1950 3163 L1955 3149 L1951 3140 L1942 3131 L1931 3125 L1923 3126 L1917 3129 L1887 3159 L1850 3183 L1817 3197 L1801 3199 L1772 3214 L1760 3216 L1734 3203 L1709 3202 L1681 3224 L1674 3260 L1671 3266 L1665 3271 L1649 3272 L1636 3270 L1609 3260 L1577 3235 L1543 3218 L1532 3207 L1522 3189 L1514 3182 L1491 3171 L1457 3159 L1451 3153 L1443 3128 L1438 3125 L1431 3124 L1415 3127 L1408 3122 L1401 3110 L1373 3089 L1370 3081 L1369 3063 L1377 3016 L1375 3009 L1370 3006 L1305 3020 L1293 3019 L1270 3008 L1225 2999 L1192 2984 L1180 2974 L1161 2948 L1144 2934 L1135 2908 L1130 2904 L1122 2904 L1088 2913 L1078 2912 L1065 2901 L1021 2826 L1006 2814 L975 2799 L940 2761 L867 2703 L842 2675 L836 2657 L837 2615 L858 2587 L893 2560" fill="none" stroke="var(--halo)" stroke-width="103.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M893 2560 L884 2558 L845 2577 L807 2579 L780 2573 L773 2567 L761 2541 L753 2531 L748 2526 L739 2525 L733 2528 L713 2552 L709 2577 L712 2623 L694 2641 L665 2662 L654 2667 L626 2670 L595 2666 L562 2670 L537 2659 L518 2661 L508 2653 L501 2643 L497 2632 L494 2616 L487 2602 L480 2598 L472 2589 L441 2579 L448 2569 L463 2532 L497 2468 L528 2422 L558 2390 L586 2347 L600 2333 L615 2326 L633 2332 L660 2288 L681 2264 L681 2246 L673 2213 L673 2203 L678 2192 L703 2188 L738 2190 L775 2187 L783 2153 L781 2123 L788 2106 L798 2096 L813 2091 L836 2075 L855 2050 L862 2032 L864 2015 L856 1976 L862 1963 L878 1954 L881 1945 L878 1895 L898 1842 L902 1795 L921 1776 L941 1737 L948 1731 L981 1721 L1035 1724 L1084 1747 L1152 1791 L1249 1796 L1335 1830 L1356 1845 L1401 1857 L1447 1876 L1485 1893 L1511 1918 L1570 1959 L1681 2004 L1779 2054 L1812 2058 L1852 2073 L1874 2070 L1948 2093 L1986 2113 L2017 2126 L2043 2124 L2067 2143 L2116 2188 L2158 2222 L2180 2247 L2186 2258 L2198 2265 L2210 2268 L2212 2279 L2219 2282 L2229 2279 L2233 2268 L2243 2259 L2246 2243 L2234 2218 L2255 2215 L2266 2208 L2275 2181 L2318 2116 L2335 2083 L2346 2052 L2375 2038 L2393 2046 L2403 2075 L2410 2162 L2453 2217 L2505 2294 L2523 2314 L2522 2327 L2506 2344 L2517 2372 L2552 2403 L2564 2445 L2587 2454 L2596 2467 L2582 2479 L2635 2494 L2611 2511 L2639 2519 L2783 2497 L2821 2474 L2822 2443 L2843 2439 L2874 2471 L2885 2444 L2875 2414 L2883 2410 L2935 2444 L2942 2443 L2944 2378 L2967 2332 L3045 2252 L3086 2195 L3096 2184 L3123 2163 L3155 2123 L3143 2081 L3099 1973 L3097 1926 L3105 1908 L3163 1872 L3219 1851 L3274 1816 L3292 1812 L3321 1817 L3349 1777 L3383 1692 L3383 1674 L3403 1637 L3408 1636 L3461 1652 L3575 1715 L3575 1725 L3558 1739 L3506 1757 L3501 1764 L3501 1772 L3524 1788 L3502 1838 L3502 1847 L3655 1887 L3663 1885 L3676 1896 L3709 1905 L3720 1916 L3774 1944 L3824 1959 L3902 1996 L3952 2015 L4029 2025 L4032 2040 L4049 2053 L4098 2029 L4118 2075 L4119 2084 L4112 2105 L4096 2131 L4088 2160 L4073 2182 L4064 2190 L4033 2205 L4027 2211 L4030 2238 L4027 2246 L4005 2251 L3989 2258 L3964 2254 L3944 2254 L3915 2262 L3871 2252 L3841 2235 L3834 2233 L3822 2237 L3778 2264 L3758 2293 L3749 2316 L3744 2346 L3750 2390 L3740 2441 L3675 2435 L3660 2436 L3599 2454 L3549 2463 L3530 2462 L3513 2457 L3466 2452 L3459 2459 L3439 2471 L3421 2490 L3399 2507 L3373 2541 L3367 2558 L3362 2564 L3352 2567 L3333 2566 L3327 2570 L3293 2610 L3267 2650 L3256 2659 L3242 2666 L3232 2675 L3188 2721 L3153 2750 L3123 2766 L3090 2792 L3043 2816 L3023 2831 L2996 2864 L2972 2910 L2906 3004 L2904 3011 L2911 3068 L2918 3098 L2921 3164 L2910 3207 L2911 3226 L2903 3293 L2898 3308 L2885 3326 L2877 3345 L2821 3402 L2744 3432 L2720 3452 L2711 3457 L2684 3457 L2654 3452 L2599 3438 L2592 3439 L2559 3457 L2444 3468 L2401 3468 L2385 3470 L2365 3481 L2352 3478 L2324 3451 L2321 3440 L2325 3392 L2293 3376 L2279 3375 L2271 3378 L2262 3389 L2244 3433 L2235 3477 L2235 3508 L2238 3516 L2249 3527 L2252 3534 L2249 3544 L2234 3558 L2232 3576 L2220 3600 L2213 3606 L2205 3608 L2183 3605 L2144 3604 L2134 3598 L2103 3576 L2098 3566 L2099 3553 L2095 3543 L2083 3532 L2082 3525 L2086 3515 L2177 3453 L2184 3446 L2210 3401 L2215 3391 L2215 3383 L2206 3379 L2118 3371 L2083 3374 L2034 3348 L1974 3338 L1964 3331 L1959 3318 L1956 3296 L1943 3268 L1939 3225 L1950 3163 L1955 3149 L1951 3140 L1942 3131 L1931 3125 L1923 3126 L1917 3129 L1887 3159 L1850 3183 L1817 3197 L1801 3199 L1772 3214 L1760 3216 L1734 3203 L1709 3202 L1681 3224 L1674 3260 L1671 3266 L1665 3271 L1649 3272 L1636 3270 L1609 3260 L1577 3235 L1543 3218 L1532 3207 L1522 3189 L1514 3182 L1491 3171 L1457 3159 L1451 3153 L1443 3128 L1438 3125 L1431 3124 L1415 3127 L1408 3122 L1401 3110 L1373 3089 L1370 3081 L1369 3063 L1377 3016 L1375 3009 L1370 3006 L1305 3020 L1293 3019 L1270 3008 L1225 2999 L1192 2984 L1180 2974 L1161 2948 L1144 2934 L1135 2908 L1130 2904 L1122 2904 L1088 2913 L1078 2912 L1065 2901 L1021 2826 L1006 2814 L975 2799 L940 2761 L867 2703 L842 2675 L836 2657 L837 2615 L858 2587 L893 2560" fill="none" stroke="var(--blaze)" stroke-width="39.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="893" cy="2560" r="63.4" fill="var(--sheet)" stroke="var(--ink)" stroke-width="23.8"/>
+<circle cx="893" cy="2560" r="79.3" fill="var(--pine)" stroke="var(--halo)" stroke-width="23.8"/>
+<text x="893" y="2425.2" text-anchor="middle" fill="var(--ink)" font-size="175.4" font-family="Assistant, sans-serif" font-weight="700">התחלה</text>
+<g transform="translate(364.8 456.0)"><path d="M0 -182.4 L91.2 114.0 L0 51.3 L-91.2 114.0 Z" fill="var(--ink)"/><text x="0" y="-228.0" text-anchor="middle" fill="var(--ink)" font-size="148.2" font-family="IBM Plex Mono, monospace">N</text></g>
+</svg><figcaption>רשת 500 מ׳</figcaption></figure><div class="facts"><div class="eyebrow"><span class="chip bike">אופני שטח</span><span class="chip">סינגל מעגלי</span></div><h1>סינגל תמרת</h1><p class="blurb">לולאה ביער שליד תמרת, בגליל התחתון.</p><dl class="stats"><div><dd>12.3<small>ק״מ</small></dd><dt>מרחק</dt></div><div><dd>310<small>מ׳</small></dd><dt>עלייה מצטברת</dt></div><div><dd>25<small>מ׳</small></dd><dt>עלייה לכל ק״מ</dt></div></dl><p class="bike-note">רכבו בכיוון השילוט בשטח. הסינגל מיועד לאופניים, לא להליכה.</p><div class="actions"><a class="btn primary" href="/gpx/single-timrat.gpx" download="סינגל תמרת.gpx" type="application/gpx+xml">הורדת GPX</a><a class="btn ghost" href="https://waze.com/ul?ll=32.70352,35.21473&amp;navigate=yes" rel="noopener" aria-label="ניווט לנקודת ההתחלה ב-Waze">ניווט ב-Waze</a></div><p><a class="interactive" href="/#single-timrat">פרופיל גובה, הדמיה בתלת מימד ומפת כל המסלולים ←</a></p><div class="facts-foot"><div class="more"><a class="btn ghost" href="https://amudanan.co.il/?url=https://israel-trails.com/gpx/single-timrat.gpx" rel="noopener">פתיחה בעמוד ענן</a><a class="btn ghost report" href="mailto:descent_adroit.5z@icloud.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%3A%20%D7%A1%D7%99%D7%A0%D7%92%D7%9C%20%D7%AA%D7%9E%D7%A8%D7%AA&amp;body=%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%3A%20%D7%A1%D7%99%D7%A0%D7%92%D7%9C%20%D7%AA%D7%9E%D7%A8%D7%AA%0Ahttps%3A//israel-trails.com/trails/single-timrat/%0A%0A%D7%9E%D7%94%20%D7%94%D7%91%D7%A2%D7%99%D7%94%3F%20%28%D7%A9%D7%91%D7%99%D7%9C%20%D7%A1%D7%92%D7%95%D7%A8%2C%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%97%D7%A1%D7%A8%2C%20%D7%AA%D7%95%D7%95%D7%90%D7%99%20%D7%A9%D7%9C%D7%90%20%D7%AA%D7%95%D7%90%D7%9D%20%D7%9C%D7%A9%D7%98%D7%97...%29%0A%0A">מצאתי בעיה</a></div><p class="credit">תוואי: <a href="https://www.openstreetmap.org/relation/3571581" rel="noopener">OpenStreetMap</a></p></div></div></article>
+<section class="notice"><p style="margin:0">לפני היציאה: בדקו שהשביל פתוח ושאין אזהרות באזור, הצטיידו במים, ובשטח לכו לפי סימון השבילים. <a href="/about/">איך בדקנו את המסלולים</a></p></section>
+<section><h2>עוד מסלולים בגליל תחתון ועמקים</h2><ul class="linklist"><li><a href="/trails/nahal-tavor-basalt-canyon/">נחל תבור: קניון הבזלת</a><span class="num">3.7 ק״מ</span></li><li><a href="/trails/ramot-naftali-cliff/">מצוק רמות נפתלי</a><span class="num">4.7 ק״מ</span></li><li><a href="/trails/nahal-yitzhar/">נחל יצהר</a><span class="num">4.3 ק״מ</span></li><li><a href="/trails/tavor-summit-trail/">שביל הפסגה בהר תבור</a><span class="num">1.9 ק״מ</span></li><li><a href="/trails/shvil-hahoresh/">שביל החורש</a><span class="num">2.7 ק״מ</span></li><li><a href="/trails/miilya-ein-tamir/">ממעיליא לעין טמיר</a><span class="num">1.7 ק״מ</span></li><li><a href="/trails/givat-halav/">גבעת חלב</a><span class="num">2.7 ק״מ</span></li><li><a href="/trails/korazim-capernaum/">מכורזים לכפר נחום</a><span class="num">3.8 ק״מ</span></li><li><a href="/trails/arbel-synagogue-spring/">מבית הכנסת לעין ארבל</a><span class="num">2.3 ק״מ</span></li><li><a href="/trails/nofit-ohad-loop/">שביל אוהד, סובב נופית</a><span class="num">2.4 ק״מ</span></li><li><a href="/trails/tel-shimron-even-hashabat/">מתל שמרון לאבן השבת</a><span class="num">2.8 ק״מ</span></li><li><a href="/trails/havat-tamra/">חוות תמרת</a><span class="num">2.8 ק״מ</span></li><li><a href="/trails/balfour-forest/">יער בלפור</a><span class="num">1.8 ק״מ</span></li><li><a href="/trails/wadi-el-jurm/">ואדי אל ג׳ורם</a><span class="num">3.2 ק״מ</span></li><li><a href="/trails/single-har-hazon/">סינגל הר חזון</a><span class="num">28.7 ק״מ</span></li><li><a href="/trails/single-ahihud-forest/">סינגל יער אחיהוד</a><span class="num">21.4 ק״מ</span></li><li><a href="/trails/single-tzurit-gilon/">סובב צורית גילון</a><span class="num">11.8 ק״מ</span></li><li><a href="/trails/single-lavi-forest/">סינגל יער לביא</a><span class="num">8.2 ק״מ</span></li><li><a href="/trails/single-hoshaya/">סינגל הושעיה</a><span class="num">8.6 ק״מ</span></li><li><a href="/trails/single-rish-lakish/">סינגל ריש לקיש</a><span class="num">19.4 ק״מ</span></li><li><a href="/trails/single-hasolelim/">סינגל הסוללים</a><span class="num">5.7 ק״מ</span></li><li><a href="/trails/single-beit-keshet/">סינגל בית קשת</a><span class="num">20.1 ק״מ</span></li><li><a href="/trails/single-givat-ela/">סינגל גבעת אלה</a><span class="num">7.0 ק״מ</span></li><li><a href="/trails/single-kfar-hahoresh/">סינגל כפר החורש</a><span class="num">9.7 ק״מ</span></li></ul></section>
+  </main>
+  <footer><div class="wrap foot">
+    <div class="foot-top">
+      <span class="foot-brand"><span class="blaze" aria-hidden="true"><i></i><i></i><i></i></span>שבילי הארץ</span>
+      <nav class="foot-nav" aria-label="קישורים">
+        <a href="/about/">איך בדקנו את המסלולים</a>
+        <a href="mailto:descent_adroit.5z@icloud.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%98%D7%A2%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A9%D7%91%D7%99%D7%9C%D7%99%20%D7%94%D7%90%D7%A8%D7%A5">דיווח על טעות</a>
+      </nav>
+    </div>
+    <p class="foot-note">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth. לפני היציאה בדקו שהשביל פתוח, ובשטח לכו לפי הסימון.</p>
+    <dl class="foot-credits">
+      <div><dt>תוואי השבילים</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© תורמי OpenStreetMap</a>, ברישיון ODbL</dd></div>
+      <div><dt>זמני נסיעה</dt><dd><a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener">FOSSGIS OSRM</a>, לפי נתוני OpenStreetMap</dd></div>
+      <div><dt>הדמיה בתלת מימד</dt><dd><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a></dd></div>
+      <div><dt>נתוני גובה</dt><dd><span dir="ltr" lang="en">Copernicus DEM GLO-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA</span></dd></div>
+    </dl>
+  </div></footer>
+</div>
+</body>
+</html>

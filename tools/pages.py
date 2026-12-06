@@ -56,6 +56,16 @@ def regions(template):
             re.findall(r'\{ id: "(\w+)",\s*name: "([^"]+)",\s*note: "([^"]+)" \}', template)]
 
 
+REPORT_EMAIL = "descent_adroit.5z@icloud.com"
+
+
+def report_href(t):
+    from urllib.parse import quote
+    subject = f"דיווח על בעיה במסלול: {t['name']}"
+    body = f"מסלול: {t['name']}\n{SITE}/trails/{t['id']}/\n\nמה הבעיה? (שביל סגור, סימון חסר, תוואי שלא תואם לשטח...)\n\n"
+    return f"mailto:{REPORT_EMAIL}?subject={quote(subject)}&body={quote(body)}"
+
+
 def footer(template):
     # the home page's links are relative to the site root; these pages live in subfolders
     f = re.search(r"<footer>.*?</footer>", template, re.S).group(0)
@@ -150,19 +160,31 @@ def route_svg(t):
 </svg><figcaption>רשת {fmt(step)}</figcaption></figure>"""
 
 
+def is_bike(t):
+    return t.get("type") == "bike"
+
+
 def stats(t):
     oneway = bool(t.get("osm_relation")) and not is_loop(t)
     climb = t.get("ascent_m", t.get("climb_m"))
-    rows = [("מרחק", f"{t['distance_km']:.1f}", "ק״מ"),
-            ("הליכה, כיוון אחד" if oneway else "זמן הליכה", t["walk_time"], "")]
-    if climb is not None:
-        rows.append(("עלייה מצטברת", f"{climb:,}", "מ׳"))
+    rows = [("מרחק", f"{t['distance_km']:.1f}", "ק״מ")]
+    if is_bike(t):  # same as the card: climbing, total and per kilometre
+        if climb is not None:
+            rows += [("עלייה מצטברת", f"{climb:,}", "מ׳"), ("עלייה לכל ק״מ", str(round(climb / t["distance_km"])), "מ׳")]
+    else:
+        rows.append(("הליכה, כיוון אחד" if oneway else "זמן הליכה", t["walk_time"], ""))
+        if climb is not None:
+            rows.append(("עלייה מצטברת", f"{climb:,}", "מ׳"))
     return '<dl class="stats">' + "".join(
         f'<div><dd>{escape(v)}{f"<small>{u}</small>" if u else ""}</dd><dt>{l}</dt></div>' for l, v, u in rows) + "</dl>"
 
 
 def chips(t):
     out = []
+    if is_bike(t):
+        out.append('<span class="chip bike">אופני שטח</span>'
+                   f'<span class="chip">{"סינגל מעגלי" if is_loop(t) else "סינגל קווי"}</span>')
+        return '<div class="eyebrow">' + "".join(out) + "</div>"
     if t.get("marking") in MARKING:
         c, n = MARKING[t["marking"]]
         out.append(f'<span class="chip"><svg viewBox="0 0 18 12" width="21" height="14" aria-hidden="true" class="blaze">'
@@ -182,8 +204,13 @@ def credit(t):
 
 
 def description(t, region):
-    kind = "מסלול מעגלי" if is_loop(t) else "מסלול קווי"
-    lead = f"{kind} של {t['distance_km']:.1f} ק״מ ב{region['name']}, {t['walk_time']} הליכה. "
+    if is_bike(t):
+        climb = t.get("ascent_m", t.get("climb_m"))
+        lead = (f"סינגל {'מעגלי' if is_loop(t) else 'קווי'} לאופני שטח, {t['distance_km']:.1f} ק״מ ב{region['name']}"
+                + (f", {climb:,} מ׳ עלייה מצטברת" if climb is not None else "") + ". ")
+    else:
+        kind = "מסלול מעגלי" if is_loop(t) else "מסלול קווי"
+        lead = f"{kind} של {t['distance_km']:.1f} ק״מ ב{region['name']}, {t['walk_time']} הליכה. "
     text = lead + t["blurb"]
     return text if len(text) <= 160 else text[:157].rsplit(" ", 1)[0] + "…"
 
@@ -194,20 +221,23 @@ def trail_page(t, region, siblings, css, template):
     trail_items = [(SITE_NAME, f"{SITE}/"), (region["name"], f"{SITE}/#region-{region['id']}"), (t["name"], None)]
     graph = [
         {"@type": "TouristAttraction", "@id": url + "#trail", "name": t["name"], "description": t["blurb"], "url": url,
-         "touristType": "מטיילים רגליים",
+         "touristType": "רוכבי אופני שטח" if is_bike(t) else "מטיילים רגליים",
          "geo": {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon},
          "containedInPlace": {"@type": "Place", "name": f"{region['name']}, ישראל"},
          "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#site"}},
         breadcrumb_ld([(n, u or url) for n, u in trail_items]),
     ]
-    title = f"{t['name']} – מסלול הליכה ב{region['name']} | {SITE_NAME}"
+    kind = "סינגל לאופני שטח" if is_bike(t) else "מסלול הליכה"
+    title = f"{t['name']} – {kind} ב{region['name']} | {SITE_NAME}"
     desc = description(t, region)
 
     parts = [chips(t), f"<h1>{escape(t['name'])}</h1>", f'<p class="blurb">{escape(t["blurb"])}</p>', stats(t),
+             '<p class="bike-note">רכבו בכיוון השילוט בשטח. הסינגל מיועד לאופניים, לא להליכה.</p>' if is_bike(t) else "",
              f'<div class="actions"><a class="btn primary" href="/{t["gpx_url"]}" download="{escape(t["gpx_name"])}" type="application/gpx+xml">הורדת GPX</a>'
              f'<a class="btn ghost" href="https://waze.com/ul?ll={lat},{lon}&amp;navigate=yes" rel="noopener" aria-label="ניווט לנקודת ההתחלה ב-Waze">ניווט ב-Waze</a></div>',
              f'<p><a class="interactive" href="/#{t["id"]}">פרופיל גובה, הדמיה בתלת מימד ומפת כל המסלולים ←</a></p>',
-             f'<div class="facts-foot"><div class="more"><a class="btn ghost" href="https://amudanan.co.il/?url={SITE}/{t["gpx_url"]}" rel="noopener">פתיחה בעמוד ענן</a></div>{credit(t)}</div>']
+             f'<div class="facts-foot"><div class="more"><a class="btn ghost" href="https://amudanan.co.il/?url={SITE}/{t["gpx_url"]}" rel="noopener">פתיחה בעמוד ענן</a>'
+             f'<a class="btn ghost report" href="{escape(report_href(t))}">מצאתי בעיה</a></div>{credit(t)}</div>']
     body = [crumbs([(n, u.replace(SITE, "") if u else None) for n, u in trail_items]),
             f'<article class="trail" id="{t["id"]}">{route_svg(t)}<div class="facts">{"".join(parts)}</div></article>']
 
@@ -239,6 +269,7 @@ ABOUT = """
 <ul>
 <li>רוב המסלולים הם שבילים מסומנים שמופו ב-<a href="https://www.openstreetmap.org/" rel="noopener">OpenStreetMap</a> כמסלולי הליכה עם סימון שבילים.</li>
 <li>מסלולים בודדים מבוססים על קובצי GPX שהוקלטו בשטח בזמן הליכה במסלול.</li>
+<li>הסינגלים לאופני שטח הם מסלולי אופניים שמופו ב-OpenStreetMap, רובם של קק״ל. נבחרו רק סינגלים מעגליים.</li>
 <li>הגובה מחושב ממודל הקרקע Copernicus DEM ברזולוציה של כ-90 מטר. לכן העלייה המצטברת היא הערכה.</li>
 <li>תיאורי המסלולים נכתבו על ידינו, ומתארים רק מה שאפשר לראות במפה.</li>
 </ul>
@@ -246,7 +277,7 @@ ABOUT = """
 <h2>איך בדקנו</h2>
 <p>מסלול נכנס לאתר רק אם עבר את כל הבדיקות:</p>
 <ul>
-<li><strong>בדיקה אוטומטית</strong> (למסלולים מ-OpenStreetMap): למסלול יש סימון שבילים; כל קטעי הדרך שלו מחוברים לקו אחד, בלי פערים ובלי הסתעפויות; אף קטע לא מסומן כנטוש, סגור להולכי רגל או פרטי; ואין עליו הערות תיקון.</li>
+<li><strong>בדיקה אוטומטית</strong> (למסלולים מ-OpenStreetMap): למסלול הליכה יש סימון שבילים, וסינגל מסומן כמסלול אופני שטח; כל קטעי הדרך שלו מחוברים לקו אחד, בלי פערים ובלי הסתעפויות; אף קטע לא מסומן כנטוש, פרטי או סגור להולכי רגל (או לאופניים, בסינגלים); ואין עליו הערות תיקון.</li>
 <li><strong>בדיקת מיקום:</strong> נקודת ההתחלה באזור הנכון, והאורך סביר. מסלולים בשטחי אש, באזורי כרייה או בשטח סגור הוסרו.</li>
 <li><strong>בדיקה חזותית:</strong> בדקנו את התוואי על מפה טופוגרפית ועל תצלום אוויר: שהוא צמוד לשביל מסומן לכל אורכו, לא חוצה מצוקים, שדות או גדרות, מתחיל בכביש, חניה או יישוב, ושחציות כביש תקינות.</li>
 </ul>
@@ -258,12 +289,13 @@ ABOUT = """
 <li>לא הלכנו בכל המסלולים בעצמנו. הבדיקה נעשתה מול מפות ונתונים, ותנאי השטח משתנים.</li>
 <li>בדקו לפני היציאה שהשביל והשמורה פתוחים, ושאין אזהרות באזור: שיטפונות, שריפות, אזורי אש וסגירות.</li>
 <li>בשטח, לכו לפי סימון השבילים. אם הסימון לא תואם למפה, הסימון קובע.</li>
+<li>בסינגלים: רכבו בכיוון השילוט, בקסדה. הסינגלים מיועדים לאופניים, ולא כדאי ללכת בהם ברגל.</li>
 <li>צאו עם מספיק מים, יידעו מישהו על המסלול, וחזרו לפני החשכה.</li>
 </ul>
 </div>
 
 <h2>מצאתם טעות?</h2>
-<p>אם שביל נסגר, השתנה או לא תואם למפה, נשמח לשמוע: <a href="https://github.com/ronihcohen/israel-trails/issues" rel="noopener">פתחו דיווח ב-GitHub</a>.</p>
+<p>אם שביל נסגר, השתנה או לא תואם למפה, נשמח לשמוע: <a href="mailto:descent_adroit.5z@icloud.com">כתבו לנו במייל</a>, או לחצו על "מצאתי בעיה" בדף המסלול.</p>
 
 <p><a href="/">חזרה לכל המסלולים</a></p>
 </div>
@@ -277,7 +309,7 @@ def write_all(root, trails, template):
 
     for t in trails:
         region = by_region[t["region"]]
-        siblings = [s for s in trails if s["region"] == t["region"] and s["id"] != t["id"]]
+        siblings = sorted((s for s in trails if s["region"] == t["region"] and s["id"] != t["id"]), key=is_bike)
         d = root / "trails" / t["id"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(trail_page(t, region, siblings, css, template), encoding="utf-8")
@@ -324,10 +356,10 @@ def home_extras(trails, template):
     ]
     groups = []
     for r in regs:
-        ts = [t for t in trails if t["region"] == r["id"]]
+        ts = sorted((t for t in trails if t["region"] == r["id"]), key=is_bike)
         if ts:
             groups.append(f'<div><h3>{escape(r["name"])}</h3><ul>'
-                          + "".join(f'<li><a href="trails/{t["id"]}/">{escape(t["name"])}</a></li>' for t in ts)
+                          + "".join(f'<li><a href="trails/{t["id"]}/">{escape(t["name"])}</a>{" <small>(אופניים)</small>" if is_bike(t) else ""}</li>' for t in ts)
                           + "</ul></div>")
     directory = (f'<nav class="directory" aria-labelledby="dir-h"><div class="wrap"><h2 id="dir-h">כל המסלולים</h2>'
                  f'<div class="dir-cols">{"".join(groups)}</div></div></nav>')

@@ -720,6 +720,24 @@
     "marking": "blue"
   },
   {
+    "id": "single-merom-golan",
+    "type": "bike",
+    "name": "סינגל מרום גולן",
+    "region": "golan",
+    "distance_km": 5.63,
+    "blurb": "לולאה קצרה ביער שליד קיבוץ מרום גולן, בצפון רמת הגולן.",
+    "osm_relation": 7459486
+  },
+  {
+    "id": "single-jordan-park",
+    "type": "bike",
+    "name": "סינגל פארק הירדן",
+    "region": "golan",
+    "distance_km": 7.04,
+    "blurb": "לולאה בפארק הירדן, מצפון לכנרת, בין הירדן לשטחי הפארק.",
+    "osm_relation": 5384119
+  },
+  {
     "id": "shvil-hahoresh",
     "name": "שביל החורש",
     "region": "galilee",
@@ -830,6 +848,105 @@
     "marking": "blue"
   },
   {
+    "id": "single-har-hazon",
+    "type": "bike",
+    "name": "סינגל הר חזון",
+    "region": "galilee",
+    "distance_km": 28.7,
+    "blurb": "לולאה ארוכה סביב הר חזון בגליל. עוברת דרך היישוב חזון וחוצה את כביש הגישה אליו.",
+    "osm_relation": 15992277
+  },
+  {
+    "id": "single-ahihud-forest",
+    "type": "bike",
+    "name": "סינגל יער אחיהוד",
+    "region": "galilee",
+    "distance_km": 21.38,
+    "blurb": "לולאה ביער שמעל מושב אחיהוד, בגליל המערבי.",
+    "osm_relation": 3872459
+  },
+  {
+    "id": "single-tzurit-gilon",
+    "type": "bike",
+    "name": "סובב צורית גילון",
+    "region": "galilee",
+    "distance_km": 11.85,
+    "blurb": "לולאה סביב גבעה בין צורית לגילון, בגליל. חוצה את כביש 8512.",
+    "osm_relation": 5828975
+  },
+  {
+    "id": "single-lavi-forest",
+    "type": "bike",
+    "name": "סינגל יער לביא",
+    "region": "galilee",
+    "distance_km": 8.23,
+    "blurb": "לולאה ביער לביא, בגליל התחתון.",
+    "osm_relation": 6316478
+  },
+  {
+    "id": "single-hoshaya",
+    "type": "bike",
+    "name": "סינגל הושעיה",
+    "region": "galilee",
+    "distance_km": 8.59,
+    "blurb": "לולאה שמקיפה את היישוב הושעיה, ביערות נחל ציפורי.",
+    "osm_relation": 3152528
+  },
+  {
+    "id": "single-rish-lakish",
+    "type": "bike",
+    "name": "סינגל ריש לקיש",
+    "region": "galilee",
+    "distance_km": 19.42,
+    "blurb": "לולאה ביערות נחל ציפורי, בגליל התחתון. חוצה את כביש 79 בצומת הסוללים.",
+    "osm_relation": 3152529
+  },
+  {
+    "id": "single-hasolelim",
+    "type": "bike",
+    "name": "סינגל הסוללים",
+    "region": "galilee",
+    "distance_km": 5.73,
+    "blurb": "לולאה קצרה ביער ליד הסוללים, בגליל התחתון.",
+    "osm_relation": 1655569
+  },
+  {
+    "id": "single-beit-keshet",
+    "type": "bike",
+    "name": "סינגל בית קשת",
+    "region": "galilee",
+    "distance_km": 20.05,
+    "blurb": "לולאה ביער שליד בית קשת, בגליל התחתון.",
+    "osm_relation": 2379513
+  },
+  {
+    "id": "single-givat-ela",
+    "type": "bike",
+    "name": "סינגל גבעת אלה",
+    "region": "galilee",
+    "distance_km": 7.05,
+    "blurb": "לולאה קצרה ביער ליד גבעת אלה, ביערות נחל ציפורי.",
+    "osm_relation": 2051287
+  },
+  {
+    "id": "single-timrat",
+    "type": "bike",
+    "name": "סינגל תמרת",
+    "region": "galilee",
+    "distance_km": 12.33,
+    "blurb": "לולאה ביער שליד תמרת, בגליל התחתון.",
+    "osm_relation": 3571581
+  },
+  {
+    "id": "single-kfar-hahoresh",
+    "type": "bike",
+    "name": "סינגל כפר החורש",
+    "region": "galilee",
+    "distance_km": 9.69,
+    "blurb": "לולאה ביער שליד כפר החורש, ברכס הרי נצרת.",
+    "osm_relation": 6076431
+  },
+  {
     "id": "nof-hacarmel",
     "name": "נוף הכרמל",
     "region": "carmel",
@@ -850,6 +967,24 @@
     "walk_hours": 1.5,
     "osm_relation": 2210702,
     "marking": "red"
+  },
+  {
+    "id": "single-hamatzok-ramat-hanadiv",
+    "type": "bike",
+    "name": "שביל המצוק ברמת הנדיב",
+    "region": "carmel",
+    "distance_km": 9.89,
+    "blurb": "לולאה ברמת הנדיב, שמתחילה ומסתיימת בחורשת הפיקניק ועוברת ליד תצפיות על מישור החוף.",
+    "osm_relation": 7040119
+  },
+  {
+    "id": "single-iron-blue",
+    "type": "bike",
+    "name": "סינגל עירון, הטבעת הכחולה",
+    "region": "carmel",
+    "distance_km": 21.27,
+    "blurb": "לולאה בחורש וביער סביב מחצבה בכניסה לוואדי ערה. קטע ממנה משותף עם שביל הליכה מסומן.",
+    "osm_relation": 18659103
   },
   {
     "id": "diefenbaker-road",
@@ -1006,6 +1141,15 @@
     "marking": "blue"
   },
   {
+    "id": "single-ein-rafa",
+    "type": "bike",
+    "name": "שביל עין רפה",
+    "region": "jerusalem",
+    "distance_km": 14.21,
+    "blurb": "לולאה בהרי ירושלים, במדרונות שבין עין ראפה לגבעת יערים.",
+    "osm_relation": 3357987
+  },
+  {
     "id": "hurvat-madras-mitzpe-masua",
     "name": "מחורבת מדרס למצפה משואה",
     "region": "shfela",
@@ -1015,6 +1159,42 @@
     "walk_hours": 1.5,
     "osm_relation": 1302132,
     "marking": "red"
+  },
+  {
+    "id": "single-haruvit",
+    "type": "bike",
+    "name": "סינגל חרובית",
+    "region": "shfela",
+    "distance_km": 12.59,
+    "blurb": "לולאה ביער חרובית, בשפלה.",
+    "osm_relation": 1283073
+  },
+  {
+    "id": "single-zecharia",
+    "type": "bike",
+    "name": "סינגל זכריה",
+    "region": "shfela",
+    "distance_km": 13.98,
+    "blurb": "לולאה ביער ישעי, שמתחילה בקצה מושב זכריה.",
+    "osm_relation": 3132937
+  },
+  {
+    "id": "single-einav",
+    "type": "bike",
+    "name": "סינגל עינב",
+    "region": "shfela",
+    "distance_km": 8.36,
+    "blurb": "לולאה בגבעות הנמוכות שליד מושב עגור, בשפלה.",
+    "osm_relation": 1283315
+  },
+  {
+    "id": "single-masua",
+    "type": "bike",
+    "name": "סינגל משואה",
+    "region": "shfela",
+    "distance_km": 12.86,
+    "blurb": "לולאה ביער משואה, בשפלה, ליד כביש 353.",
+    "osm_relation": 1492739
   },
   {
     "id": "har-tzvaim-lookout",
@@ -1116,6 +1296,24 @@
     "marking": "black"
   },
   {
+    "id": "single-gerar",
+    "type": "bike",
+    "name": "סינגל גרר",
+    "region": "negev",
+    "distance_km": 7.56,
+    "blurb": "לולאה סביב קניון הלס של נחל גרר, ליד נתיבות.",
+    "osm_relation": 8245800
+  },
+  {
+    "id": "single-desert-edge-ring",
+    "type": "bike",
+    "name": "טבעת שפת מדבר",
+    "region": "negev",
+    "distance_km": 17.37,
+    "blurb": "לולאה רחבה ממערב למצפה רמון, שמתחילה בקצה העיר.",
+    "osm_relation": 16358372
+  },
+  {
     "id": "kasuy-dunes",
     "name": "חולות כסוי",
     "region": "eilat",
@@ -1136,5 +1334,14 @@
     "walk_hours": 1.5,
     "osm_relation": 7897741,
     "marking": "blue"
+  },
+  {
+    "id": "single-copper-timna",
+    "type": "bike",
+    "name": "סינגל הנחושת",
+    "region": "eilat",
+    "distance_km": 13.0,
+    "blurb": "לולאה בפארק תמנע, שמתחילה ליד האגם וחוצה את כביש הפארק.",
+    "osm_relation": 2635386
   }
 ]

@@ -1,6 +1,6 @@
 # Agent guide: israel-trails
 
-Static site of marked hiking trails in Israel, served by GitHub Pages from `main`
+Static site of marked hiking trails and mountain-bike singletracks in Israel, served by GitHub Pages from `main`
 (https://israel-trails.com/; the domain is set by the `CNAME` file, DNS at Spaceship). `./build.py` turns `trails.json`, `template.html`
 and `gpx/*.gpx` into `index.html`, and (via `tools/pages.py`) a static page per trail at
 `trails/<id>/index.html`, `about/index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
@@ -63,6 +63,26 @@ Fewer trails is fine. A wrong trail is not.
 
 For a GPX the owner recorded, use `tools/import_gpx.py <file.gpx> <id>` instead of step 3.
 It strips timestamps and device data. The visual review below still applies.
+
+## Bike singletracks
+
+- Entries with `"type": "bike"` are mountain-bike singletracks:
+  ```json
+  {"id": "single-example", "type": "bike", "name": "סינגל לדוגמה", "region": "galilee",
+   "distance_km": 9.7, "blurb": "…", "osm_relation": 1234567}
+  ```
+  No `walk_time`, `walk_hours` or `marking`. Cards show distance, climb and climb per km, and a type filter
+  (הליכה / אופניים) sits in the filter bar.
+- Source: OSM `route=mtb` relations (mostly KKL, `network=lcn`). Loops only.
+- `import_osm.py` reads `"type": "bike"` from `trails.json` and runs the gate in bike mode: it requires
+  `route=mtb` instead of `osmc:symbol`, and checks `bicycle` (not `foot`) for `no`/`private`.
+- For a loop, the importer rotates the start to the nearest parking (within 400 m) or car road (within 300 m)
+  and prints which. If it finds neither, review the start by eye.
+- Also check the route against OSM military, training, quarry and construction areas
+  (`landuse=military`, `military=*`); drop any loop with points inside one.
+- Read the relation's `description` tag: drop loops it says are closed, rerouted or mapped wrong.
+- Leave out loops in the Gaza border area and along the Egyptian border; their access changes without notice.
+- Blurbs don't give a riding direction; the card tells riders to follow the signs.
 
 ## Verifying a track
 
@@ -153,6 +173,9 @@ EOF
 - Don't show start coordinates as text; they live only in the Waze link and the JSON-LD.
 
 ## Misc
+
+- Error reports go by email, to descent_adroit.5z@icloud.com: the "מצאתי בעיה" button on every card and trail page
+  (a `mailto:` with the trail name and link), the footer, and the about page. No GitHub issues links.
 
 - "קרוב אליי" (driving time per trail) runs only after the visitor presses it. The position is rounded to
   ~1 km and sent in one table request to the FOSSGIS OSRM server (routing.openstreetmap.de: light use,

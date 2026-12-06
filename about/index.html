@@ -104,6 +104,9 @@ span.ri { color: var(--muted); }
 .fbtn.fmap svg { opacity: .75; }
 .fbtn.fnear svg { width: 17px; height: 17px; flex: none; }
 .fbtn.fnear:disabled { opacity: .6; cursor: progress; }
+.chip.bike { color: var(--pine); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
+.chip.bike svg { width: 16px; height: 16px; flex: none; }
+.bike-note { font-size: .85rem; color: var(--muted); margin: -.3rem 0 0; }
 .drive-bar { display: flex; align-items: center; gap: .55rem; padding: .4rem .45rem; padding-inline-end: .9rem; border-radius: 999px; background: color-mix(in srgb, var(--pine) 14%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent); }
 .drive-bar .di { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); }
 .drive-bar .di svg { width: 18px; height: 18px; }
@@ -360,6 +363,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 <ul>
 <li>רוב המסלולים הם שבילים מסומנים שמופו ב-<a href="https://www.openstreetmap.org/" rel="noopener">OpenStreetMap</a> כמסלולי הליכה עם סימון שבילים.</li>
 <li>מסלולים בודדים מבוססים על קובצי GPX שהוקלטו בשטח בזמן הליכה במסלול.</li>
+<li>הסינגלים לאופני שטח הם מסלולי אופניים שמופו ב-OpenStreetMap, רובם של קק״ל. נבחרו רק סינגלים מעגליים.</li>
 <li>הגובה מחושב ממודל הקרקע Copernicus DEM ברזולוציה של כ-90 מטר. לכן העלייה המצטברת היא הערכה.</li>
 <li>תיאורי המסלולים נכתבו על ידינו, ומתארים רק מה שאפשר לראות במפה.</li>
 </ul>
@@ -367,7 +371,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 <h2>איך בדקנו</h2>
 <p>מסלול נכנס לאתר רק אם עבר את כל הבדיקות:</p>
 <ul>
-<li><strong>בדיקה אוטומטית</strong> (למסלולים מ-OpenStreetMap): למסלול יש סימון שבילים; כל קטעי הדרך שלו מחוברים לקו אחד, בלי פערים ובלי הסתעפויות; אף קטע לא מסומן כנטוש, סגור להולכי רגל או פרטי; ואין עליו הערות תיקון.</li>
+<li><strong>בדיקה אוטומטית</strong> (למסלולים מ-OpenStreetMap): למסלול הליכה יש סימון שבילים, וסינגל מסומן כמסלול אופני שטח; כל קטעי הדרך שלו מחוברים לקו אחד, בלי פערים ובלי הסתעפויות; אף קטע לא מסומן כנטוש, פרטי או סגור להולכי רגל (או לאופניים, בסינגלים); ואין עליו הערות תיקון.</li>
 <li><strong>בדיקת מיקום:</strong> נקודת ההתחלה באזור הנכון, והאורך סביר. מסלולים בשטחי אש, באזורי כרייה או בשטח סגור הוסרו.</li>
 <li><strong>בדיקה חזותית:</strong> בדקנו את התוואי על מפה טופוגרפית ועל תצלום אוויר: שהוא צמוד לשביל מסומן לכל אורכו, לא חוצה מצוקים, שדות או גדרות, מתחיל בכביש, חניה או יישוב, ושחציות כביש תקינות.</li>
 </ul>
@@ -379,12 +383,13 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 <li>לא הלכנו בכל המסלולים בעצמנו. הבדיקה נעשתה מול מפות ונתונים, ותנאי השטח משתנים.</li>
 <li>בדקו לפני היציאה שהשביל והשמורה פתוחים, ושאין אזהרות באזור: שיטפונות, שריפות, אזורי אש וסגירות.</li>
 <li>בשטח, לכו לפי סימון השבילים. אם הסימון לא תואם למפה, הסימון קובע.</li>
+<li>בסינגלים: רכבו בכיוון השילוט, בקסדה. הסינגלים מיועדים לאופניים, ולא כדאי ללכת בהם ברגל.</li>
 <li>צאו עם מספיק מים, יידעו מישהו על המסלול, וחזרו לפני החשכה.</li>
 </ul>
 </div>
 
 <h2>מצאתם טעות?</h2>
-<p>אם שביל נסגר, השתנה או לא תואם למפה, נשמח לשמוע: <a href="https://github.com/ronihcohen/israel-trails/issues" rel="noopener">פתחו דיווח ב-GitHub</a>.</p>
+<p>אם שביל נסגר, השתנה או לא תואם למפה, נשמח לשמוע: <a href="mailto:descent_adroit.5z@icloud.com">כתבו לנו במייל</a>, או לחצו על "מצאתי בעיה" בדף המסלול.</p>
 
 <p><a href="/">חזרה לכל המסלולים</a></p>
 </div>
@@ -395,7 +400,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
       <span class="foot-brand"><span class="blaze" aria-hidden="true"><i></i><i></i><i></i></span>שבילי הארץ</span>
       <nav class="foot-nav" aria-label="קישורים">
         <a href="/about/">איך בדקנו את המסלולים</a>
-        <a href="https://github.com/ronihcohen/israel-trails/issues" rel="noopener">דיווח על טעות</a>
+        <a href="mailto:descent_adroit.5z@icloud.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%A2%D7%9C%20%D7%98%D7%A2%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A9%D7%91%D7%99%D7%9C%D7%99%20%D7%94%D7%90%D7%A8%D7%A5">דיווח על טעות</a>
       </nav>
     </div>
     <p class="foot-note">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth. לפני היציאה בדקו שהשביל פתוח, ובשטח לכו לפי הסימון.</p>

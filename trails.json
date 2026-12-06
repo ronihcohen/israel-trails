@@ -291,6 +291,15 @@
     "marking": "red"
   },
   {
+    "id": "single-herzl",
+    "type": "bike",
+    "name": "סינגל הרצל",
+    "region": "center",
+    "distance_km": 10.3,
+    "blurb": "לולאה ביער בן שמן, שמתחילה בחניון ליד מחלף בן שמן.",
+    "osm_relation": 2093275
+  },
+  {
     "id": "nahal-dolev",
     "name": "נחל דולב",
     "region": "jerusalem",

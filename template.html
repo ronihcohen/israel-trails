@@ -105,8 +105,12 @@ span.ri { color: var(--muted); }
 .fbtn.fmap svg { opacity: .75; }
 .fbtn.fnear svg { width: 17px; height: 17px; flex: none; }
 .fbtn.fnear:disabled { opacity: .6; cursor: progress; }
-.chip.drive { color: var(--pine); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
-.chip.drive svg { width: 15px; height: 15px; flex: none; }
+.drive-bar { display: flex; align-items: center; gap: .55rem; padding: .4rem .45rem; padding-inline-end: .9rem; border-radius: 999px; background: color-mix(in srgb, var(--pine) 14%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--pine) 30%, transparent); }
+.drive-bar .di { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--pine-ink); }
+.drive-bar .di svg { width: 18px; height: 18px; }
+.drive-bar strong { font-size: 1.12rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.drive-bar .dl { font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.drive-bar .dk { margin-inline-start: auto; font-family: var(--font-data); font-size: .88rem; color: var(--muted); white-space: nowrap; }
 /* whole-pixel height: a fractional one puts tiles at half pixels and leaves hairline seams */
 #trails-map { height: 380px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--sheet); isolation: isolate; }
 #trails-map:empty { display: none; }
@@ -275,6 +279,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   /* phones: the card leads with the name and facts; the route shape is in the elevation profile and the 3D view */
   .trail > .map, .segment-body > .map { display: none; }
   .facts h3 { order: -1; margin-top: 0; }
+  .facts .drive-bar { order: -2; }
   .actions .primary { grid-column: 1 / -1; }
   .actions .act-3d { display: flex; }
   .map { border-left: 0; border-bottom: 1px solid var(--line); }
@@ -707,11 +712,14 @@ function trailFacts(t, heading = "h3") {
   const eyebrow = el("div", { class: "eyebrow" });
   if (t.marking && MARKING[t.marking]) eyebrow.append(el("span", { class: "chip" }, blaze(MARKING[t.marking][0]), `סימון ${MARKING[t.marking][1]}`));
   eyebrow.append(el("span", { class: "chip" }, loop ? "מסלול מעגלי" : "מסלול קווי"));
+
+  // driving time from the visitor, when they asked for it: the card's first line
   if (drive && drive[t.id]) {
-    const d = drive[t.id], chip = el("span", { class: "chip drive", title: "זמן נסיעה משוער ממך לנקודת ההתחלה" });
-    chip.innerHTML = ICON_CAR;
-    chip.append(`${driveText(d.min)} נסיעה · ${Math.round(d.km)} ק״מ`);
-    eyebrow.append(chip);
+    const d = drive[t.id];
+    const bar = el("div", { class: "drive-bar", title: "זמן נסיעה משוער ברכב ממך לנקודת ההתחלה" });
+    const ic = el("span", { class: "di", "aria-hidden": "true" }); ic.innerHTML = ICON_CAR;
+    bar.append(ic, el("strong", {}, driveText(d.min)), el("span", { class: "dl" }, "נסיעה ממך"), el("span", { class: "dk" }, `${Math.round(d.km)} ק״מ`));
+    facts.append(bar);
   }
   facts.append(eyebrow);
   if (heading) facts.append(el(heading, {}, el("a", { href: `trails/${t.id}/` }, t.name)));
@@ -860,11 +868,11 @@ function locate() {
     update();
   }, err => { driveState = err.code === 1 ? "denied" : "error"; renderFilters(); }, { maximumAge: 600000, timeout: 20000 });
 }
-// "כ-45 דק׳", "כשעה ו-10 דק׳", "כ-3 שעות"
+// "45 דק׳", "שעה ו-10 דק׳", "3 שעות" (rounded to 5 minutes; the list heading says it's an estimate)
 function driveText(min) {
   const m = Math.max(5, Math.round(min / 5) * 5), h = Math.floor(m / 60), r = m % 60;
-  if (!h) return `כ-${m} דק׳`;
-  const hs = h === 1 ? "כשעה" : h === 2 ? "כשעתיים" : `כ-${h} שעות`;
+  if (!h) return `${m} דק׳`;
+  const hs = h === 1 ? "שעה" : h === 2 ? "שעתיים" : `${h} שעות`;
   return r ? `${hs} ו-${r} דק׳` : hs;
 }
 const ICON_CAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg>';

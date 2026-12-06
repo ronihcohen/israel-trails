@@ -20,7 +20,7 @@ with sync_playwright() as p:
     pg.goto((ROOT / "index.html").as_uri(), wait_until="networkidle")
     pg.add_style_tag(content=CSS)
     pg.evaluate("""() => {
-      document.querySelector('.hero p').textContent = 'מסלולי הליכה מסומנים מהגולן ועד אילת: מפה, פרופיל גובה וקובץ GPX לכל מסלול';
+      document.querySelector('.hero p').textContent = 'מסלולי הליכה וסינגלים לאופניים מהגולן ועד אילת: מפה, פרופיל גובה וקובץ GPX לכל מסלול';
       dispatchEvent(new Event('resize'));
     }""")
     pg.wait_for_timeout(600)

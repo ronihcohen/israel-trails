@@ -136,6 +136,24 @@ span.ri { color: var(--muted); }
 /* filters: a plain strip pinned under the top edge; buttons stay quiet until a filter is set */
 .filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
 .filters.stuck { border-bottom-color: var(--line); }
+.filters { display: flex; flex-direction: column; gap: .5rem; }
+#fslot { min-width: 0; }
+/* free-text search with suggestions (a combobox) */
+.search { position: relative; width: min(100%, 24rem); }
+.search input { font: inherit; font-size: .95rem; width: 100%; box-sizing: border-box; padding: .5rem 2.2rem .5rem 2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); }
+.search input:focus { outline: 2px solid color-mix(in srgb, var(--pine) 45%, transparent); outline-offset: 1px; border-color: var(--pine); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search > svg { position: absolute; inset-inline-start: .75rem; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.search .sclear { position: absolute; inset-inline-end: .35rem; top: 50%; translate: 0 -50%; width: 1.6rem; height: 1.6rem; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.search .sclear:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+.search .sclear[hidden] { display: none; }
+.sugg { position: absolute; top: calc(100% + .35rem); inset-inline: 0; min-width: 16rem; margin: 0; padding: .3rem; list-style: none; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px -16px rgb(0 0 0 / .35); z-index: 6; max-height: min(24rem, 60vh); overflow-y: auto; }
+.sugg[hidden] { display: none; }
+.sugg li { display: grid; gap: .05rem; padding: .45rem .7rem; border-radius: 8px; cursor: pointer; }
+.sugg li[aria-selected="true"], .sugg li:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.sugg .sn { font-weight: 600; }
+.sugg .sn mark { background: none; color: var(--pine); font-weight: 800; }
+.sugg .sm { font-size: .8rem; color: var(--muted); }
 .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
 .fpick { position: relative; }
 .frow { display: contents; }
@@ -272,6 +290,9 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   .regions li::before { display: none; }
   .regions .ri { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
   /* phones: count line on top, then one row of pills that scrolls sideways */
+  .search { width: 100%; }
+  .search input { font-size: 1rem; }
+  .sugg { min-width: 0; }
   .fbar { position: relative; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .4rem; }
   .frow { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-block: 2px; }
   /* fade over the row's far end so it's clear it scrolls (an overlay, not a mask: a mask would hide the menus) */
@@ -342,7 +363,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
       <ol class="regions" id="regions"></ol>
       <div class="axis"><span aria-hidden="true">▼</span>דרום</div>
     </nav>
-    <main id="main"><section class="overview" id="overview" aria-label="מפת המסלולים" hidden><div id="trails-map" dir="ltr"></div></section><div id="filters-sentinel" aria-hidden="true"></div><div class="filters" id="filters" ></div><div id="results"></div></main>
+    <main id="main"><section class="overview" id="overview" aria-label="מפת המסלולים" hidden><div id="trails-map" dir="ltr"></div></section><div id="filters-sentinel" aria-hidden="true"></div><div class="filters" id="filters"><div class="search" role="search"></div><div id="fslot"></div></div><div id="results"></div></main>
   </div>
 
   <dialog id="view3d" aria-label="הדמיה תלת מימדית של המסלול">
@@ -851,7 +872,7 @@ function openFromHash() {
   if (!id) return;
   let t = document.getElementById(id);
   // the trail may be hidden by a filter: clear the filters and look again
-  if (!t && Object.values(chosen).some(Boolean)) { for (const k in chosen) chosen[k] = null; update(); t = document.getElementById(id); }
+  if (!t && (Object.values(chosen).some(Boolean) || query)) { for (const k in chosen) chosen[k] = null; setQuery(""); update(); t = document.getElementById(id); }
   if (!t) return;
   if (t.tagName === "DETAILS") t.open = true;
   t.scrollIntoView();
@@ -931,7 +952,7 @@ const ICON_NEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function isBike(t) { return t.type === "bike"; }
 function isLoop(t) { return t.loop ?? t.loop_gap_m < 300; }
 function matches(t, except) {
-  return FILTERS.every(g => g.id === except || !chosen[g.id] || (g.needsDrive && !drive) || g.options.find(o => o.id === chosen[g.id]).test(t));
+  return searchHit(t) && FILTERS.every(g => g.id === except || !chosen[g.id] || (g.needsDrive && !drive) || g.options.find(o => o.id === chosen[g.id]).test(t));
 }
 
 // "5–10" inside Hebrew text: keep the range reading left to right
@@ -941,8 +962,116 @@ const ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 let openGroup = null;
 
+// ---- Free-text search: filters the list as you type and suggests trails by name ----
+// Hebrew is matched loosely: no niqqud, no quote marks or hyphens, final letters folded (ם→מ ...).
+const norm = str => (str || "").toLowerCase().normalize("NFD").replace(/[\u0591-\u05C7\u0300-\u036f]/g, "")
+  .replace(/[״׳"'`־\-–.,()]/g, " ").replace(/[ךםןףץ]/g, c => "כמנפצ"["ךםןףץ".indexOf(c)]).replace(/\s+/g, " ").trim();
+const regionName = id => (REGIONS.find(r => r.id === id) || {}).name || "";
+const HAY = new Map(TRAILS.map(t => [t.id, norm([t.name, regionName(t.region), t.blurb,
+  isBike(t) ? "סינגל אופניים אופני שטח רכיבה" : "מסלול הליכה טיול", ...(t.segments || []).map(x => x.name)].join(" "))]));
+let query = "", queryTokens = [];
+function searchHit(t) { const h = HAY.get(t.id) || ""; return queryTokens.every(w => h.includes(w)); }
+function setQuery(q) {
+  query = q.trim(); queryTokens = norm(query).split(" ").filter(Boolean);
+  const inp = document.getElementById("q");
+  if (inp && inp.value.trim() !== query) inp.value = q;
+  if (inp) inp.parentNode.querySelector(".sclear").hidden = !inp.value;
+}
+// suggestions: trails and multi-day segments whose name matches, best first
+const ENTRIES = TRAILS.flatMap(t => [
+  { id: t.id, name: t.name, n: norm(t.name), meta: `${isBike(t) ? "סינגל לאופניים" : "מסלול הליכה"} · ${regionName(t.region)} · ${t.distance_km.toFixed(1)} ק״מ` },
+  ...(t.segments || []).map(x => ({ id: x.id, name: x.name, n: norm(x.name), meta: `מקטע ב${t.name}` }))]);
+function suggestions() {
+  if (!queryTokens.length) return [];
+  const scored = [];
+  for (const e of ENTRIES) {
+    let score = 0;
+    for (const w of queryTokens) {
+      const i = e.n.indexOf(w);
+      if (i < 0) { score = -1; break; }
+      score += i === 0 ? 3 : e.n[i - 1] === " " ? 2 : 1;
+    }
+    if (score > 0) scored.push([score, e]);
+  }
+  // no name matched: offer the trails the text search found (by place, region or description)
+  if (!scored.length) for (const t of TRAILS) if (searchHit(t)) scored.push([0, ENTRIES.find(e => e.id === t.id)]);
+  return scored.sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length).slice(0, 8).map(x => x[1]);
+}
+// bold the typed words inside a name (on the original text, so niqqud-free names stay as written)
+function markName(name) {
+  const frag = document.createDocumentFragment();
+  const words = queryTokens.slice().sort((a, b) => b.length - a.length);
+  const n = norm(name);
+  // norm() keeps one character per letter only for plain names; fall back to no marking otherwise
+  if (n.length !== name.length) { frag.append(name); return frag; }
+  const hit = new Array(name.length).fill(false);
+  for (const w of words) { let i = n.indexOf(w); while (i >= 0) { hit.fill(true, i, i + w.length); i = n.indexOf(w, i + 1); } }
+  let i = 0;
+  while (i < name.length) {
+    let j = i; while (j < name.length && hit[j] === hit[i]) j++;
+    frag.append(hit[i] ? el("mark", {}, name.slice(i, j)) : name.slice(i, j));
+    i = j;
+  }
+  return frag;
+}
+function goTo(id) {
+  if (location.hash === "#" + id) openFromHash(); else location.hash = id;
+}
+(function setupSearch() {
+  const box = document.querySelector("#filters .search");
+  box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  const inp = el("input", { id: "q", type: "search", placeholder: "חיפוש מסלול, יישוב או אזור", autocomplete: "off", spellcheck: "false", enterkeyhint: "search",
+    role: "combobox", "aria-label": "חיפוש מסלול", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": "sugg" });
+  const clear = el("button", { type: "button", class: "sclear", "aria-label": "ניקוי החיפוש" }, "×");
+  clear.hidden = true;
+  const list = el("ul", { id: "sugg", class: "sugg", role: "listbox", "aria-label": "הצעות" });
+  list.hidden = true;
+  box.append(inp, clear, list);
+  let items = [], active = -1, timer;
+  const close = () => { list.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); active = -1; };
+  const paint = () => {
+    list.replaceChildren(...items.map((e, i) => {
+      const li = el("li", { id: `sg-${i}`, role: "option", "aria-selected": String(i === active) }, el("span", { class: "sn" }, markName(e.name)), el("span", { class: "sm" }, e.meta));
+      li.addEventListener("mousedown", ev => ev.preventDefault()); // keep focus in the box
+      li.addEventListener("click", () => pick(i));
+      return li;
+    }));
+    const open = items.length > 0 && document.activeElement === inp;
+    list.hidden = !open; inp.setAttribute("aria-expanded", String(open));
+    if (active >= 0) { inp.setAttribute("aria-activedescendant", `sg-${active}`); list.children[active]?.scrollIntoView({ block: "nearest" }); }
+    else inp.removeAttribute("aria-activedescendant");
+  };
+  const refresh = () => { items = suggestions(); active = -1; paint(); };
+  const pick = i => { const e = items[i]; if (!e) return; close(); inp.blur(); update(); goTo(e.id); };
+  inp.addEventListener("input", () => {
+    setQuery(inp.value); refresh();
+    clearTimeout(timer); timer = setTimeout(update, 160);   // re-rendering every card on each key is wasteful
+  });
+  inp.addEventListener("focus", () => { if (query) refresh(); });
+  inp.addEventListener("blur", () => setTimeout(close, 100));
+  inp.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!items.length) return;
+      e.preventDefault();
+      // cycles through the options and back to the typed text (-1)
+      const n = items.length;
+      active = e.key === "ArrowDown" ? (active + 1 >= n ? -1 : active + 1) : (active - 1 < -1 ? n - 1 : active - 1);
+      paint();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      clearTimeout(timer);
+      if (active >= 0) pick(active);
+      else { close(); update(); if (window.matchMedia("(max-width: 860px)").matches) inp.blur(); }
+    } else if (e.key === "Escape") {
+      if (!list.hidden) close();
+      else if (inp.value) { setQuery(""); update(); }
+    }
+  });
+  clear.addEventListener("click", () => { setQuery(""); items = []; close(); update(); inp.focus(); });
+})();
+
 function renderFilters() {
-  const box = document.getElementById("filters");
+  const box = document.getElementById("fslot");
   const bar = el("div", { class: "fbar", role: "group", "aria-label": "סינון מסלולים" });
   // the buttons sit in their own row: on phones it scrolls sideways (keep its position across re-renders)
   const row = el("div", { class: "frow" });
@@ -996,9 +1125,9 @@ function renderFilters() {
   row.append(el("span", { class: "fsep", "aria-hidden": "true" }), near);
   const shown = TRAILS.filter(t => matches(t)).length;
   const meta = el("div", { class: "fmeta" }, el("span", { "aria-live": "polite" }, shown === TRAILS.length ? `${TRAILS.length} מסלולים` : `${shown} מתוך ${TRAILS.length}`));
-  if (Object.values(chosen).some(Boolean)) {
+  if (Object.values(chosen).some(Boolean) || query) {
     const reset = el("button", { type: "button" }, "ניקוי");
-    reset.addEventListener("click", () => { for (const k in chosen) chosen[k] = null; openGroup = null; update(); });
+    reset.addEventListener("click", () => { for (const k in chosen) chosen[k] = null; openGroup = null; setQuery(""); update(); });
     meta.append(reset);
   }
   bar.append(row, meta);
@@ -1105,7 +1234,7 @@ function render() {
     for (const t of trails) sec.append(trailCard(t));
     main.append(sec);
   }
-  if (!main.children.length) main.append(el("p", { class: "empty" }, "אין מסלולים שמתאימים לסינון הזה."));
+  if (!main.children.length) main.append(el("p", { class: "empty" }, query ? `לא נמצאו מסלולים עבור „${query}״.` : "אין מסלולים שמתאימים לסינון הזה."));
 }
 update();
 openFromHash();

@@ -135,6 +135,24 @@ span.ri { color: var(--muted); }
 /* filters: a plain strip pinned under the top edge; buttons stay quiet until a filter is set */
 .filters { position: sticky; top: 0; z-index: 5; margin: -.6rem 0 1.75rem; padding: .6rem 0; background: var(--ground); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
 .filters.stuck { border-bottom-color: var(--line); }
+.filters { display: flex; flex-direction: column; gap: .5rem; }
+#fslot { min-width: 0; }
+/* free-text search with suggestions (a combobox) */
+.search { position: relative; width: min(100%, 24rem); }
+.search input { font: inherit; font-size: .95rem; width: 100%; box-sizing: border-box; padding: .5rem 2.2rem .5rem 2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); }
+.search input:focus { outline: 2px solid color-mix(in srgb, var(--pine) 45%, transparent); outline-offset: 1px; border-color: var(--pine); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search > svg { position: absolute; inset-inline-start: .75rem; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.search .sclear { position: absolute; inset-inline-end: .35rem; top: 50%; translate: 0 -50%; width: 1.6rem; height: 1.6rem; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.search .sclear:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+.search .sclear[hidden] { display: none; }
+.sugg { position: absolute; top: calc(100% + .35rem); inset-inline: 0; min-width: 16rem; margin: 0; padding: .3rem; list-style: none; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px -16px rgb(0 0 0 / .35); z-index: 6; max-height: min(24rem, 60vh); overflow-y: auto; }
+.sugg[hidden] { display: none; }
+.sugg li { display: grid; gap: .05rem; padding: .45rem .7rem; border-radius: 8px; cursor: pointer; }
+.sugg li[aria-selected="true"], .sugg li:hover { background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.sugg .sn { font-weight: 600; }
+.sugg .sn mark { background: none; color: var(--pine); font-weight: 800; }
+.sugg .sm { font-size: .8rem; color: var(--muted); }
 .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
 .fpick { position: relative; }
 .frow { display: contents; }
@@ -271,6 +289,9 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   .regions li::before { display: none; }
   .regions .ri { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
   /* phones: count line on top, then one row of pills that scrolls sideways */
+  .search { width: 100%; }
+  .search input { font-size: 1rem; }
+  .sugg { min-width: 0; }
   .fbar { position: relative; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .4rem; }
   .frow { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-block: 2px; }
   /* fade over the row's far end so it's clear it scrolls (an overlay, not a mask: a mask would hide the menus) */

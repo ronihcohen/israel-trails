@@ -350,8 +350,6 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 #view3d .v3-progress[hidden], #view3d .v3-msg[hidden] { display: none; }
 #view3d .v3-msg { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.05rem; pointer-events: none; }
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
 </head>
 <body>
 <div class="page" lang="he">
@@ -403,8 +401,6 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   </div></footer>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
 <script>
 const TRAILS = /*__TRAILS__*/[];
 
@@ -429,18 +425,35 @@ function el(tag, attrs = {}, ...kids) {
 const SVGNS = "http://www.w3.org/2000/svg";
 function s(tag, attrs = {}) { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; }
 
+// Drawing every card's map and elevation profile up front kept a phone busy for a second or more
+// (and again on every filter change). The <svg>s are created empty, with their viewBox, so the
+// layout is final at once; their contents are drawn when the card comes near the screen.
+let drawQueue = null;              // set while trailCard() builds a card
+const drawLater = new WeakMap();
+const drawObserver = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) drawNow(e.target); },
+  { rootMargin: "1200px 0px" });
+function drawNow(card) {
+  const fns = drawLater.get(card);
+  if (!fns) return;
+  drawLater.delete(card); drawObserver.unobserve(card);
+  for (const f of fns) f();
+}
+function later(fn) { drawQueue ? drawQueue.push(fn) : fn(); }
+
 function routeMap(t) {
   const { size, path, start, end } = t.svg;
   const svg = s("svg", { viewBox: `0 0 ${size} ${size}`, role: "img", "aria-label": `מפת המסלול ${t.name}` });
   // map grid: 100 m on short routes, coarser on long ones so lines stay sparse
   const step = size < 2500 ? 100 : size < 6000 ? 500 : 1000;
+  const fmt = m => m >= 1000 ? `${m / 1000} ק״מ` : `${m} מ׳`;
+  later(() => {
   for (let v = step; v < size; v += step) {
     svg.append(s("line", { x1: v, y1: 0, x2: v, y2: size, stroke: "var(--grid)", "stroke-width": size / 400 }));
     svg.append(s("line", { x1: 0, y1: v, x2: size, y2: v, stroke: "var(--grid)", "stroke-width": size / 400 }));
   }
   const w = size / 115;
   svg.append(s("path", { d: path, fill: "none", stroke: "var(--halo)", "stroke-width": w * 2.6, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-  svg.append(s("path", { d: path, fill: "none", stroke: "var(--blaze)", "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  svg.append(s("path", { d: path, class: "route", fill: "none", stroke: "var(--blaze)", "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round" }));
   // end (hollow) then start (filled) so start sits on top
   svg.append(s("circle", { cx: end[0], cy: end[1], r: w * 1.6, fill: "var(--sheet)", stroke: "var(--ink)", "stroke-width": w * .6 }));
   svg.append(s("circle", { cx: start[0], cy: start[1], r: w * 2, fill: "var(--pine)", stroke: "var(--halo)", "stroke-width": w * .6 }));
@@ -458,13 +471,13 @@ function routeMap(t) {
   svg.append(na);
   // scale bar (bottom-left, in the band build.py keeps clear of the route): two grid squares, or one if that's too long
   const x0 = size * .06, y0 = size * .95, len = step * 2 <= size * .45 ? step * 2 : step;
-  const fmt = m => m >= 1000 ? `${m / 1000} ק״מ` : `${m} מ׳`;
   svg.append(s("rect", { x: x0, y: y0 - u * .35, width: len / 2, height: u * .35, fill: "var(--ink)" }));
   svg.append(s("rect", { x: x0 + len / 2, y: y0 - u * .35, width: len / 2, height: u * .35, fill: "var(--sheet)", stroke: "var(--ink)", "stroke-width": u * .08 }));
   for (const [x, txt] of [[x0, "0"], [x0 + len, fmt(len)]]) {
     const tx = s("text", { x, y: y0 - u * .8, "text-anchor": "middle", fill: "var(--muted)", "font-size": u * 1.05, "font-family": "IBM Plex Mono, Assistant, monospace" });
     tx.textContent = txt; svg.append(tx);
   }
+  });
   const fig = el("figure", { class: "map" });
   fig.style.margin = "0";
   fig.append(svg, el("figcaption", {}, `רשת ${fmt(step)}`));
@@ -700,6 +713,7 @@ function elevationProfile(t, mapFig) {
   const xs = niceStep(total, narrow ? 4 : 6, [.5, 1, 2, 5, 10, 20]);
   const X = d => L + d / total * iw, Y = e => T + (y1 - e) / (y1 - y0) * ih;
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "profile-svg", role: "img", dir: "ltr", "aria-label": `גרף גובה: בין ${lo} ל-${hi} מ׳ לאורך ${total.toFixed(1)} ק״מ` });
+  later(() => {
   const gid = `pg-${t.id}`;
   const grad = s("linearGradient", { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 });
   grad.append(s("stop", { offset: "0", style: "stop-color: var(--pine); stop-opacity: .32" }), s("stop", { offset: "1", style: "stop-color: var(--pine); stop-opacity: .04" }));
@@ -730,6 +744,7 @@ function elevationProfile(t, mapFig) {
   const msvg = mapFig.querySelector("svg"), msize = t.svg.size;
   const mdot = s("circle", { r: msize / 70, class: "mdot", visibility: "hidden", "stroke-width": msize / 260 });
   msvg.append(mdot);
+  let route = null, routeLen = null;
   const hit = s("rect", { x: L, y: T, width: iw, height: ih, fill: "transparent" });
   svg.append(hit);
   const show = ev => {
@@ -746,12 +761,18 @@ function elevationProfile(t, mapFig) {
     tip.setAttribute("x", tx); tip.setAttribute("y", T + 15);
     tipBg.setAttribute("x", tx - tw / 2); tipBg.setAttribute("y", T); tipBg.setAttribute("width", tw);
     cur.setAttribute("visibility", "visible");
-    mdot.setAttribute("cx", p.x[i]); mdot.setAttribute("cy", p.y[i]); mdot.setAttribute("visibility", "visible");
+    // the samples are evenly spaced along the track, so sample i sits at the same fraction of the drawn route
+    try {
+      route ??= msvg.querySelector("path.route"); routeLen ??= route.getTotalLength();
+      const pt = route.getPointAtLength(routeLen * p.d[i] / total);
+      mdot.setAttribute("cx", pt.x); mdot.setAttribute("cy", pt.y); mdot.setAttribute("visibility", "visible");
+    } catch {}
   };
   const hide = () => { cur.setAttribute("visibility", "hidden"); mdot.setAttribute("visibility", "hidden"); };
   hit.addEventListener("pointermove", show);
   hit.addEventListener("pointerdown", show);
   hit.addEventListener("pointerleave", hide);
+  });
 
   const fig = el("figure", { class: "profile" });
   fig.append(el("figcaption", {}, el("span", { class: "ph" }, "גובה לאורך המסלול"), el("span", { class: "num" }, `${lo}–${hi} מ׳`)), svg);
@@ -846,6 +867,13 @@ function trailFacts(t, heading = "h3") {
 }
 
 function trailCard(t) {
+  drawQueue = [];
+  let card;
+  try { card = buildCard(t); drawLater.set(card, drawQueue); } finally { drawQueue = null; }
+  drawObserver.observe(card);
+  return card;
+}
+function buildCard(t) {
   const card = el("article", { class: "trail", id: t.id });
   const map = routeMap(t);
   map.append(view3dButton(t));
@@ -1171,15 +1199,30 @@ new IntersectionObserver(([e]) => document.getElementById("filters").classList.t
   .observe(document.getElementById("filters-sentinel"));
 
 // Overview map (Leaflet + MarkerCluster). If the CDN is unreachable the page works without it.
-let trailsMap = null, cluster = null, mapOpen = false;
+let trailsMap = null, cluster = null, mapOpen = false, leafletReady = null;
+// Leaflet's files load only when the map is first opened: the home page doesn't need them to show
+const LEAFLET = { css: [["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"], ["https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css", "sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV"]], js: [["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"], ["https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js", "sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"]] };
+function loadLeaflet() {
+  const tag = (name, attrs) => new Promise((ok, fail) => {
+    const n = el(name, { ...attrs, crossorigin: "anonymous" });
+    n.onload = ok; n.onerror = fail;
+    document.head.append(n);
+  });
+  return leafletReady ??= Promise.all(LEAFLET.css.map(([href, integrity]) => tag("link", { rel: "stylesheet", href, integrity })))
+    .then(async () => { for (const [src, integrity] of LEAFLET.js) await tag("script", { src, integrity }); })
+    .catch(() => { leafletReady = null; });  // the CDN is unreachable: the page works without the map
+}
 function toggleMap() {
   mapOpen = !mapOpen;
   const box = document.getElementById("overview");
   box.hidden = !mapOpen;
   if (mapOpen) {
-    if (!trailsMap) initMap(); // Leaflet and tiles load only when the map is first opened
-    trailsMap?.invalidateSize();
-    updateMap();
+    loadLeaflet().then(() => {
+      if (!mapOpen) return;
+      if (!trailsMap) initMap();
+      trailsMap?.invalidateSize();
+      updateMap();
+    });
     // opened from the pinned bar further down: bring the map into view
     if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }

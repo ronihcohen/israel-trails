@@ -1,0 +1,138 @@
+# שבילי הארץ (israel-trails.com)
+
+> Marked hiking trails and mountain-bike singletrack loops in Israel, in Hebrew. Each trail page has a map, distance, walking time, climb, an elevation profile and a GPX file. Routes come from OpenStreetMap (ODbL) and were checked against maps before publishing; see the about page.
+
+- [About and how trails were checked](https://israel-trails.com/about/)
+
+## גליל עליון וגולן
+- [נחל יהודיה: השביל האדום](https://israel-trails.com/trails/nahal-yehudiya-upper/): 1.8 km, hike, one-way
+- [נחל זויתן תחתון](https://israel-trails.com/trails/nahal-zavitan-lower/): 1.1 km, hike, one-way
+- [נחל ראש פינה](https://israel-trails.com/trails/nahal-rosh-pina/): 2.6 km, hike, one-way
+- [שביל הפסגה בהר מירון](https://israel-trails.com/trails/meron-summit/): 2.4 km, hike, loop
+- [נחל כזיב](https://israel-trails.com/trails/nahal-kziv/): 11.1 km, hike, one-way
+- [מפל זויתן](https://israel-trails.com/trails/zavitan-falls/): 3.6 km, hike, one-way
+- [שביל הדולמנים בגמלא](https://israel-trails.com/trails/dolmen-trail-gamla/): 1.8 km, hike, one-way
+- [נחל זאכי](https://israel-trails.com/trails/nahal-zaki/): 2.9 km, hike, one-way
+- [גובתה](https://israel-trails.com/trails/gubta/): 5.7 km, hike, one-way
+- [חזורי](https://israel-trails.com/trails/hazuri/): 1.7 km, hike, one-way
+- [מתל דן לנחל שניר](https://israel-trails.com/trails/tel-dan-nahal-snir/): 4.8 km, hike, one-way
+- [מקצרין דרך הזויתן לחניון יהודיה](https://israel-trails.com/trails/katzrin-zavitan-yehudiya/): 5.1 km, hike, one-way
+- [מחניון דליות לגמלא](https://israel-trails.com/trails/dalyot-gamla/): 3.8 km, hike, one-way
+- [סינגל מרום גולן](https://israel-trails.com/trails/single-merom-golan/): 5.6 km, MTB singletrack, loop
+- [סינגל פארק הירדן](https://israel-trails.com/trails/single-jordan-park/): 7.0 km, MTB singletrack, loop
+
+## גליל תחתון ועמקים
+- [נחל תבור: קניון הבזלת](https://israel-trails.com/trails/nahal-tavor-basalt-canyon/): 3.7 km, hike, one-way
+- [מצוק רמות נפתלי](https://israel-trails.com/trails/ramot-naftali-cliff/): 4.7 km, hike, one-way
+- [נחל יצהר](https://israel-trails.com/trails/nahal-yitzhar/): 4.3 km, hike, one-way
+- [שביל הפסגה בהר תבור](https://israel-trails.com/trails/tavor-summit-trail/): 1.9 km, hike, loop
+- [שביל החורש](https://israel-trails.com/trails/shvil-hahoresh/): 2.7 km, hike, one-way
+- [ממעיליא לעין טמיר](https://israel-trails.com/trails/miilya-ein-tamir/): 1.7 km, hike, one-way
+- [גבעת חלב](https://israel-trails.com/trails/givat-halav/): 2.7 km, hike, one-way
+- [מכורזים לכפר נחום](https://israel-trails.com/trails/korazim-capernaum/): 3.8 km, hike, one-way
+- [מבית הכנסת לעין ארבל](https://israel-trails.com/trails/arbel-synagogue-spring/): 2.3 km, hike, one-way
+- [שביל אוהד, סובב נופית](https://israel-trails.com/trails/nofit-ohad-loop/): 2.4 km, hike, loop
+- [מתל שמרון לאבן השבת](https://israel-trails.com/trails/tel-shimron-even-hashabat/): 2.8 km, hike, one-way
+- [חוות תמרת](https://israel-trails.com/trails/havat-tamra/): 2.8 km, hike, one-way
+- [יער בלפור](https://israel-trails.com/trails/balfour-forest/): 1.8 km, hike, one-way
+- [ואדי אל ג׳ורם](https://israel-trails.com/trails/wadi-el-jurm/): 3.2 km, hike, one-way
+- [סינגל הר חזון](https://israel-trails.com/trails/single-har-hazon/): 28.7 km, MTB singletrack, loop
+- [סינגל יער אחיהוד](https://israel-trails.com/trails/single-ahihud-forest/): 21.4 km, MTB singletrack, loop
+- [סובב צורית גילון](https://israel-trails.com/trails/single-tzurit-gilon/): 11.8 km, MTB singletrack, loop
+- [סינגל יער לביא](https://israel-trails.com/trails/single-lavi-forest/): 8.2 km, MTB singletrack, loop
+- [סינגל הושעיה](https://israel-trails.com/trails/single-hoshaya/): 8.6 km, MTB singletrack, loop
+- [סינגל ריש לקיש](https://israel-trails.com/trails/single-rish-lakish/): 19.4 km, MTB singletrack, loop
+- [סינגל הסוללים](https://israel-trails.com/trails/single-hasolelim/): 5.7 km, MTB singletrack, loop
+- [סינגל בית קשת](https://israel-trails.com/trails/single-beit-keshet/): 20.1 km, MTB singletrack, loop
+- [סינגל גבעת אלה](https://israel-trails.com/trails/single-givat-ela/): 7.0 km, MTB singletrack, loop
+- [סינגל תמרת](https://israel-trails.com/trails/single-timrat/): 12.3 km, MTB singletrack, loop
+- [סינגל כפר החורש](https://israel-trails.com/trails/single-kfar-hahoresh/): 9.7 km, MTB singletrack, loop
+
+## כרמל וחוף
+- [שביל מגידו](https://israel-trails.com/trails/megiddo-trail/): 72.5 km, hike, loop
+- [שוויצריה הקטנה](https://israel-trails.com/trails/little-switzerland/): 2.8 km, hike, one-way
+- [מערת אצבע](https://israel-trails.com/trails/etzba-cave/): 1.8 km, hike, one-way
+- [נוף הכרמל](https://israel-trails.com/trails/nof-hacarmel/): 7.3 km, hike, one-way
+- [חוף דור הבונים](https://israel-trails.com/trails/dor-habonim-beach/): 4.3 km, hike, one-way
+- [שביל המצוק ברמת הנדיב](https://israel-trails.com/trails/single-hamatzok-ramat-hanadiv/): 9.9 km, MTB singletrack, loop
+- [סינגל עירון, הטבעת הכחולה](https://israel-trails.com/trails/single-iron-blue/): 21.3 km, MTB singletrack, loop
+
+## שרון ומרכז
+- [נחל פולג](https://israel-trails.com/trails/nahal-poleg/): 5.9 km, hike, one-way
+- [סינגל הרצל](https://israel-trails.com/trails/single-herzl/): 10.3 km, MTB singletrack, loop
+
+## הרי ירושלים
+- [ממערת בני ברית לנחל כרמילה](https://israel-trails.com/trails/bnei-brit-karmila/): 5.6 km, hike, loop
+- [נחל דולב](https://israel-trails.com/trails/nahal-dolev/): 5.2 km, hike, one-way
+- [נחל כסלון](https://israel-trails.com/trails/nahal-kislon/): 13.2 km, hike, one-way
+- [סובב הר טייסים](https://israel-trails.com/trails/har-tayasim-loop/): 1.6 km, hike, loop
+- [סובב הר איתן](https://israel-trails.com/trails/har-eitan-loop/): 7.8 km, hike, loop
+- [נחל רפאים התחתון](https://israel-trails.com/trails/nahal-refaim-lower/): 5.7 km, hike, one-way
+- [נחל קטלב](https://israel-trails.com/trails/nahal-katlav/): 2.8 km, hike, one-way
+- [נחל המערה](https://israel-trails.com/trails/nahal-hamaara/): 7.2 km, hike, one-way
+- [דרך דיפנבייקר](https://israel-trails.com/trails/diefenbaker-road/): 9.6 km, hike, one-way
+- [יתלה](https://israel-trails.com/trails/yatla/): 7.0 km, hike, one-way
+- [הר פיתולים](https://israel-trails.com/trails/har-pitulim/): 3.5 km, hike, one-way
+- [מצובה לנחל שורק](https://israel-trails.com/trails/tzuba-nahal-sorek/): 7.1 km, hike, one-way
+- [חורבת עתאב](https://israel-trails.com/trails/hurvat-atab/): 2.3 km, hike, one-way
+- [ממחסיה להר יעלה](https://israel-trails.com/trails/mahsia-yaala/): 5.4 km, hike, one-way
+- [לעין מטע](https://israel-trails.com/trails/to-ein-mata/): 4.6 km, hike, one-way
+- [מעין מטע לשייח׳ אחמד](https://israel-trails.com/trails/ein-mata-sheikh-ahmad/): 4.3 km, hike, one-way
+- [שביל הקיסר החדש](https://israel-trails.com/trails/caesar-new-trail/): 2.2 km, hike, one-way
+- [שביל הבעל](https://israel-trails.com/trails/baal-trail/): 2.2 km, hike, one-way
+- [שביל השומרות](https://israel-trails.com/trails/shomrot-trail/): 1.5 km, hike, one-way
+- [שביל המעיינות](https://israel-trails.com/trails/springs-trail-sataf/): 2.9 km, hike, one-way
+- [מחרבת סעדים לעין תמר](https://israel-trails.com/trails/hirbet-saadim-ein-tamar/): 1.9 km, hike, one-way
+- [שביל הארז](https://israel-trails.com/trails/cedar-trail/): 4.0 km, hike, loop
+- [שביל עין רפה](https://israel-trails.com/trails/single-ein-rafa/): 14.2 km, MTB singletrack, loop
+
+## שפלת יהודה
+- [פארק בריטניה: מסלול הבורות והבארות](https://israel-trails.com/trails/britannia-pits-wells/): 3.7 km, hike, loop
+- [הר שוכה ותל שוכה](https://israel-trails.com/trails/sokho-hill-tel-sokho/): 5.4 km, hike, loop
+- [חירבת קיאפה](https://israel-trails.com/trails/khirbet-qeiyafa/): 4.1 km, hike, loop
+- [תל נגילה](https://israel-trails.com/trails/tel-nagila/): 3.8 km, hike, loop
+- [מצפה משואה](https://israel-trails.com/trails/mitzpe-masua/): 1.5 km, hike, one-way
+- [מחורבת מדרס למצפה משואה](https://israel-trails.com/trails/hurvat-madras-mitzpe-masua/): 3.9 km, hike, one-way
+- [סינגל חרובית](https://israel-trails.com/trails/single-haruvit/): 12.6 km, MTB singletrack, loop
+- [סינגל זכריה](https://israel-trails.com/trails/single-zecharia/): 14.0 km, MTB singletrack, loop
+- [סינגל עינב](https://israel-trails.com/trails/single-einav/): 8.4 km, MTB singletrack, loop
+- [סינגל משואה](https://israel-trails.com/trails/single-masua/): 12.9 km, MTB singletrack, loop
+
+## מדבר יהודה וים המלח
+- [נחל צאלים עליון](https://israel-trails.com/trails/nahal-tzeelim-upper/): 12.9 km, hike, one-way
+- [נחל קינה](https://israel-trails.com/trails/nahal-kina/): 7.3 km, hike, one-way
+- [נחל כידוד העליון](https://israel-trails.com/trails/nahal-kidod-upper/): 4.2 km, hike, one-way
+- [נחל יעלים](https://israel-trails.com/trails/nahal-yaalim-loop/): 4.5 km, hike, loop
+- [נחל טביה](https://israel-trails.com/trails/nahal-tavya/): 4.5 km, hike, one-way
+- [נחל פרצים העליון](https://israel-trails.com/trails/nahal-peratzim-upper/): 10.6 km, hike, one-way
+- [מצפור הר צבאים](https://israel-trails.com/trails/har-tzvaim-lookout/): 1.7 km, hike, one-way
+- [נחל צפית העליון](https://israel-trails.com/trails/nahal-tzafit-upper/): 4.7 km, hike, one-way
+- [נחל צפית התיכון](https://israel-trails.com/trails/nahal-tzafit-middle/): 7.6 km, hike, one-way
+
+## נגב
+- [רמת סהרונים](https://israel-trails.com/trails/ramat-saharonim/): 2.3 km, hike, one-way
+- [נחל גוב](https://israel-trails.com/trails/nahal-gov/): 4.0 km, hike, one-way
+- [נחל שועלים](https://israel-trails.com/trails/nahal-shualim/): 11.7 km, hike, one-way
+- [סובב בורות לוץ](https://israel-trails.com/trails/borot-lotz/): 3.9 km, hike, loop
+- [הר להבים](https://israel-trails.com/trails/har-lehavim/): 7.1 km, hike, one-way
+- [נחל צרור](https://israel-trails.com/trails/nahal-tzror/): 5.5 km, hike, one-way
+- [נחל קרקש](https://israel-trails.com/trails/nahal-karkash/): 1.4 km, hike, one-way
+- [בורות רמליה](https://israel-trails.com/trails/borot-ramliya/): 4.2 km, hike, one-way
+- [נחל אפור](https://israel-trails.com/trails/nahal-afor/): 4.8 km, hike, one-way
+- [קניון מסור](https://israel-trails.com/trails/masor-canyon/): 2.0 km, hike, one-way
+- [מעלה צפיר](https://israel-trails.com/trails/maale-tzafir/): 3.8 km, hike, one-way
+- [נחל אביה](https://israel-trails.com/trails/nahal-aviya/): 5.7 km, hike, one-way
+- [נחל נוקד](https://israel-trails.com/trails/nahal-nokded/): 4.6 km, hike, one-way
+- [חוד עקב](https://israel-trails.com/trails/hod-akev/): 4.4 km, hike, one-way
+- [הר ארדון](https://israel-trails.com/trails/har-ardon/): 8.0 km, hike, one-way
+- [נחל ארדון](https://israel-trails.com/trails/nahal-ardon/): 4.7 km, hike, one-way
+- [סינגל גרר](https://israel-trails.com/trails/single-gerar/): 7.6 km, MTB singletrack, loop
+- [טבעת שפת מדבר](https://israel-trails.com/trails/single-desert-edge-ring/): 17.4 km, MTB singletrack, loop
+
+## הרי אילת
+- [נחל סעיפים](https://israel-trails.com/trails/nahal-seifim/): 1.9 km, hike, one-way
+- [נחל קטורה](https://israel-trails.com/trails/nahal-ketura/): 3.0 km, hike, one-way
+- [נחל צפונות](https://israel-trails.com/trails/nahal-tzfunot/): 8.3 km, hike, one-way
+- [חולות כסוי](https://israel-trails.com/trails/kasuy-dunes/): 4.4 km, hike, one-way
+- [סכין יותם](https://israel-trails.com/trails/sakin-yotam/): 3.7 km, hike, one-way
+- [סינגל הנחושת](https://israel-trails.com/trails/single-copper-timna/): 13.0 km, MTB singletrack, loop

@@ -5,7 +5,8 @@ The pages reuse the home page's stylesheet (copied from template.html) and its c
 names, so a trail page looks like the trail's card. The interactive parts (elevation
 hover, 3D, the overview map) stay on the home page, which each trail page links to.
 """
-import json, re
+import hashlib, json, math, re
+from datetime import date
 from html import escape
 
 SITE = "https://israel-trails.com"
@@ -81,7 +82,12 @@ def ld(obj):
             + json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c") + "</script>")
 
 
-def head(title, desc, url, css, extra="", og_type="website"):
+def og_image(t, root):
+    """The trail's own share image (og/<id>.png, from tools/make_trail_og.py) if it exists, else the site's."""
+    return f"{SITE}/og/{t['id']}.png" if (root / "og" / f"{t['id']}.png").exists() else OG_IMAGE
+
+
+def head(title, desc, url, css, extra="", og_type="website", image=OG_IMAGE, image_alt=SITE_NAME):
     e = escape
     return f"""<!doctype html>
 <html lang="he" dir="rtl">
@@ -97,9 +103,10 @@ def head(title, desc, url, css, extra="", og_type="website"):
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image" content="{image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(image_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -218,13 +225,97 @@ def description(t, region):
     return text if len(text) <= 160 else text[:157].rsplit(" ", 1)[0] + "…"
 
 
-def trail_page(t, region, siblings, css, template):
+def km_between(a, b):
+    """Great-circle distance in km between two [lat, lon] points."""
+    la1, lo1, la2, lo2 = map(math.radians, (*a, *b))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def climb_descent(t):
+    """Total climb and descent in metres: the recorded figures if any, else from the terrain-model
+    profile (5 m hysteresis, as in build.py, so DEM jitter isn't counted)."""
+    if t.get("ascent_m") is not None:
+        return t["ascent_m"], t.get("descent_m")
+    p = t.get("profile")
+    if not p: return None, None
+    def total(es):
+        c, ref = 0, es[0]
+        for e in es:
+            if e - ref >= 5: c += e - ref; ref = e
+            elif e < ref: ref = e
+        return round(c / 10) * 10
+    return total(p["e"]), total([-e for e in p["e"]])
+
+
+def elev(m):
+    return f"{m:,} מ׳ מעל פני הים" if m >= 0 else f"{-m:,} מ׳ מתחת לפני הים"
+
+
+def about_route(t, region):
+    """'על המסלול': plain facts read off the route and the terrain model. Nothing here is a judgement
+    (difficulty, water, season); those aren't ours to state (see AGENTS.md, content rules)."""
+    loop, bike = is_loop(t), is_bike(t)
+    up, down = climb_descent(t)
+    p = t.get("profile")
+    out = []; paras = [out]
+    if bike:
+        s = f"{t['name']} הוא סינגל {'מעגלי' if loop else 'קווי'} לאופני שטח באורך {t['distance_km']:.1f} ק״מ ב{region['name']}."
+        if loop: s += " הסיבוב מתחיל ומסתיים באותה נקודה."
+        out.append(s)
+    else:
+        kind = "מעגלי" if loop else "קווי"
+        s = f"{t['name']} הוא מסלול הליכה {kind} באורך {t['distance_km']:.1f} ק״מ ב{region['name']}"
+        s += f", מסומן בסימון שבילים {MARKING[t['marking']][1]}." if t.get("marking") in MARKING else "."
+        if t.get("segments"):
+            s += f" זה מסלול של כמה ימים ({t['walk_time']}), מחולק ל-{len(t['segments'])} מקטעים" + (
+                 ", ומסתיים בנקודת ההתחלה." if loop else ".")
+        elif loop:
+            s += " המסלול מתחיל ומסתיים באותה נקודה, כך שאין צורך להחזיר רכב."
+        elif t.get("osm_relation"):
+            gap = t["loop_gap_m"] / 1000
+            s += (f" נקודת הסיום נמצאת {'כ-' + format(gap, '.1f') + ' ק״מ' if gap >= 1 else 'כ-' + str(round(gap * 10) * 100) + ' מ׳'}"
+                  " בקו אוויר מנקודת ההתחלה, ולכן כדאי לתכנן איסוף או חזרה באותה דרך."
+                  f" זמן ההליכה המשוער, {t['walk_time']}, הוא לכיוון אחד בלבד.")
+        out.append(s)
+    out = []; paras.append(out)
+    if p:
+        lo, hi, e0, e1 = min(p["e"]), max(p["e"]), p["e"][0], p["e"][-1]
+        s = (f"לאורך המסלול הגובה נע בין {lo:,} ל-{elev(hi)}." if lo >= 0 else
+             f"לאורך המסלול הגובה נע בין {-lo:,} ל-{-hi:,} מ׳ מתחת לפני הים." if hi < 0 else
+             f"לאורך המסלול הגובה נע בין {elev(lo)} ל-{elev(hi)}.")
+        if not loop and abs(e1 - e0) >= 50:
+            s += f" נקודת הסיום {'נמוכה' if e1 < e0 else 'גבוהה'} מנקודת ההתחלה בכ-{abs(e1 - e0):,} מ׳."
+        out.append(s)
+    if up is not None:
+        amount = lambda m, word: f"כמעט אין {word}" if m < 10 else f"ה{word} המצטברת היא כ-{m:,} מ׳"
+        s = amount(up, "עלייה") + (f", ו{amount(down, 'ירידה').replace('ה' + 'ירידה', 'הירידה', 1)}." if down is not None else ".")
+        if bike and up >= 10: s += f" בממוצע כ-{round(up / t['distance_km'])} מ׳ עלייה לכל קילומטר."
+        out.append(s)
+    out = []; paras.append(out)
+    if not bike and t.get("walk_hours") and not t.get("segments"):
+        out.append("זמן ההליכה הוא הערכה לפי המרחק בלבד, בקצב של כ-"
+                   + ("2.5 קמ״ש במדבר" if t["region"] in ("judean", "negev", "eilat") else "3 קמ״ש")
+                   + ", בלי עצירות. עליות תלולות ושטח סלעי יאריכו אותו.")
+    if up is not None or p:
+        out.append("הגבהים מחושבים ממודל קרקע ברזולוציה של כ-90 מ׳, ולכן הם הערכה.")
+    return [" ".join(x) for x in paras if x]
+
+
+def nearest(t, trails, n=6):
+    others = [(km_between(t["start"], o["start"]), o) for o in trails if o["id"] != t["id"]]
+    return sorted(others, key=lambda x: x[0])[:n]
+
+
+def trail_page(t, region, siblings, css, template, trails=(), root=None):
     url = page_url(t)
     lat, lon = t["start"]
     trail_items = [(SITE_NAME, f"{SITE}/"), (region["name"], f"{SITE}/#region-{region['id']}"), (t["name"], None)]
+    image = og_image(t, root) if root else OG_IMAGE
     graph = [
         {"@type": "TouristAttraction", "@id": url + "#trail", "name": t["name"], "description": t["blurb"], "url": url,
          "touristType": "רוכבי אופני שטח" if is_bike(t) else "מטיילים רגליים",
+         "image": image, "hasMap": f"{SITE}/{t['gpx_url']}",
          "geo": {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon},
          "containedInPlace": {"@type": "Place", "name": f"{region['name']}, ישראל"},
          "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#site"}},
@@ -252,14 +343,24 @@ def trail_page(t, region, siblings, css, template):
         rows = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in t["transit"]["items"])
         body.append(f'<section><h2>איך מגיעים בתחבורה ציבורית</h2><dl class="notes">{rows}</dl>'
                     f'<p class="credit">{escape(t["transit"]["checked"])}</p></section>')
+    body.append(f'<section class="prose"><h2>על המסלול</h2>{"".join(f"<p>{escape(x)}</p>" for x in about_route(t, region))}</section>')
     body.append('<section class="notice"><p style="margin:0">לפני היציאה: בדקו שהשביל פתוח ושאין אזהרות באזור, '
                 'הצטיידו במים, ובשטח לכו לפי סימון השבילים. <a href="/about/">איך בדקנו את המסלולים</a></p></section>')
+    near = nearest(t, trails)
+    if near:
+        lis = "".join(f'<li><a href="/trails/{o["id"]}/">{escape(o["name"])}</a><span class="num">{"פחות מ-1" if d < 1 else f"{d:.0f}"} ק״מ מכאן{" · אופניים" if is_bike(o) else ""}</span></li>'
+                      for d, o in near)
+        body.append(f'<section><h2>מסלולים קרובים</h2><ul class="linklist">{lis}</ul>'
+                    '<p class="credit">המרחק הוא בקו אוויר בין נקודות ההתחלה.</p></section>')
+    near_ids = {o["id"] for _, o in near}
+    siblings = [s for s in siblings if s["id"] not in near_ids]
     if siblings:
         lis = "".join(f'<li><a href="/trails/{s["id"]}/">{escape(s["name"])}</a><span class="num">{s["distance_km"]:.1f} ק״מ</span></li>'
                       for s in siblings)
         body.append(f'<section><h2>עוד מסלולים ב{escape(region["name"])}</h2><ul class="linklist">{lis}</ul></section>')
 
-    return (head(title, desc, url, css, ld({"@context": "https://schema.org", "@graph": graph}), "article")
+    return (head(title, desc, url, css, ld({"@context": "https://schema.org", "@graph": graph}), "article",
+                 image, f"מפת המסלול {t['name']}")
             + shell("\n".join(body), template))
 
 
@@ -315,7 +416,7 @@ def write_all(root, trails, template):
         siblings = sorted((s for s in trails if s["region"] == t["region"] and s["id"] != t["id"]), key=is_bike)
         d = root / "trails" / t["id"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(trail_page(t, region, siblings, css, template), encoding="utf-8")
+        (d / "index.html").write_text(trail_page(t, region, siblings, css, template, trails, root), encoding="utf-8")
     # drop pages of trails that were removed
     for d in (root / "trails").iterdir():
         if d.is_dir() and d.name not in {t["id"] for t in trails}:
@@ -340,10 +441,13 @@ def write_all(root, trails, template):
                 '<p>אולי המסלול הוסר או שהכתובת השתנתה. <a href="/">לכל המסלולים</a></p></div>', template),
         encoding="utf-8")
 
-    urls = [f"{SITE}/", about_url] + [page_url(t) for t in trails]
+    pages = [(f"{SITE}/", root / "index.html"), (about_url, root / "about" / "index.html")] + \
+            [(page_url(t), root / "trails" / t["id"] / "index.html") for t in trails]
+    mods = lastmods(root, pages)
     (root / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{mods[u]}</lastmod></url>\n" for u, _ in pages) + "</urlset>\n", encoding="utf-8")
+    (root / "llms.txt").write_text(llms_txt(trails, regs), encoding="utf-8")
     (root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     return len(trails)
 
@@ -367,3 +471,37 @@ def home_extras(trails, template):
     directory = (f'<nav class="directory" aria-labelledby="dir-h"><div class="wrap"><h2 id="dir-h">כל המסלולים</h2>'
                  f'<div class="dir-cols">{"".join(groups)}</div></div></nav>')
     return ld({"@context": "https://schema.org", "@graph": graph}), directory
+
+
+def lastmods(root, pages):
+    """<lastmod> per URL: the date the page's content last changed. sitemap-dates.json keeps a hash
+    of each page and the date it was first seen; a page whose hash changes gets today's date."""
+    state_file = root / "sitemap-dates.json"
+    state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
+    today, out = date.today().isoformat(), {}
+    for url, path in pages:
+        h = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        old = state.get(url)
+        out[url] = old[1] if old and old[0] == h else today
+        state[url] = [h, out[url]]
+    state = {u: state[u] for u, _ in pages}
+    state_file.write_text(json.dumps(state, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
+
+def llms_txt(trails, regs):
+    """A plain index of the site for AI tools (llmstxt.org). Optional; search engines ignore it."""
+    lines = [f"# {SITE_NAME} (israel-trails.com)", "",
+             "> Marked hiking trails and mountain-bike singletrack loops in Israel, in Hebrew. Each trail page has "
+             "a map, distance, walking time, climb, an elevation profile and a GPX file. Routes come from "
+             "OpenStreetMap (ODbL) and were checked against maps before publishing; see the about page.", "",
+             f"- [About and how trails were checked]({SITE}/about/)", ""]
+    for r in regs:
+        ts = [t for t in trails if t["region"] == r["id"]]
+        if not ts: continue
+        lines.append(f"## {r['name']}")
+        lines += [f"- [{t['name']}]({page_url(t)}): {t['distance_km']:.1f} km, "
+                  f"{'MTB singletrack' if is_bike(t) else 'hike'}, {'loop' if is_loop(t) else 'one-way'}"
+                  for t in ts]
+        lines.append("")
+    return "\n".join(lines)

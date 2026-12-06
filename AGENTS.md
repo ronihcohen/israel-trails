@@ -3,9 +3,12 @@
 Static site of marked hiking trails and mountain-bike singletracks in Israel, served by GitHub Pages from `main`
 (https://israel-trails.com/; the domain is set by the `CNAME` file, DNS at Spaceship). `./build.py` turns `trails.json`, `template.html`
 and `gpx/*.gpx` into `index.html`, and (via `tools/pages.py`) a static page per trail at
-`trails/<id>/index.html`, `about/index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
+`trails/<id>/index.html`, `about/index.html`, `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`.
 Commit all generated files with your change. `og.png` (the share image) comes from
-`tools/make_og.py`; rerun it only when the hero design changes. Icons: `favicon.svg` is the source; `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` are drawn from it (same shapes); redraw them if it changes.
+`tools/make_og.py`; rerun it only when the hero design changes. Each trail's own share image,
+`og/<id>.png`, comes from `tools/make_trail_og.py` (map + name + numbers); after adding or changing a
+trail run `./build.py`, then `tools/make_trail_og.py` (redraws only what changed), then `./build.py` again
+so the page points at the image. Icons: `favicon.svg` is the source; `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` are drawn from it (same shapes); redraw them if it changes.
 
 **First rule: publish only trails we can stand behind.** A track on this site sends real people
 into the field. If a route can't be verified as a marked, open, walkable path, leave it out.
@@ -168,6 +171,16 @@ EOF
 
 - Each trail page carries its own title, description, canonical URL and JSON-LD
   (`TouristAttraction` + `BreadcrumbList`); the home page has `WebSite` + `ItemList`.
+- Trail pages also get an "על המסלול" section (`about_route()` in `tools/pages.py`) written from the
+  data only: length, loop or one-way and the gap between the ends, marking, elevation range, climb and
+  descent from the terrain model. Keep it to facts the data shows; no difficulty, water or season claims.
+  A "מסלולים קרובים" list links the six nearest trail starts, across regions.
+- `sitemap.xml` has `<lastmod>`: `sitemap-dates.json` keeps a hash of each page and the date it last
+  changed. Commit it with the build.
+- Home page weight: the route paths are relative and simplified to ~1/1000 of the map width, profiles
+  carry elevations only (the hover dot is found along the drawn route), the card maps and profiles are
+  drawn when they come near the screen (`later()`/`drawObserver` in `template.html`), and Leaflet loads
+  when the overview map is first opened. Keep new per-trail data small; the whole list is inline.
 - The about page (`ABOUT` in `tools/pages.py`) explains the verification and the safety notice.
   Keep it true: if the verification process changes, update it.
 - Don't show start coordinates as text; they live only in the Waze link and the JSON-LD.

@@ -154,6 +154,10 @@ EOF
 
 ## Misc
 
+- "קרוב אליי" (driving time per trail) runs only after the visitor presses it. The position is rounded to
+  ~1 km and sent in one table request to the FOSSGIS OSRM server (routing.openstreetmap.de: light use,
+  max 1 request/s, attribution in the footer). Don't add other services that receive the location, and don't store it.
+
 - `GEOFORMATION_LINKS` in `template.html` stays `false` until yoavnegev/geoformation PR #7
   (the `?ll=` URL parameter) is merged.
 - Commit messages: imperative and short. Push to `main`, since GitHub Pages serves it.

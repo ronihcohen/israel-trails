@@ -102,6 +102,10 @@ span.ri { color: var(--muted); }
 .overview { margin-bottom: 1rem; scroll-margin-top: 4.5rem; }
 .overview[hidden] { display: none; }
 .fbtn.fmap svg { opacity: .75; }
+.fbtn.fnear svg { width: 17px; height: 17px; flex: none; }
+.fbtn.fnear:disabled { opacity: .6; cursor: progress; }
+.chip.drive { color: var(--pine); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
+.chip.drive svg { width: 15px; height: 15px; flex: none; }
 /* whole-pixel height: a fractional one puts tiles at half pixels and leaves hairline seams */
 #trails-map { height: 380px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--sheet); isolation: isolate; }
 #trails-map:empty { display: none; }
@@ -242,7 +246,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 .foot-nav a { font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; transition: border-color .12s ease, background-color .12s ease; }
 .foot-nav a:hover { border-color: var(--pine); background: color-mix(in srgb, var(--pine) 10%, transparent); }
 .foot-note { margin: 0; max-width: 48em; line-height: 1.6; }
-.foot-credits { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem 2rem; font-size: .8rem; line-height: 1.5; }
+.foot-credits { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: 1rem 2rem; font-size: .8rem; line-height: 1.5; }
 .foot-credits dt { font-weight: 700; color: var(--ink); margin-bottom: .15rem; }
 .foot-credits dd { margin: 0; }
 .foot-credits [dir="ltr"] { display: block; text-align: right; }
@@ -341,6 +345,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
     <p class="foot-note">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth. לפני היציאה בדקו שהשביל פתוח, ובשטח לכו לפי הסימון.</p>
     <dl class="foot-credits">
       <div><dt>תוואי השבילים</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© תורמי OpenStreetMap</a>, ברישיון ODbL</dd></div>
+      <div><dt>זמני נסיעה</dt><dd><a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener">FOSSGIS OSRM</a>, לפי נתוני OpenStreetMap</dd></div>
       <div><dt>הדמיה בתלת מימד</dt><dd><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a></dd></div>
       <div><dt>נתוני גובה</dt><dd><span dir="ltr" lang="en">Copernicus DEM GLO-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA</span></dd></div>
     </dl>

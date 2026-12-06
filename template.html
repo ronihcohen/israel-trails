@@ -103,6 +103,10 @@ span.ri { color: var(--muted); }
 .overview { margin-bottom: 1rem; scroll-margin-top: 4.5rem; }
 .overview[hidden] { display: none; }
 .fbtn.fmap svg { opacity: .75; }
+.fbtn.fnear svg { width: 17px; height: 17px; flex: none; }
+.fbtn.fnear:disabled { opacity: .6; cursor: progress; }
+.chip.drive { color: var(--pine); border-color: color-mix(in srgb, var(--pine) 45%, var(--line)); }
+.chip.drive svg { width: 15px; height: 15px; flex: none; }
 /* whole-pixel height: a fractional one puts tiles at half pixels and leaves hairline seams */
 #trails-map { height: 380px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--sheet); isolation: isolate; }
 #trails-map:empty { display: none; }
@@ -243,7 +247,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 .foot-nav a { font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; transition: border-color .12s ease, background-color .12s ease; }
 .foot-nav a:hover { border-color: var(--pine); background: color-mix(in srgb, var(--pine) 10%, transparent); }
 .foot-note { margin: 0; max-width: 48em; line-height: 1.6; }
-.foot-credits { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem 2rem; font-size: .8rem; line-height: 1.5; }
+.foot-credits { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: 1rem 2rem; font-size: .8rem; line-height: 1.5; }
 .foot-credits dt { font-weight: 700; color: var(--ink); margin-bottom: .15rem; }
 .foot-credits dd { margin: 0; }
 .foot-credits [dir="ltr"] { display: block; text-align: right; }
@@ -332,6 +336,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
     <p class="foot-note">את קובצי ה-GPX אפשר לפתוח באפליקציות ניווט כמו עמוד ענן, Gaia GPS או Google Earth. לפני היציאה בדקו שהשביל פתוח, ובשטח לכו לפי הסימון.</p>
     <dl class="foot-credits">
       <div><dt>תוואי השבילים</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© תורמי OpenStreetMap</a>, ברישיון ODbL</dd></div>
+      <div><dt>זמני נסיעה</dt><dd><a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener">FOSSGIS OSRM</a>, לפי נתוני OpenStreetMap</dd></div>
       <div><dt>הדמיה בתלת מימד</dt><dd><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a></dd></div>
       <div><dt>נתוני גובה</dt><dd><span dir="ltr" lang="en">Copernicus DEM GLO-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA</span></dd></div>
     </dl>
@@ -686,6 +691,12 @@ function trailFacts(t, heading = "h3") {
   const eyebrow = el("div", { class: "eyebrow" });
   if (t.marking && MARKING[t.marking]) eyebrow.append(el("span", { class: "chip" }, blaze(MARKING[t.marking][0]), `סימון ${MARKING[t.marking][1]}`));
   eyebrow.append(el("span", { class: "chip" }, loop ? "מסלול מעגלי" : "מסלול קווי"));
+  if (drive && drive[t.id]) {
+    const d = drive[t.id], chip = el("span", { class: "chip drive", title: "זמן נסיעה משוער ממך לנקודת ההתחלה" });
+    chip.innerHTML = ICON_CAR;
+    chip.append(`${driveText(d.min)} נסיעה · ${Math.round(d.km)} ק״מ`);
+    eyebrow.append(chip);
+  }
   facts.append(eyebrow);
   if (heading) facts.append(el(heading, {}, el("a", { href: `trails/${t.id}/` }, t.name)));
   facts.append(el("p", { class: "blurb" }, t.blurb));
@@ -776,6 +787,12 @@ function openFromHash() {
 
 // Filters: one choice per group ("הכל" = no filter). A multi-day trail is filtered as a whole.
 const FILTERS = [
+  { id: "drive", label: "נסיעה", needsDrive: true, options: [
+    { id: "d30", label: "עד חצי שעה", test: t => driveOf(t).min <= 30 },
+    { id: "d60", label: "עד שעה", test: t => driveOf(t).min <= 60 },
+    { id: "d90", label: "עד שעה וחצי", test: t => driveOf(t).min <= 90 },
+    { id: "d120", label: "עד שעתיים", test: t => driveOf(t).min <= 120 },
+  ]},
   { id: "dist", label: "מרחק", options: [
     { id: "s", label: "עד 5 ק״מ", test: t => t.distance_km <= 5 },
     { id: "m", label: "5–10 ק״מ", test: t => t.distance_km > 5 && t.distance_km <= 10 },
@@ -794,9 +811,49 @@ const FILTERS = [
   ]},
 ];
 const chosen = {};
+
+// ---- Driving time from the visitor (opt-in) ----
+// Only after the visitor presses the button. The position is rounded to ~1 km and sent once, with every
+// trail's start, to the FOSSGIS OSRM server (one table request); it is not stored or sent anywhere else.
+const ROUTER = "https://routing.openstreetmap.de/routed-car/table/v1/driving/";
+let drive = null;          // { [trail id]: { min, km } }
+let driveState = "off";    // off | locating | ready | denied | error
+let sortBy = "region";     // region | near
+const driveOf = t => (drive && drive[t.id]) || { min: Infinity, km: Infinity };
+function locate() {
+  if (!navigator.geolocation) { driveState = "error"; renderFilters(); return; }
+  driveState = "locating"; renderFilters();
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const me = [pos.coords.longitude, pos.coords.latitude].map(v => v.toFixed(2));
+    try {
+      const pts = [me, ...TRAILS.map(t => [t.start[1], t.start[0]])];
+      const res = await fetch(`${ROUTER}${pts.map(p => p.join(",")).join(";")}?sources=0&annotations=duration,distance`);
+      const j = await res.json();
+      if (j.code !== "Ok") throw new Error(j.code);
+      const got = {};
+      TRAILS.forEach((t, i) => {
+        const sec = j.durations[0][i + 1], m = j.distances[0][i + 1];
+        if (sec != null && m != null) got[t.id] = { min: sec / 60, km: m / 1000 };
+      });
+      if (!Object.keys(got).length) throw new Error("no routes");
+      drive = got; driveState = "ready"; sortBy = "near";
+      try { localStorage.setItem("trails-near", "1"); } catch {}
+    } catch { driveState = "error"; }
+    update();
+  }, err => { driveState = err.code === 1 ? "denied" : "error"; renderFilters(); }, { maximumAge: 600000, timeout: 20000 });
+}
+// "כ-45 דק׳", "כשעה ו-10 דק׳", "כ-3 שעות"
+function driveText(min) {
+  const m = Math.max(5, Math.round(min / 5) * 5), h = Math.floor(m / 60), r = m % 60;
+  if (!h) return `כ-${m} דק׳`;
+  const hs = h === 1 ? "כשעה" : h === 2 ? "כשעתיים" : `כ-${h} שעות`;
+  return r ? `${hs} ו-${r} דק׳` : hs;
+}
+const ICON_CAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg>';
+const ICON_NEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>';
 function isLoop(t) { return t.loop ?? t.loop_gap_m < 300; }
 function matches(t, except) {
-  return FILTERS.every(g => g.id === except || !chosen[g.id] || g.options.find(o => o.id === chosen[g.id]).test(t));
+  return FILTERS.every(g => g.id === except || !chosen[g.id] || (g.needsDrive && !drive) || g.options.find(o => o.id === chosen[g.id]).test(t));
 }
 
 // "5–10" inside Hebrew text: keep the range reading left to right
@@ -809,6 +866,7 @@ function renderFilters() {
   const box = document.getElementById("filters");
   const bar = el("div", { class: "fbar", role: "group", "aria-label": "סינון מסלולים" });
   for (const g of FILTERS) {
+    if (g.needsDrive && !drive) continue;
     const cur = g.options.find(o => o.id === chosen[g.id]);
     const pick = el("div", { class: "fpick" });
     const btn = el("button", { type: "button", class: "fbtn" + (cur ? " on" : ""), "aria-haspopup": "true", "aria-expanded": String(openGroup === g.id), "aria-controls": `fm-${g.id}` },
@@ -837,6 +895,23 @@ function renderFilters() {
   mapBtn.append(el("span", {}, mapOpen ? "הסתרת מפה" : "מפה"));
   mapBtn.addEventListener("click", e => { e.stopPropagation(); toggleMap(); });
   bar.append(el("span", { class: "fsep", "aria-hidden": "true" }), mapBtn);
+  // nearby: first a button that asks for the location, then a sort toggle
+  let near;
+  if (drive) {
+    const on = sortBy === "near";
+    near = el("button", { type: "button", class: "fbtn fnear" + (on ? " on" : ""), "aria-pressed": String(on) });
+    near.insertAdjacentHTML("beforeend", ICON_NEAR);
+    near.append(el("span", {}, on ? "מיון: הכי קרוב" : "מיון: לפי אזור"));
+    near.addEventListener("click", e => { e.stopPropagation(); sortBy = on ? "region" : "near"; update(); document.querySelector(".fnear")?.focus(); });
+  } else {
+    const label = { locating: "מאתר מיקום…", denied: "אין הרשאת מיקום", error: "המיקום לא זמין" }[driveState] || "קרוב אליי";
+    near = el("button", { type: "button", class: "fbtn fnear", title: "זמן נסיעה לכל מסלול. המיקום מעוגל לכקילומטר ונשלח רק לשרת חישוב המסלולים של OpenStreetMap." });
+    if (driveState === "locating") near.disabled = true;
+    near.insertAdjacentHTML("beforeend", ICON_NEAR);
+    near.append(el("span", {}, label));
+    near.addEventListener("click", e => { e.stopPropagation(); locate(); });
+  }
+  bar.append(el("span", { class: "fsep", "aria-hidden": "true" }), near);
   const shown = TRAILS.filter(t => matches(t)).length;
   const meta = el("div", { class: "fmeta" }, el("span", { "aria-live": "polite" }, shown === TRAILS.length ? `${TRAILS.length} מסלולים` : `${shown} מתוך ${TRAILS.length}`));
   if (Object.values(chosen).some(Boolean)) {
@@ -918,14 +993,27 @@ function render() {
   const list = document.getElementById("regions");
   const main = document.getElementById("results");
   list.replaceChildren(); main.replaceChildren();
+  const near = drive && sortBy === "near";
+  if (near) {
+    const trails = TRAILS.filter(t => matches(t)).sort((a, b) => driveOf(a).min - driveOf(b).min);
+    if (trails.length) {
+      const sec = el("section", { class: "region", id: "region-near", "aria-labelledby": "h-near" });
+      sec.append(el("div", { class: "region-head" }, el("h2", { id: "h-near" }, "הכי קרוב אליך"),
+        el("p", {}, "לפי זמן נסיעה משוער ברכב לנקודת ההתחלה. המיקום שלך מעוגל לכקילומטר ולא נשמר.")));
+      for (const t of trails) sec.append(trailCard(t));
+      main.append(sec);
+    }
+  }
   for (const r of REGIONS) {
     const trails = TRAILS.filter(t => t.region === r.id && matches(t));
     const li = el("li", { class: trails.length ? "has" : "" });
     const inner = trails.length ? el("a", { class: "ri", href: `#region-${r.id}` }) : el("span", { class: "ri", title: "עוד אין מסלולים באזור הזה" });
     inner.append(el("span", {}, r.name), el("span", { class: "count" }, String(trails.length)));
+    // in nearest-first mode the regions aren't on the page: go back to them, then follow the link
+    if (near && trails.length) inner.addEventListener("click", () => { sortBy = "region"; update(); });
     li.append(inner);
     list.append(li);
-    if (!trails.length) continue;
+    if (!trails.length || near) continue;
     const sec = el("section", { class: "region", id: `region-${r.id}`, "aria-labelledby": `h-${r.id}` });
     sec.append(el("div", { class: "region-head" }, el("h2", { id: `h-${r.id}` }, r.name), el("p", {}, r.note)));
     for (const t of trails) sec.append(trailCard(t));
@@ -935,6 +1023,10 @@ function render() {
 }
 update();
 openFromHash();
+try {
+  if (localStorage.getItem("trails-near") && navigator.permissions)
+    navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted") locate(); }, () => {});
+} catch {}
 addEventListener("hashchange", openFromHash);
 
 /* Hero: contour lines from a generated height field (marching squares), every 5th line an index contour. */

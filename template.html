@@ -922,7 +922,9 @@ let drive = null;          // { [trail id]: { min, km } }
 let driveState = "off";    // off | locating | ready | denied | error
 let sortBy = "region";     // region | near
 const driveOf = t => (drive && drive[t.id]) || { min: Infinity, km: Infinity };
-function locate() {
+// auto: the silent re-run on page load. It adds the driving times but leaves the order alone when the
+// visitor came for a specific place (a #region or #trail link), and keeps whatever is on screen in place.
+function locate(auto = false) {
   if (!navigator.geolocation) { driveState = "error"; renderFilters(); return; }
   driveState = "locating"; renderFilters();
   navigator.geolocation.getCurrentPosition(async pos => {
@@ -938,10 +940,11 @@ function locate() {
         if (sec != null && m != null) got[t.id] = { min: sec / 60, km: m / 1000 };
       });
       if (!Object.keys(got).length) throw new Error("no routes");
-      drive = got; driveState = "ready"; sortBy = "near";
+      drive = got; driveState = "ready";
+      if (!(auto && location.hash.length > 1)) sortBy = "near";
       try { localStorage.setItem("trails-near", "1"); } catch {}
     } catch { driveState = "error"; }
-    update();
+    if (auto) keepInView(update); else update();
   }, err => { driveState = err.code === 1 ? "denied" : "error"; renderFilters(); }, { maximumAge: 600000, timeout: 20000 });
 }
 // "45 דק׳", "שעה ו-10 דק׳", "3 שעות" (rounded to 5 minutes; the list heading says it's an estimate)
@@ -1209,6 +1212,20 @@ function updateMap() {
 
 function update() { renderFilters(); render(); updateMap(); spy(); }
 
+// Run a re-render without moving what the visitor is looking at: remember the first section or card
+// at the top of the screen and scroll so it stays at the same height (drive bars make cards taller).
+function keepInView(fn) {
+  const line = document.getElementById("filters").offsetHeight;
+  let anchor = null, top = 0;
+  for (const n of document.querySelectorAll("#results article.trail, #results section.region")) {
+    const r = n.getBoundingClientRect();
+    if (r.bottom > line) { anchor = n.id; top = r.top; break; }
+  }
+  fn();
+  const n = anchor && scrollY > 0 && document.getElementById(anchor);
+  if (n) scrollBy(0, n.getBoundingClientRect().top - top);
+}
+
 // Scroll-spy: mark the region whose section is at the top of the screen (just under the sticky filters)
 function spy() {
   const secs = document.querySelectorAll("#results section.region[id^='region-']");
@@ -1263,7 +1280,7 @@ update();
 openFromHash();
 try {
   if (localStorage.getItem("trails-near") && navigator.permissions)
-    navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted") locate(); }, () => {});
+    navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted") locate(true); }, () => {});
 } catch {}
 addEventListener("hashchange", openFromHash);
 

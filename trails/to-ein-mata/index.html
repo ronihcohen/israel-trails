@@ -85,7 +85,10 @@ a { color: var(--pine); }
 .regions { list-style: none; margin: .5rem 0; padding: 0 .9rem 0 0; border-right: 2px solid var(--line); display: grid; gap: .15rem; }
 .regions li { position: relative; }
 .regions li::before { content: ""; position: absolute; right: calc(-.9rem - 6px); top: .78em; width: 10px; height: 10px; border-radius: 50%; background: var(--ground); border: 2px solid var(--line); }
-.regions li.has::before { background: var(--pine); border-color: var(--pine); }
+.regions li.has::before { background: var(--ground); border-color: var(--pine); transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+/* the region now on screen: filled dot with a halo, highlighted name (follows the scroll) */
+.regions li.current::before { background: var(--pine); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pine) 22%, transparent); transform: scale(1.15); }
+.regions li.current a.ri { background: var(--sheet); color: var(--pine); }
 .regions .ri { display: flex; justify-content: space-between; gap: .5rem; padding: .3rem .4rem; border-radius: 6px; text-decoration: none; }
 a.ri { color: var(--ink); font-weight: 600; }
 a.ri:hover { background: var(--sheet); }
@@ -312,6 +315,8 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   .fbtn.fmap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .fbtn.fmap svg { width: 18px; height: 18px; }
   .regions li.has .ri { border-color: var(--pine); }
+  .regions li.current a.ri { background: var(--pine); color: var(--pine-ink); }
+  .regions li.current a.ri .count { color: inherit; }
   .axis { display: none; }
   .trail { grid-template-columns: 1fr; }
   /* phones: the card leads with the name and facts; the route shape is in the elevation profile and the 3D view */

@@ -86,7 +86,10 @@ a { color: var(--pine); }
 .regions { list-style: none; margin: .5rem 0; padding: 0 .9rem 0 0; border-right: 2px solid var(--line); display: grid; gap: .15rem; }
 .regions li { position: relative; }
 .regions li::before { content: ""; position: absolute; right: calc(-.9rem - 6px); top: .78em; width: 10px; height: 10px; border-radius: 50%; background: var(--ground); border: 2px solid var(--line); }
-.regions li.has::before { background: var(--pine); border-color: var(--pine); }
+.regions li.has::before { background: var(--ground); border-color: var(--pine); transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+/* the region now on screen: filled dot with a halo, highlighted name (follows the scroll) */
+.regions li.current::before { background: var(--pine); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pine) 22%, transparent); transform: scale(1.15); }
+.regions li.current a.ri { background: var(--sheet); color: var(--pine); }
 .regions .ri { display: flex; justify-content: space-between; gap: .5rem; padding: .3rem .4rem; border-radius: 6px; text-decoration: none; }
 a.ri { color: var(--ink); font-weight: 600; }
 a.ri:hover { background: var(--sheet); }
@@ -313,6 +316,8 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
   .fbtn.fmap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .fbtn.fmap svg { width: 18px; height: 18px; }
   .regions li.has .ri { border-color: var(--pine); }
+  .regions li.current a.ri { background: var(--pine); color: var(--pine-ink); }
+  .regions li.current a.ri .count { color: inherit; }
   .axis { display: none; }
   .trail { grid-template-columns: 1fr; }
   /* phones: the card leads with the name and facts; the route shape is in the elevation profile and the 3D view */
@@ -1202,7 +1207,25 @@ function updateMap() {
   if (shown.length) trailsMap.fitBounds(L.latLngBounds(shown.map(t => t.start)), { padding: [40, 40], maxZoom: 11 });
 }
 
-function update() { renderFilters(); render(); updateMap(); }
+function update() { renderFilters(); render(); updateMap(); spy(); }
+
+// Scroll-spy: mark the region whose section is at the top of the screen (just under the sticky filters)
+function spy() {
+  const secs = document.querySelectorAll("#results section.region[id^='region-']");
+  const line = (document.getElementById("filters")?.offsetHeight || 0) + 24;
+  let cur = null;
+  for (const sec of secs) { if (sec.getBoundingClientRect().top <= line) cur = sec.id.slice(7); else break; }
+  // above the first region (hero, filters): nothing is current yet; at the very bottom, the last one is
+  if (secs.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = secs[secs.length - 1].id.slice(7);
+  for (const a of document.querySelectorAll("#regions a.ri")) {
+    const on = a.getAttribute("href") === `#region-${cur}`;
+    a.parentNode.classList.toggle("current", on);
+    if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+  }
+}
+let spyQueued = false;
+addEventListener("scroll", () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(() => { spyQueued = false; spy(); }); } }, { passive: true });
+addEventListener("resize", spy, { passive: true });
 
 function render() {
   const list = document.getElementById("regions");

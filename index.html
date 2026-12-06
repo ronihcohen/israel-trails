@@ -286,6 +286,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 
 /* 3D view: one shared full-screen dialog, MapLibre loaded on first open */
 #view3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); }
+#view3d:focus { outline: none; }
 #view3d::backdrop { background: rgb(0 0 0 / .6); }
 #view3d .v3-map { position: absolute; inset: 0; }
 #view3d .v3-bar { position: absolute; z-index: 2; top: .75rem; inset-inline: .75rem; display: flex; gap: .5rem; align-items: center; pointer-events: none; }
@@ -328,7 +329,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
       <button type="button" class="close" aria-label="סגירה">✕</button>
       <h2 class="v3-title"></h2>
       <span class="v3-progress" dir="ltr" hidden aria-live="off"></span>
-      <button type="button" class="play">▶ טיסה לאורך המסלול</button>
+      <button type="button" class="play">▶︎ טיסה לאורך המסלול</button>
     </div>
   </dialog>
   <nav class="directory" aria-labelledby="dir-h"><div class="wrap"><h2 id="dir-h">כל המסלולים</h2><div class="dir-cols"><div><h3>גליל עליון וגולן</h3><ul><li><a href="trails/nahal-yehudiya-upper/">נחל יהודיה: השביל האדום</a></li><li><a href="trails/nahal-zavitan-lower/">נחל זויתן תחתון</a></li><li><a href="trails/nahal-rosh-pina/">נחל ראש פינה</a></li><li><a href="trails/meron-summit/">שביל הפסגה בהר מירון</a></li><li><a href="trails/nahal-kziv/">נחל כזיב</a></li><li><a href="trails/zavitan-falls/">מפל זויתן</a></li><li><a href="trails/dolmen-trail-gamla/">שביל הדולמנים בגמלא</a></li><li><a href="trails/nahal-zaki/">נחל זאכי</a></li><li><a href="trails/gubta/">גובתה</a></li><li><a href="trails/hazuri/">חזורי</a></li><li><a href="trails/tel-dan-nahal-snir/">מתל דן לנחל שניר</a></li><li><a href="trails/katzrin-zavitan-yehudiya/">מקצרין דרך הזויתן לחניון יהודיה</a></li><li><a href="trails/dalyot-gamla/">מחניון דליות לגמלא</a></li></ul></div><div><h3>גליל תחתון ועמקים</h3><ul><li><a href="trails/nahal-tavor-basalt-canyon/">נחל תבור: קניון הבזלת</a></li><li><a href="trails/ramot-naftali-cliff/">מצוק רמות נפתלי</a></li><li><a href="trails/nahal-yitzhar/">נחל יצהר</a></li><li><a href="trails/tavor-summit-trail/">שביל הפסגה בהר תבור</a></li><li><a href="trails/shvil-hahoresh/">שביל החורש</a></li><li><a href="trails/miilya-ein-tamir/">ממעיליא לעין טמיר</a></li><li><a href="trails/givat-halav/">גבעת חלב</a></li><li><a href="trails/korazim-capernaum/">מכורזים לכפר נחום</a></li><li><a href="trails/arbel-synagogue-spring/">מבית הכנסת לעין ארבל</a></li><li><a href="trails/nofit-ohad-loop/">שביל אוהד, סובב נופית</a></li><li><a href="trails/tel-shimron-even-hashabat/">מתל שמרון לאבן השבת</a></li><li><a href="trails/havat-tamra/">חוות תמרת</a></li><li><a href="trails/balfour-forest/">יער בלפור</a></li><li><a href="trails/wadi-el-jurm/">ואדי אל ג׳ורם</a></li></ul></div><div><h3>כרמל וחוף</h3><ul><li><a href="trails/megiddo-trail/">שביל מגידו</a></li><li><a href="trails/little-switzerland/">שוויצריה הקטנה</a></li><li><a href="trails/etzba-cave/">מערת אצבע</a></li><li><a href="trails/nof-hacarmel/">נוף הכרמל</a></li><li><a href="trails/dor-habonim-beach/">חוף דור הבונים</a></li></ul></div><div><h3>שרון ומרכז</h3><ul><li><a href="trails/nahal-poleg/">נחל פולג</a></li></ul></div><div><h3>הרי ירושלים</h3><ul><li><a href="trails/bnei-brit-karmila/">ממערת בני ברית לנחל כרמילה</a></li><li><a href="trails/nahal-dolev/">נחל דולב</a></li><li><a href="trails/nahal-kislon/">נחל כסלון</a></li><li><a href="trails/har-tayasim-loop/">סובב הר טייסים</a></li><li><a href="trails/har-eitan-loop/">סובב הר איתן</a></li><li><a href="trails/nahal-refaim-lower/">נחל רפאים התחתון</a></li><li><a href="trails/nahal-katlav/">נחל קטלב</a></li><li><a href="trails/nahal-hamaara/">נחל המערה</a></li><li><a href="trails/diefenbaker-road/">דרך דיפנבייקר</a></li><li><a href="trails/yatla/">יתלה</a></li><li><a href="trails/har-pitulim/">הר פיתולים</a></li><li><a href="trails/tzuba-nahal-sorek/">מצובה לנחל שורק</a></li><li><a href="trails/hurvat-atab/">חורבת עתאב</a></li><li><a href="trails/mahsia-yaala/">ממחסיה להר יעלה</a></li><li><a href="trails/to-ein-mata/">לעין מטע</a></li><li><a href="trails/ein-mata-sheikh-ahmad/">מעין מטע לשייח׳ אחמד</a></li><li><a href="trails/caesar-new-trail/">שביל הקיסר החדש</a></li><li><a href="trails/baal-trail/">שביל הבעל</a></li><li><a href="trails/shomrot-trail/">שביל השומרות</a></li><li><a href="trails/springs-trail-sataf/">שביל המעיינות</a></li><li><a href="trails/hirbet-saadim-ein-tamar/">מחרבת סעדים לעין תמר</a></li><li><a href="trails/cedar-trail/">שביל הארז</a></li></ul></div><div><h3>שפלת יהודה</h3><ul><li><a href="trails/britannia-pits-wells/">פארק בריטניה: מסלול הבורות והבארות</a></li><li><a href="trails/sokho-hill-tel-sokho/">הר שוכה ותל שוכה</a></li><li><a href="trails/khirbet-qeiyafa/">חירבת קיאפה</a></li><li><a href="trails/tel-nagila/">תל נגילה</a></li><li><a href="trails/mitzpe-masua/">מצפה משואה</a></li><li><a href="trails/hurvat-madras-mitzpe-masua/">מחורבת מדרס למצפה משואה</a></li></ul></div><div><h3>מדבר יהודה וים המלח</h3><ul><li><a href="trails/nahal-tzeelim-upper/">נחל צאלים עליון</a></li><li><a href="trails/nahal-kina/">נחל קינה</a></li><li><a href="trails/nahal-kidod-upper/">נחל כידוד העליון</a></li><li><a href="trails/nahal-yaalim-loop/">נחל יעלים</a></li><li><a href="trails/nahal-tavya/">נחל טביה</a></li><li><a href="trails/nahal-peratzim-upper/">נחל פרצים העליון</a></li><li><a href="trails/har-tzvaim-lookout/">מצפור הר צבאים</a></li><li><a href="trails/nahal-tzafit-upper/">נחל צפית העליון</a></li><li><a href="trails/nahal-tzafit-middle/">נחל צפית התיכון</a></li></ul></div><div><h3>נגב</h3><ul><li><a href="trails/ramat-saharonim/">רמת סהרונים</a></li><li><a href="trails/nahal-gov/">נחל גוב</a></li><li><a href="trails/nahal-shualim/">נחל שועלים</a></li><li><a href="trails/borot-lotz/">סובב בורות לוץ</a></li><li><a href="trails/har-lehavim/">הר להבים</a></li><li><a href="trails/nahal-tzror/">נחל צרור</a></li><li><a href="trails/nahal-karkash/">נחל קרקש</a></li><li><a href="trails/borot-ramliya/">בורות רמליה</a></li><li><a href="trails/nahal-afor/">נחל אפור</a></li><li><a href="trails/masor-canyon/">קניון מסור</a></li><li><a href="trails/maale-tzafir/">מעלה צפיר</a></li><li><a href="trails/nahal-aviya/">נחל אביה</a></li><li><a href="trails/nahal-nokded/">נחל נוקד</a></li><li><a href="trails/hod-akev/">חוד עקב</a></li><li><a href="trails/har-ardon/">הר ארדון</a></li><li><a href="trails/nahal-ardon/">נחל ארדון</a></li></ul></div><div><h3>הרי אילת</h3><ul><li><a href="trails/nahal-seifim/">נחל סעיפים</a></li><li><a href="trails/nahal-ketura/">נחל קטורה</a></li><li><a href="trails/nahal-tzfunot/">נחל צפונות</a></li><li><a href="trails/kasuy-dunes/">חולות כסוי</a></li><li><a href="trails/sakin-yotam/">סכין יותם</a></li></ul></div></div></div></nav>
@@ -445,11 +446,17 @@ const MAPLIBRE = {
 };
 const ICON_3D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 6.5-11 4 6 3-4.5L22 20z"/><circle cx="17" cy="5" r="2"/></svg>';
 let mapLibreReady = null;
+// the page's own folder (works on the site and on a local server)
+const PUBLIC_BASE_LOCAL = () => location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "");
 function loadMapLibre() {
   if (!mapLibreReady) mapLibreReady = new Promise((resolve, reject) => {
     const css = el("link", { rel: "stylesheet", href: MAPLIBRE.css[0], integrity: MAPLIBRE.css[1], crossorigin: "anonymous" });
     const js = el("script", { src: MAPLIBRE.js[0], integrity: MAPLIBRE.js[1], crossorigin: "anonymous" });
-    js.onload = resolve;
+    js.onload = () => {
+      // Hebrew and Arabic map labels need the RTL shaping plugin (our own copy, BSD-2, @mapbox/mapbox-gl-rtl-text 0.3.0)
+      try { maplibregl.setRTLTextPlugin(new URL("vendor/mapbox-gl-rtl-text.js", PUBLIC_BASE_LOCAL()).href, true)?.catch?.(() => {}); } catch {}
+      resolve();
+    };
     js.onerror = () => { mapLibreReady = null; reject(new Error("maplibre")); };
     document.head.append(css, js);
   });
@@ -501,7 +508,7 @@ const view3d = (() => {
     return here;
   }
   function stopFlight() {
-    cancelAnimationFrame(raf); flying = false; playBtn.textContent = "▶ טיסה לאורך המסלול";
+    cancelAnimationFrame(raf); flying = false; playBtn.textContent = "▶︎ טיסה לאורך המסלול";
   }
   function fly() {
     if (flying) { stopFlight(); return; }
@@ -528,6 +535,8 @@ const view3d = (() => {
     dlg.querySelector(".v3-title").textContent = t.name;
     msg.textContent = "טוען הדמיה…"; msg.hidden = false; playBtn.disabled = true; progress.hidden = true;
     dlg.showModal();
+    // the dialog focuses its first button; keep focus on the dialog so no ring shows on the close button
+    dlg.tabIndex = -1; dlg.focus({ preventScroll: true });
     try {
       const [, c] = await Promise.all([loadMapLibre(), trackCoords(t)]);
       coords = c; cum = [0];

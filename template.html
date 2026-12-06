@@ -286,6 +286,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 
 /* 3D view: one shared full-screen dialog, MapLibre loaded on first open */
 #view3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); }
+#view3d:focus { outline: none; }
 #view3d::backdrop { background: rgb(0 0 0 / .6); }
 #view3d .v3-map { position: absolute; inset: 0; }
 #view3d .v3-bar { position: absolute; z-index: 2; top: .75rem; inset-inline: .75rem; display: flex; gap: .5rem; align-items: center; pointer-events: none; }
@@ -328,7 +329,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
       <button type="button" class="close" aria-label="סגירה">✕</button>
       <h2 class="v3-title"></h2>
       <span class="v3-progress" dir="ltr" hidden aria-live="off"></span>
-      <button type="button" class="play">▶ טיסה לאורך המסלול</button>
+      <button type="button" class="play">▶︎ טיסה לאורך המסלול</button>
     </div>
   </dialog>
   <!--__DIRECTORY__-->
@@ -445,11 +446,17 @@ const MAPLIBRE = {
 };
 const ICON_3D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 6.5-11 4 6 3-4.5L22 20z"/><circle cx="17" cy="5" r="2"/></svg>';
 let mapLibreReady = null;
+// the page's own folder (works on the site and on a local server)
+const PUBLIC_BASE_LOCAL = () => location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "");
 function loadMapLibre() {
   if (!mapLibreReady) mapLibreReady = new Promise((resolve, reject) => {
     const css = el("link", { rel: "stylesheet", href: MAPLIBRE.css[0], integrity: MAPLIBRE.css[1], crossorigin: "anonymous" });
     const js = el("script", { src: MAPLIBRE.js[0], integrity: MAPLIBRE.js[1], crossorigin: "anonymous" });
-    js.onload = resolve;
+    js.onload = () => {
+      // Hebrew and Arabic map labels need the RTL shaping plugin (our own copy, BSD-2, @mapbox/mapbox-gl-rtl-text 0.3.0)
+      try { maplibregl.setRTLTextPlugin(new URL("vendor/mapbox-gl-rtl-text.js", PUBLIC_BASE_LOCAL()).href, true)?.catch?.(() => {}); } catch {}
+      resolve();
+    };
     js.onerror = () => { mapLibreReady = null; reject(new Error("maplibre")); };
     document.head.append(css, js);
   });
@@ -501,7 +508,7 @@ const view3d = (() => {
     return here;
   }
   function stopFlight() {
-    cancelAnimationFrame(raf); flying = false; playBtn.textContent = "▶ טיסה לאורך המסלול";
+    cancelAnimationFrame(raf); flying = false; playBtn.textContent = "▶︎ טיסה לאורך המסלול";
   }
   function fly() {
     if (flying) { stopFlight(); return; }
@@ -528,6 +535,8 @@ const view3d = (() => {
     dlg.querySelector(".v3-title").textContent = t.name;
     msg.textContent = "טוען הדמיה…"; msg.hidden = false; playBtn.disabled = true; progress.hidden = true;
     dlg.showModal();
+    // the dialog focuses its first button; keep focus on the dialog so no ring shows on the close button
+    dlg.tabIndex = -1; dlg.focus({ preventScroll: true });
     try {
       const [, c] = await Promise.all([loadMapLibre(), trackCoords(t)]);
       coords = c; cum = [0];

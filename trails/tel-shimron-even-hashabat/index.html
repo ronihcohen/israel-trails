@@ -285,6 +285,7 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 
 /* 3D view: one shared full-screen dialog, MapLibre loaded on first open */
 #view3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); }
+#view3d:focus { outline: none; }
 #view3d::backdrop { background: rgb(0 0 0 / .6); }
 #view3d .v3-map { position: absolute; inset: 0; }
 #view3d .v3-bar { position: absolute; z-index: 2; top: .75rem; inset-inline: .75rem; display: flex; gap: .5rem; align-items: center; pointer-events: none; }

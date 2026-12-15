@@ -45,6 +45,11 @@ EXTRA_CSS = """
 .notice { background: var(--sheet); border: 1px solid var(--line); border-inline-start: 4px solid var(--blaze); border-radius: 10px; padding: 1rem 1.2rem; }
 /* the trail page's map is its only map: keep it on phones too (the home page hides it there) */
 @media (max-width: 860px) { .sub .trail > .map { display: block; } }
+/* phones: the trail page has no 3D button, so both buttons span the row; the home-page link becomes a tidy one-line row */
+@media (max-width: 860px) {
+  .sub .actions .btn { grid-column: 1 / -1; }
+  .sub .facts .interactive { display: block; font-size: .92rem; text-decoration: none; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; line-height: 1.5; }
+}
 """
 
 

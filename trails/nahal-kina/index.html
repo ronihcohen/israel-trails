@@ -380,6 +380,11 @@ footer .foot { padding-block: 2rem 2.75rem; display: grid; gap: 1.25rem; }
 .notice { background: var(--sheet); border: 1px solid var(--line); border-inline-start: 4px solid var(--blaze); border-radius: 10px; padding: 1rem 1.2rem; }
 /* the trail page's map is its only map: keep it on phones too (the home page hides it there) */
 @media (max-width: 860px) { .sub .trail > .map { display: block; } }
+/* phones: the trail page has no 3D button, so both buttons span the row; the home-page link becomes a tidy one-line row */
+@media (max-width: 860px) {
+  .sub .actions .btn { grid-column: 1 / -1; }
+  .sub .facts .interactive { display: block; font-size: .92rem; text-decoration: none; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; line-height: 1.5; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TouristAttraction", "@id": "https://israel-trails.com/trails/nahal-kina/#trail", "name": "נחל קינה", "description": "השביל הירוק בנחל קינה, ערוץ מדבר עם מצוקים בין ערד לדימונה.", "url": "https://israel-trails.com/trails/nahal-kina/", "touristType": "מטיילים רגליים", "image": "https://israel-trails.com/og/nahal-kina.png", "hasMap": "https://israel-trails.com/gpx/nahal-kina.gpx", "geo": {"@type": "GeoCoordinates", "latitude": 31.21361, "longitude": 35.16205}, "containedInPlace": {"@type": "Place", "name": "מדבר יהודה וים המלח, ישראל"}, "isPartOf": {"@type": "WebSite", "@id": "https://israel-trails.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "שבילי הארץ", "item": "https://israel-trails.com/"}, {"@type": "ListItem", "position": 2, "name": "מדבר יהודה וים המלח", "item": "https://israel-trails.com/#region-judean"}, {"@type": "ListItem", "position": 3, "name": "נחל קינה", "item": "https://israel-trails.com/trails/nahal-kina/"}]}]}</script>
 </head>
